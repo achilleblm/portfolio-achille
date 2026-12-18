@@ -1,25 +1,33 @@
 @import "tailwindcss";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/bricolage-grotesque";
+
+/* Palettes : une teinte (--h) + une intensité d'accent (--ac), déclinées en clair et sombre */
+:root, :root[data-palette="cobalt"] { --h: 262; --bgc: 0.008; --ac: 0.2; --hue2: 215; }
+:root[data-palette="violet"] { --h: 300; --bgc: 0.01; --ac: 0.21; --hue2: 350; }
+:root[data-palette="emeraude"] { --h: 162; --bgc: 0.01; --ac: 0.16; --hue2: 110; }
+:root[data-palette="corail"] { --h: 28; --bgc: 0.008; --ac: 0.2; --hue2: 75; }
+:root[data-palette="graphite"] { --h: 128; --bgc: 0; --ac: 0.2; --hue2: 160; }
 
 :root {
-  --paper: #f3f0e8;
-  --paper-2: #eae6db;
-  --ink: #12110f;
-  --mute: #6e6a60;
-  --line: rgba(18, 17, 15, 0.14);
-  --accent: #e2321b;
-  --card: rgba(255, 255, 255, 0.5);
+  --paper: oklch(0.985 var(--bgc) var(--h));
+  --paper-2: oklch(0.955 calc(var(--bgc) * 1.8) var(--h));
+  --ink: oklch(0.19 0.03 var(--h));
+  --mute: oklch(0.49 0.02 var(--h));
+  --line: oklch(0.19 0.03 var(--h) / 0.13);
+  --accent: oklch(0.57 var(--ac) var(--h));
+  --accent-2: oklch(0.68 var(--ac) var(--hue2));
+  --card: oklch(1 0 0 / 0.6);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --paper: #0d0d0c;
-  --paper-2: #151513;
-  --ink: #efece3;
-  --mute: #9a968a;
-  --line: rgba(239, 236, 227, 0.14);
-  --accent: #ff5b3d;
-  --card: rgba(255, 255, 255, 0.04);
+  --paper: oklch(0.145 calc(var(--bgc) * 2.4) var(--h));
+  --paper-2: oklch(0.185 calc(var(--bgc) * 2.6) var(--h));
+  --ink: oklch(0.965 0.01 var(--h));
+  --mute: oklch(0.72 0.02 var(--h));
+  --line: oklch(0.965 0.01 var(--h) / 0.13);
+  --accent: oklch(0.74 var(--ac) var(--h));
+  --accent-2: oklch(0.78 var(--ac) var(--hue2));
+  --card: oklch(1 0 0 / 0.05);
   color-scheme: dark;
 }
 
@@ -30,11 +38,14 @@
   --color-mute: var(--mute);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent2: var(--accent-2);
   --color-card: var(--card);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+.font-display { font-weight: 650; letter-spacing: -0.035em; font-optical-sizing: auto; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
@@ -44,7 +55,7 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.4s, color 0.4s;
 }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--paper); }
 
 .grain::after {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.06; mix-blend-mode: multiply;
@@ -53,11 +64,12 @@ body {
 :root[data-theme="dark"] .grain::after { mix-blend-mode: screen; opacity: 0.05; }
 
 .grid-lines {
-  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
-  background-size: calc(100% / 6) 100%;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-  opacity: 0.55;
+  background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 20%, transparent 75%);
 }
+.blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.35; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(40px, 30px, 0) scale(1.1); } }
 
 .marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
@@ -71,7 +83,7 @@ body {
 .link-u:hover { background-size: 100% 1px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .pulse-dot::after { animation: none; }
+  .marquee, .pulse-dot::after, .blob { animation: none; }
   html { scroll-behavior: auto; }
 }
 @media print { .no-print { display: none !important; } }

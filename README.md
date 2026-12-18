@@ -2,7 +2,7 @@
 
 Portfolio bilingue (FR `/`, EN `/en`) construit avec **Next.js 16**, **TypeScript**, **Tailwind CSS 4** et **Framer Motion**, déployé sur Vercel (`achillebalme.dev`).
 
-- Direction visuelle « papier suisse » : Instrument Serif + Geist, accent vermillon, mode clair/sombre, horloge des CFF qui indique l'heure de Vevey.
+- Direction visuelle : Bricolage Grotesque + Geist, mode clair/sombre, 5 palettes de couleurs au choix (cobalt, ultraviolet, émeraude, corail, graphite), carte « profile.ts » animée dans l'en-tête.
 - Tout le contenu est dans `data/site.ts` (FR et EN côte à côte).
 - **Version Mac** : le portfolio macOS interactif (`im4R3S/mon-mac`, Vite + React) est servi en statique sous `/mac/` (dossier `public/mac`). La page d'accueil en montre un aperçu vivant (`/mac/?embed`).
 

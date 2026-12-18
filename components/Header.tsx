@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { t, pick, type Lang } from "@/data/site";
+import PalettePicker from "./PalettePicker";
 
 export default function Header({ lang }: { lang: Lang }) {
   const [scrolled, setScrolled] = useState(false);
@@ -22,7 +23,7 @@ export default function Header({ lang }: { lang: Lang }) {
     <header className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-line bg-paper/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-8">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Achille Balme">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-ink font-serif text-[15px] italic text-paper">AB</span>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-[14px] font-bold text-paper">AB</span>
           <span className="hidden text-sm font-medium tracking-tight sm:block">Achille Balme</span>
         </a>
         <nav className="hidden items-center gap-7 text-[13.5px] text-mute lg:flex">
@@ -34,6 +35,7 @@ export default function Header({ lang }: { lang: Lang }) {
           <a href={other} hrefLang={lang === "fr" ? "en" : "fr"} className="grid h-9 min-w-9 place-items-center rounded-full border border-line px-2.5 font-mono text-[11px] uppercase tracking-widest text-mute transition hover:border-ink hover:text-ink">
             {lang === "fr" ? "EN" : "FR"}
           </a>
+          <PalettePicker lang={lang} />
           <button onClick={toggle} aria-label={dark ? "Light mode" : "Dark mode"} className="grid h-9 w-9 place-items-center rounded-full border border-line text-mute transition hover:border-ink hover:text-ink">
             {dark ? (
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>

@@ -1,6 +1,6 @@
 import { person, pick, t, type Lang } from "@/data/site";
 import Header from "./Header";
-import Clock from "./Clock";
+import DevCard from "./DevCard";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
 import CopyEmail from "./CopyEmail";
@@ -14,7 +14,7 @@ function SectionHead({ n, kicker, title, id }: { n: string; kicker: string; titl
       <div className="md:col-span-3">
         <p className="font-mono text-[12px] uppercase tracking-[0.25em] text-mute"><span className="text-accent">{n}</span> — {kicker}</p>
       </div>
-      <h2 className="font-serif text-[clamp(34px,5vw,64px)] leading-[1.02] tracking-tight md:col-span-9">{title}</h2>
+      <h2 className="font-display text-[clamp(34px,5vw,64px)] leading-[1.02] tracking-tight md:col-span-9">{title}</h2>
     </div>
   );
 }
@@ -30,7 +30,9 @@ export default function Site({ lang }: { lang: Lang }) {
         {/* HERO */}
         <section className="relative overflow-hidden pt-28 md:pt-32">
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
-          <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 md:px-8 lg:grid-cols-[1fr_auto] lg:pb-28">
+          <div className="blob -left-32 top-10 h-[420px] w-[420px] bg-accent" aria-hidden />
+          <div className="blob right-0 top-40 h-[380px] w-[380px] bg-accent2" style={{ animationDelay: "-6s" }} aria-hidden />
+          <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 md:px-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:pb-28">
             <div>
               <Reveal y={14}>
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] uppercase tracking-[0.22em] text-mute">
@@ -38,12 +40,12 @@ export default function Site({ lang }: { lang: Lang }) {
                 </div>
               </Reveal>
               <Reveal delay={0.08}>
-                <h1 className="mt-6 font-serif text-[clamp(88px,13.5vw,200px)] leading-[0.86] tracking-[-0.03em]">
-                  Achille<br /><span className="italic text-accent">Balme</span><span className="text-accent">.</span>
+                <h1 className="mt-6 font-display text-[clamp(88px,13.5vw,200px)] leading-[0.88]">
+                  Achille<br /><span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Balme</span><span className="text-accent2">.</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.18}>
-                <p className="mt-9 max-w-xl font-serif text-[clamp(22px,2.4vw,30px)] leading-snug">{pick(t.hero.line, L)}</p>
+                <p className="mt-9 max-w-xl font-display text-[clamp(22px,2.4vw,30px)] leading-snug">{pick(t.hero.line, L)}</p>
                 <p className="mt-5 max-w-xl text-[15.5px] leading-7 text-mute">{pick(t.hero.lede, L)}</p>
               </Reveal>
               <Reveal delay={0.28}>
@@ -61,17 +63,17 @@ export default function Site({ lang }: { lang: Lang }) {
               </Reveal>
             </div>
             <Reveal delay={0.25} className="justify-self-center">
-              <Clock label={pick(t.hero.local, L)} />
+              <DevCard lang={L} />
             </Reveal>
           </div>
         </section>
 
         {/* MARQUEE */}
         <div className="overflow-hidden border-y border-line py-5" aria-hidden>
-          <div className="marquee font-serif text-[clamp(26px,3.4vw,44px)]">
+          <div className="marquee font-display text-[clamp(26px,3.4vw,44px)]">
             {[...techs, ...techs].map((x, i) => (
               <span key={i} className="flex items-center whitespace-nowrap">
-                <span className={i % 3 === 1 ? "italic text-accent" : ""}>{x}</span>
+                <span className={i % 3 === 1 ? "text-accent" : ""}>{x}</span>
                 <span className="mx-7 text-mute">✦</span>
               </span>
             ))}
@@ -89,7 +91,7 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4">
             {t.stats.map((s, i) => (
               <Reveal key={i} delay={i * 0.07} className="border-b border-line py-8 pr-4 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
-                <div className="font-serif text-[clamp(46px,6vw,84px)] leading-none"><CountUp to={s.v} /></div>
+                <div className="font-display text-[clamp(46px,6vw,84px)] leading-none"><CountUp to={s.v} /></div>
                 <p className="mt-3 max-w-[18ch] text-[13px] leading-5 text-mute">{pick(s.l, L)}</p>
               </Reveal>
             ))}
@@ -106,7 +108,7 @@ export default function Site({ lang }: { lang: Lang }) {
                   <li className="group grid gap-3 border-t border-line py-9 md:grid-cols-12 md:gap-8">
                     <p className="font-mono text-[13px] tracking-wide text-mute md:col-span-3">{it.when}</p>
                     <div className="md:col-span-5">
-                      <h3 className="font-serif text-[30px] leading-tight transition-colors group-hover:text-accent">{pick(it.what, L)}</h3>
+                      <h3 className="font-display text-[30px] leading-tight transition-colors group-hover:text-accent">{pick(it.what, L)}</h3>
                       <p className="mt-1 text-[14px] text-mute">{pick(it.where, L)}</p>
                     </div>
                     <ul className="space-y-2 text-[14.5px] leading-6 text-mute md:col-span-4">
@@ -129,7 +131,7 @@ export default function Site({ lang }: { lang: Lang }) {
               <p className="relative font-mono text-[12px] uppercase tracking-[0.22em] opacity-70">{pick(t.projects.featured.tag, L)}</p>
               <div className="relative mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
                 <div>
-                  <h3 className="font-serif text-[clamp(36px,5vw,66px)] leading-[1.02]">{pick(t.projects.featured.title, L)}</h3>
+                  <h3 className="font-display text-[clamp(36px,5vw,66px)] leading-[1.02]">{pick(t.projects.featured.title, L)}</h3>
                   <p className="mt-2 font-mono text-[12px] uppercase tracking-widest opacity-60">{t.projects.featured.org}</p>
                   <p className="mt-6 max-w-xl text-[16px] leading-7 opacity-80">{pick(t.projects.featured.text, L)}</p>
                   <div className="mt-8 flex flex-wrap gap-2">
@@ -151,7 +153,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 <>
                   <span className="font-mono text-[12px] text-mute">{p.n}</span>
                   <div>
-                    <h3 className="font-serif text-[clamp(30px,4vw,50px)] leading-none transition-all duration-300 group-hover:translate-x-2 group-hover:text-accent">{p.title}</h3>
+                    <h3 className="font-display text-[clamp(30px,4vw,50px)] leading-none transition-all duration-300 group-hover:translate-x-2 group-hover:text-accent">{p.title}</h3>
                     <p className="mt-2 font-mono text-[11.5px] uppercase tracking-widest text-mute">{pick(p.meta, L)}</p>
                   </div>
                   <p className="max-w-md text-[14.5px] leading-6 text-mute">{pick(p.text, L)}</p>
@@ -182,7 +184,7 @@ export default function Site({ lang }: { lang: Lang }) {
                   <ul className="mt-2">
                     {g.items.map((it, k) => {
                       const label = typeof it === "string" ? it : pick(it, L);
-                      return <li key={k} className="flex items-baseline justify-between border-b border-line py-3 font-serif text-[23px] leading-tight"><span>{label}</span><span className="font-mono text-[10px] text-accent">0{k + 1}</span></li>;
+                      return <li key={k} className="flex items-baseline justify-between border-b border-line py-3 font-display text-[23px] leading-tight"><span>{label}</span><span className="font-mono text-[10px] text-accent">0{k + 1}</span></li>;
                     })}
                   </ul>
                 </Reveal>
@@ -193,7 +195,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 <h3 className="border-b border-ink pb-3 font-mono text-[12px] uppercase tracking-[0.22em]">{pick(t.skills.langs.h, L)}</h3>
                 {t.skills.langs.items.map((x, i) => (
                   <div key={i} className="flex items-center justify-between border-b border-line py-4">
-                    <div><p className="font-serif text-[22px] leading-tight">{pick(x.n, L)}</p><p className="text-[13px] text-mute">{pick(x.l, L)}</p></div>
+                    <div><p className="font-display text-[22px] leading-tight">{pick(x.n, L)}</p><p className="text-[13px] text-mute">{pick(x.l, L)}</p></div>
                     <span className="flex gap-1.5" aria-hidden>{Array.from({ length: 5 }).map((_, d) => <i key={d} className={`h-2.5 w-2.5 rounded-full ${d < x.d ? "bg-accent" : "bg-line"}`} />)}</span>
                   </div>
                 ))}
@@ -224,12 +226,12 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
             <p className="font-mono text-[12px] uppercase tracking-[0.25em] opacity-60"><span className="text-accent">06</span> — {pick(t.contact.kicker, L)}</p>
             <Reveal>
-              <h2 className="mt-6 font-serif text-[clamp(52px,10vw,150px)] leading-[0.9] tracking-[-0.02em]">{pick(t.contact.title, L)}</h2>
+              <h2 className="mt-6 font-display text-[clamp(52px,10vw,150px)] leading-[0.9] tracking-[-0.02em]">{pick(t.contact.title, L)}</h2>
             </Reveal>
             <div className="mt-14 grid gap-10 md:grid-cols-12">
               <p className="max-w-md text-[16px] leading-7 opacity-75 md:col-span-4">{pick(t.contact.text, L)}</p>
               <div className="md:col-span-8">
-                <a href={`mailto:${person.email}`} className="link-u break-all font-serif text-[clamp(26px,4.6vw,60px)] leading-tight">{person.email}</a>
+                <a href={`mailto:${person.email}`} className="link-u break-all font-display text-[clamp(26px,4.6vw,60px)] leading-tight">{person.email}</a>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <CopyEmail email={person.email} label={pick(t.contact.copy, L)} done={pick(t.contact.copied, L)} />
                   <a href={person.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">LinkedIn ↗</a>
