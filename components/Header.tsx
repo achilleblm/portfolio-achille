@@ -1,0 +1,52 @@
+"use client";
+import { useEffect, useState } from "react";
+import { t, pick, type Lang } from "@/data/site";
+
+export default function Header({ lang }: { lang: Lang }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const f = () => setScrolled(window.scrollY > 24);
+    f(); window.addEventListener("scroll", f, { passive: true });
+    setDark(document.documentElement.dataset.theme === "dark");
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch {}
+    setDark(!dark);
+  };
+  const other = lang === "fr" ? "/en" : "/";
+  return (
+    <header className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-line bg-paper/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
+      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-8">
+        <a href="#top" className="flex items-center gap-2.5" aria-label="Achille Balme">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-ink font-serif text-[15px] italic text-paper">AB</span>
+          <span className="hidden text-sm font-medium tracking-tight sm:block">Achille Balme</span>
+        </a>
+        <nav className="hidden items-center gap-7 text-[13.5px] text-mute lg:flex">
+          {pick(t.nav, lang).map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="link-u transition-colors hover:text-ink">{label}</a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <a href={other} hrefLang={lang === "fr" ? "en" : "fr"} className="grid h-9 min-w-9 place-items-center rounded-full border border-line px-2.5 font-mono text-[11px] uppercase tracking-widest text-mute transition hover:border-ink hover:text-ink">
+            {lang === "fr" ? "EN" : "FR"}
+          </a>
+          <button onClick={toggle} aria-label={dark ? "Light mode" : "Dark mode"} className="grid h-9 w-9 place-items-center rounded-full border border-line text-mute transition hover:border-ink hover:text-ink">
+            {dark ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+            )}
+          </button>
+          <a href="/mac/" className="ml-1 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition hover:bg-accent hover:text-white sm:flex">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.4 8.3 4.6 9.8c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1.1-2.8-4.4zM14.2 5.7c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1.1.1 2.1-.5 2.8-1.3z" /></svg>
+            {pick(t.macNav, lang)}
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
