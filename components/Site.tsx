@@ -32,15 +32,15 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
           <div className="blob -left-32 top-10 h-[420px] w-[420px] bg-accent" aria-hidden />
           <div className="blob right-0 top-40 h-[380px] w-[380px] bg-accent2" style={{ animationDelay: "-6s" }} aria-hidden />
-          <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 md:px-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:pb-28">
-            <div>
+          <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 md:px-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:pb-28">
+            <div className="min-w-0">
               <Reveal y={14}>
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[12px] uppercase tracking-[0.22em] text-mute">
                   <span>{pick(t.hero.role, L)}</span><span className="h-px w-8 bg-line" /><span>{person.city}, CH</span>
                 </div>
               </Reveal>
               <Reveal delay={0.08}>
-                <h1 className="mt-6 font-display text-[clamp(88px,13.5vw,200px)] leading-[0.88]">
+                <h1 className="mt-6 font-display text-[clamp(72px,22vw,88px)] md:text-[clamp(88px,13.5vw,200px)] leading-[0.88]">
                   Achille<br /><span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Balme</span><span className="text-accent2">.</span>
                 </h1>
               </Reveal>
@@ -244,9 +244,17 @@ export default function Site({ lang }: { lang: Lang }) {
                 </div>
               </div>
             </div>
-            <footer className="mt-24 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 font-mono text-[11.5px] uppercase tracking-wider opacity-60 md:flex-row">
-              <span>© 2026 Achille Balme · {person.site}</span>
-              <span className="flex flex-wrap gap-x-5 gap-y-1"><a href={pick(t.legalHref, L)} className="underline-offset-4 hover:underline">{pick(t.legal, L)}</a><span>{pick(t.footer, L)}</span></span>
+            <footer className="mt-20 grid gap-8 border-t border-white/15 pt-8 text-[13px] md:mt-24 md:grid-cols-[1fr_auto] md:items-end">
+              <div className="space-y-1.5">
+                <p className="font-display text-[20px] leading-none">Achille Balme</p>
+                <p className="opacity-60">{pick(t.footer, L)}</p>
+                <p className="font-mono text-[11.5px] uppercase tracking-wider opacity-50">© 2026 · {person.site}</p>
+              </div>
+              <nav className="flex flex-wrap gap-x-6 gap-y-2 opacity-80" aria-label="Footer">
+                <a href="#top" className="underline-offset-4 hover:underline">{L === "fr" ? "Haut de page" : "Back to top"}</a>
+                <a href="/mac/" className="underline-offset-4 hover:underline">{pick(t.macNav, L)}</a>
+                <a href={pick(t.legalHref, L)} className="underline-offset-4 hover:underline">{pick(t.legal, L)}</a>
+              </nav>
             </footer>
           </div>
         </section>

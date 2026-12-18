@@ -6,6 +6,7 @@ import PalettePicker from "./PalettePicker";
 export default function Header({ lang }: { lang: Lang }) {
   const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(false);
+  const [menu, setMenu] = useState(false);
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 24);
     f(); window.addEventListener("scroll", f, { passive: true });
@@ -20,7 +21,7 @@ export default function Header({ lang }: { lang: Lang }) {
   };
   const other = lang === "fr" ? "/en" : "/";
   return (
-    <header className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-line bg-paper/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
+    <header className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || menu ? "border-b border-line bg-paper/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-8">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Achille Balme">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-[14px] font-bold text-paper">AB</span>
@@ -43,12 +44,23 @@ export default function Header({ lang }: { lang: Lang }) {
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
             )}
           </button>
+          <button onClick={() => setMenu((m) => !m)} aria-label="Menu" aria-expanded={menu} className="grid h-9 w-9 place-items-center rounded-full border border-line text-mute transition hover:border-ink hover:text-ink lg:hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden>{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}</svg>
+          </button>
           <a href="/mac/" className="ml-1 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition hover:bg-accent hover:text-white sm:flex">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.4 8.3 4.6 9.8c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1.1-2.8-4.4zM14.2 5.7c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1.1.1 2.1-.5 2.8-1.3z" /></svg>
             {pick(t.macNav, lang)}
           </a>
         </div>
       </div>
+      {menu && (
+        <nav className="border-b border-line bg-paper/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden" aria-label="Menu">
+          {pick(t.nav, lang).map(([id, label]) => (
+            <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className="block border-b border-line py-4 font-display text-[26px] leading-none">{label}</a>
+          ))}
+          <a href="/mac/" className="mt-5 flex items-center justify-center rounded-full bg-ink px-5 py-3.5 text-sm font-medium text-paper">{pick(t.macNav, lang)} →</a>
+        </nav>
+      )}
     </header>
   );
 }
