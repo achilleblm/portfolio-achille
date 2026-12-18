@@ -6,7 +6,7 @@ export default function CopyEmail({ email, label, done }: { email: string; label
   return (
     <button
       onClick={async () => { try { await navigator.clipboard.writeText(email); setOk(true); setTimeout(() => setOk(false), 1800); } catch {} }}
-      className="rounded-full border border-line px-5 py-3 text-sm font-medium transition hover:border-ink"
+      className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white"
     >
       {ok ? done : label}
     </button>

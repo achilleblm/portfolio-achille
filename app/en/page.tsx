@@ -1,2 +1,11 @@
 import Site from "@/components/Site";
-export default function Page() { return <Site lang="en" />; }
+import { jsonLd } from "@/lib/jsonld";
+
+export default function Page() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd("en")) }} />
+      <Site lang="en" />
+    </>
+  );
+}

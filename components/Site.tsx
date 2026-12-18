@@ -126,7 +126,7 @@ export default function Site({ lang }: { lang: Lang }) {
         <section className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
           <SectionHead id="projets" n="03" kicker={pick(t.projects.kicker, L)} title={pick(t.projects.title, L)} />
           <Reveal>
-            <article className="relative overflow-hidden rounded-[28px] bg-ink p-8 text-paper md:p-14">
+            <article className="relative overflow-hidden rounded-[28px] bg-panel p-8 text-panel-fg ring-1 ring-white/10 md:p-14">
               <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent opacity-30 blur-3xl" aria-hidden />
               <p className="relative font-mono text-[12px] uppercase tracking-[0.22em] opacity-70">{pick(t.projects.featured.tag, L)}</p>
               <div className="relative mt-8 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
@@ -209,7 +209,8 @@ export default function Site({ lang }: { lang: Lang }) {
         </section>
 
         {/* MAC */}
-        <section className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
+        <section>
+        <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
           <SectionHead id="mac" n="05" kicker={pick(t.mac.kicker, L)} title={pick(t.mac.title, L)} />
           <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.4fr]">
             <Reveal>
@@ -219,11 +220,14 @@ export default function Site({ lang }: { lang: Lang }) {
             </Reveal>
             <Reveal delay={0.1}><MacPreview cta={pick(t.mac.cta, L)} /></Reveal>
           </div>
+        </div>
         </section>
 
         {/* CONTACT */}
-        <section id="contact" className="bg-ink text-paper">
-          <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
+        <section id="contact" className="relative overflow-hidden bg-panel text-panel-fg">
+          <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-accent opacity-25 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-accent2 opacity-20 blur-3xl" aria-hidden />
+          <div className="relative mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-36">
             <p className="font-mono text-[12px] uppercase tracking-[0.25em] opacity-60"><span className="text-accent">06</span> — {pick(t.contact.kicker, L)}</p>
             <Reveal>
               <h2 className="mt-6 font-display text-[clamp(52px,10vw,150px)] leading-[0.9] tracking-[-0.02em]">{pick(t.contact.title, L)}</h2>
@@ -242,7 +246,7 @@ export default function Site({ lang }: { lang: Lang }) {
             </div>
             <footer className="mt-24 flex flex-col justify-between gap-3 border-t border-white/15 pt-6 font-mono text-[11.5px] uppercase tracking-wider opacity-60 md:flex-row">
               <span>© 2026 Achille Balme · {person.site}</span>
-              <span>{pick(t.footer, L)}</span>
+              <span className="flex flex-wrap gap-x-5 gap-y-1"><a href={pick(t.legalHref, L)} className="underline-offset-4 hover:underline">{pick(t.legal, L)}</a><span>{pick(t.footer, L)}</span></span>
             </footer>
           </div>
         </section>

@@ -69,8 +69,8 @@ export const t = {
         what: { fr: "Service militaire", en: "Military service" },
         where: { fr: "Armée suisse", en: "Swiss Armed Forces" },
         pts: {
-          fr: ["10 mois effectués : école de recrues, école de sous-officiers, paiement du galon", "Leadership, organisation, gestion du stress", "Cours de répétition à venir : 3 à 4 semaines par an"],
-          en: ["10 months completed: recruit school, NCO school, rank earned in the field", "Leadership, organisation, stress management", "Refresher courses ahead: 3 to 4 weeks a year"],
+          fr: ["10 mois effectués : école de recrues, école de sous-officiers, paiement du galon", "Leadership, organisation, gestion du stress"] ,
+          en: ["10 months completed: recruit school, NCO school, rank earned in the field", "Leadership, organisation, stress management"],
         },
       },
       {
@@ -155,7 +155,7 @@ export const t = {
     groups: [
       { h: { fr: "Développement", en: "Development" }, items: ["Java", "SQL", "JavaScript", "TypeScript", "HTML / CSS", "React", "Next.js", "Git / GitHub"] },
       { h: { fr: "Systèmes", en: "Systems" }, items: ["Windows", "macOS", "Linux", "Bash (notions)", "PowerShell (notions)"] },
-      { h: { fr: "Support et outils", en: "Support and tooling" }, items: ["ServiceNow", { fr: "Résolution d’incidents", en: "Incident resolution" }, { fr: "Gestion de parc", en: "Equipment management" }, { fr: "Diagnostic matériel et logiciel", en: "Hardware and software diagnostics" }, "Vercel", "Shopify"] },
+      { h: { fr: "Support et outils", en: "Support and tooling" }, items: ["ServiceNow", { fr: "Résolution d’incidents", en: "Incident resolution" }, { fr: "Gestion de parc", en: "Equipment management" }, { fr: "Diagnostic matériel et logiciel", en: "Hardware and software diagnostics" }, "Vercel", "Shopify", { fr: "Outils IA (Claude, ChatGPT)", en: "AI tools (Claude, ChatGPT)" }] },
     ] as { h: L<string>; items: (string | L<string>)[] }[],
     langs: {
       h: { fr: "Langues", en: "Languages" } as L<string>,
@@ -193,9 +193,11 @@ export const t = {
     copy: { fr: "Copier l’adresse", en: "Copy address" } as L<string>,
     copied: { fr: "Copié ✓", en: "Copied ✓" } as L<string>,
   },
+  legal: { fr: "Confidentialité et mentions légales", en: "Privacy and legal notice" } as L<string>,
+  legalHref: { fr: "/confidentialite", en: "/en/privacy" } as L<string>,
   footer: {
-    fr: "Fait main à Vevey, avec Next.js, TypeScript et Tailwind.",
-    en: "Handmade in Vevey with Next.js, TypeScript and Tailwind.",
+    fr: "Conçu à Vevey, avec Next.js, TypeScript et Tailwind.",
+    en: "Designed in Vevey with Next.js, TypeScript and Tailwind.",
   } as L<string>,
 };
 export const pick = <T,>(v: Record<Lang, T>, l: Lang): T => v[l];
