@@ -9,7 +9,7 @@ const pair = (fr: string, en: string, priority: number) => [
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pair("", "/en", 1),
-    { url: `${base}/mac/`, lastModified: new Date("2026-12-19"), priority: 0.7 },
+    { url: `${base}/mac`, lastModified: new Date("2026-12-19"), priority: 0.7 },
     ...pair("/confidentialite", "/en/privacy", 0.2),
   ];
 }
