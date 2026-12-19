@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Aperçu vivant du Mac : iframe 1440×900 réduite, chargée quand la section arrive à l'écran. */
-export default function MacPreview({ cta }: { cta: string }) {
+export default function MacPreview({ cta, href = "/mac/" }: { cta: string; href?: string }) {
   const box = useRef<HTMLAnchorElement>(null);
   const [scale, setScale] = useState(0.5);
   const [load, setLoad] = useState(false);
@@ -15,7 +15,7 @@ export default function MacPreview({ cta }: { cta: string }) {
     return () => { ro.disconnect(); io.disconnect(); };
   }, []);
   return (
-    <a ref={box} href="/mac/" aria-label={cta} className="group relative block overflow-hidden rounded-[18px] border border-line bg-[#0d0f14] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45)]" style={{ aspectRatio: "16 / 10" }}>
+    <a ref={box} href={href} aria-label={cta} className="group relative block overflow-hidden rounded-[18px] border border-line bg-[#0d0f14] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.45)]" style={{ aspectRatio: "16 / 10" }}>
       {load && (
         <iframe src="/mac/?embed" title="Aperçu du Mac" tabIndex={-1} loading="lazy" className="pointer-events-none absolute left-0 top-0 origin-top-left border-0" style={{ width: 1440, height: 900, transform: `scale(${scale})` }} />
       )}

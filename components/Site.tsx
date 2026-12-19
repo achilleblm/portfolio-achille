@@ -50,7 +50,7 @@ export default function Site({ lang }: { lang: Lang }) {
               </Reveal>
               <Reveal delay={0.28}>
                 <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <a href="/mac/" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">
+                  <a href={L === "en" ? "/mac/?from=en" : "/mac/"} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">
                     {pick(t.hero.ctaMac, L)} <Arrow />
                   </a>
                   <a href={person.cv} className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium transition hover:border-ink">
@@ -215,10 +215,10 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.4fr]">
             <Reveal>
               <p className="text-[17px] leading-8 text-mute">{pick(t.mac.text, L)}</p>
-              <a href="/mac/" className="group mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">{pick(t.mac.cta, L)} <Arrow /></a>
+              <a href={L === "en" ? "/mac/?from=en" : "/mac/"} className="group mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">{pick(t.mac.cta, L)} <Arrow /></a>
               <p className="mt-5 font-mono text-[11.5px] tracking-wide text-mute">{pick(t.mac.hint, L)}</p>
             </Reveal>
-            <Reveal delay={0.1}><MacPreview cta={pick(t.mac.cta, L)} /></Reveal>
+            <Reveal delay={0.1}><MacPreview cta={pick(t.mac.cta, L)} href={L === "en" ? "/mac/?from=en" : "/mac/"} /></Reveal>
           </div>
         </div>
         </section>
@@ -252,7 +252,7 @@ export default function Site({ lang }: { lang: Lang }) {
               </div>
               <nav className="flex flex-wrap gap-x-6 gap-y-2 opacity-80" aria-label="Footer">
                 <a href="#top" className="underline-offset-4 hover:underline">{L === "fr" ? "Haut de page" : "Back to top"}</a>
-                <a href="/mac/" className="underline-offset-4 hover:underline">{pick(t.macNav, L)}</a>
+                <a href={L === "en" ? "/mac/?from=en" : "/mac/"} className="underline-offset-4 hover:underline">{pick(t.macNav, L)}</a>
                 <a href={pick(t.legalHref, L)} className="underline-offset-4 hover:underline">{pick(t.legal, L)}</a>
               </nav>
             </footer>
