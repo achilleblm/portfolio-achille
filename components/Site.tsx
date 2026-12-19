@@ -166,7 +166,7 @@ export default function Site({ lang }: { lang: Lang }) {
               const cls = "group grid items-start gap-4 border-b border-line py-8 md:grid-cols-[48px_1.1fr_1.2fr_1fr] md:gap-8";
               return (
                 <Reveal key={p.n}>
-                  <li>{"href" in p && p.href ? <a href={p.href} className={cls}>{inner}</a> : <div className={cls}>{inner}</div>}</li>
+                  <li>{"href" in p && p.href ? <a href={p.href} className={cls} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{inner}</a> : <div className={cls}>{inner}</div>}</li>
                 </Reveal>
               );
             })}

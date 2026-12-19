@@ -131,17 +131,27 @@ export const t = {
         stack: ["Next.js", "TypeScript", "Tailwind", "Shopify"],
       },
       {
-        n: "03", title: "Mon Mac", meta: { fr: "Portfolio interactif", en: "Interactive portfolio" },
+        n: "03", title: "Dajuma", meta: { fr: "Site d’hôtels à Bali · version de travail", en: "Bali hotels website · work in progress" },
+        text: { fr: "Site de Puri Dajuma, deux hôtels familiaux dans l’ouest de Bali : présentation des adresses, histoire, journal, guides, réservation, disponible en cinq langues.", en: "Website for Puri Dajuma, two family-run hotels in West Bali: the properties, story, journal, guides and booking, available in five languages." },
+        stack: ["Vercel"], href: "https://dajuma-theta.vercel.app/",
+      },
+      {
+        n: "04", title: "PMS Hotelier", meta: { fr: "Logiciel hôtelier · en discussion", en: "Hotel software · under discussion" },
+        text: { fr: "Un PMS pour gérer réservations, chambres et quotidien d’un hôtel. Le projet est en discussion, le cadre n’est pas encore arrêté.", en: "A property management system for reservations, rooms and day-to-day hotel operations. The project is under discussion and the scope is not set yet." },
+        stack: [] as string[],
+      },
+      {
+        n: "05", title: "Mon Mac", meta: { fr: "Portfolio interactif", en: "Interactive portfolio" },
         text: { fr: "Un macOS complet dans le navigateur : Finder, Safari, Mission Control, Spotlight qui répond aux questions. Le CV, version bureau.", en: "A full macOS in the browser: Finder, Safari, Mission Control, a Spotlight that answers questions. The résumé, desktop edition." },
         stack: ["React", "TypeScript", "Zustand", "Motion"], href: "/mac/",
       },
       {
-        n: "04", title: "Sybiz", meta: { fr: "Projet web · démarrage", en: "Web project · early stage" },
+        n: "06", title: "Sybiz", meta: { fr: "Projet web · démarrage", en: "Web project · early stage" },
         text: { fr: "Un projet qui vient de démarrer. Le cadre se précise, cette ligne sera complétée au fil de l’avancement.", en: "A project that has just started. The scope is taking shape and this entry will grow with it." },
         stack: ["Vercel"],
       },
       {
-        n: "05", title: "WebCustom", meta: { fr: "Agence · 2024–2025", en: "Agency · 2024–2025" },
+        n: "07", title: "WebCustom", meta: { fr: "Agence · 2024–2025", en: "Agency · 2024–2025" },
         text: { fr: "Agence de marketing digital cofondée avec un associé. Arrêtée en octobre 2025 sans réalisations concrètes, mais très formatrice.", en: "Digital marketing agency co-founded with a partner. Closed in October 2025 without concrete deliveries, but a great teacher." },
         stack: [] as string[],
       },
