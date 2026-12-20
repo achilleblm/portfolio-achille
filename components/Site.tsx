@@ -44,24 +44,22 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 md:px-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:pb-28">
             <div className="min-w-0">
               <p className="text-[15px] text-mute">{pick(t.hero.role, L)} · {person.city}</p>
-              <h1 className="mt-4 font-display text-[clamp(64px,19vw,84px)] md:text-[clamp(84px,12vw,176px)] leading-[0.9]">
-                Achille<br />Balme<span className="text-accent">.</span>
+              <h1 className="mt-4 font-display text-[clamp(60px,17vw,80px)] md:text-[clamp(80px,10vw,144px)] leading-[0.9]">
+                Achille<br /><span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Balme</span><span className="text-accent2">.</span>
               </h1>
               <p className="mt-8 max-w-xl font-display text-[clamp(22px,2.4vw,30px)] leading-snug">{pick(t.hero.line, L)}</p>
-              <p className="mt-5 max-w-xl text-[16px] leading-7 text-mute">{pick(t.hero.lede, L)}</p>
-              <div className="mt-8 max-w-xl rounded-2xl border border-line bg-card p-4 pl-5">
-                <p className="flex items-center gap-2.5 text-[14px] font-medium"><span className="pulse-dot h-2 w-2 flex-none rounded-full bg-[#2fb457]" />{pick(t.hero.avail, L)}</p>
-                <p className="mt-1.5 text-[14px] leading-6 text-mute">{pick(t.hero.search, L)}</p>
-              </div>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={person.cv} className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a href={macHref} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">
+                  {pick(t.hero.ctaMac, L)} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </a>
+                <a href={person.cv} className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium transition hover:border-ink">
                   {pick(t.hero.ctaCv, L)} <span aria-hidden>↓</span>
                 </a>
-                <a href="#contact" className="inline-flex items-center rounded-full border border-line px-6 py-3.5 text-sm font-medium transition hover:border-ink">
-                  {pick(t.hero.ctaContact, L)}
-                </a>
-                <a href={macHref} className="link-u ml-1 text-sm font-medium text-mute hover:text-ink">{pick(t.hero.ctaMac, L)}</a>
+                <a href="#contact" className="link-u ml-1 text-sm font-medium text-mute hover:text-ink">{pick(t.hero.ctaContact, L)}</a>
               </div>
+              <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-line bg-card px-4 py-2 text-[13px]">
+                <span className="pulse-dot h-2 w-2 rounded-full bg-[#2fb457]" />{pick(t.hero.avail, L)}
+              </p>
             </div>
             <div className="justify-self-center w-full max-w-[500px]"><DevCard lang={L} /></div>
           </div>
@@ -106,11 +104,8 @@ export default function Site({ lang }: { lang: Lang }) {
                     {pick(t.projects.caseStudy, L)} <span aria-hidden>→</span>
                   </a>
                 </div>
-                <div className="lg:pt-10">
+                <div className="lg:pt-2">
                   <Flow steps={pick(t.projects.flow, L)} caption={pick(t.projects.flowCaption, L)} />
-                  <ul className="mt-8 divide-y divide-white/15 border-y border-white/15">
-                    {pick(featured.result, L).map((x) => <li key={x} className="py-3.5 text-[15px] leading-6">{x}</li>)}
-                  </ul>
                 </div>
               </div>
             </article>
