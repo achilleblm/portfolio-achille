@@ -18,7 +18,7 @@ export const TRACKS: Track[] = [
 ]
 
 /** Morceau affichable (créations locales ou catalogue en ligne). */
-export interface Song { id: string; title: string; artist: string; art?: string; duration: number; color: [string, string]; src?: string }
+export interface Song { id: string; title: string; artist: string; art?: string; duration: number; color: [string, string]; src?: string; /** extrait de 30 s d'un titre connu */ preview?: boolean; /** page du titre complet (Apple Music) */ link?: string }
 interface M {
   playing: boolean; idx: number; elapsed: number
   /** 'synth' : créations générées localement ; 'stream' : file d'attente du catalogue en ligne */

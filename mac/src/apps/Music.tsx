@@ -1,16 +1,24 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { fmtT, SYNTH_SONGS, useMusic, useNow, type Song } from '../music'
+import { search as searchAudius, searchKnown, trending } from '../audius'
 import { useStore } from '../store'
 
 /* Lecteur inspiré de l'interface d'un service de streaming : thème noir, vert, bibliothèque à gauche, lecteur en bas.
-   Contenu : créations générées localement par le navigateur (aucun service tiers). */
+   Contenu : titres connus en extraits de 30 s (recherche iTunes via le serveur du site), morceaux complets du catalogue libre Audius,
+   et créations générées localement. */
 
 const G = '#1ed760'
 const C = { base: '#000', panel: '#121212', card: '#181818', hover: '#1f1f1f', hi: '#2a2a2a', text: '#fff', dim: '#b3b3b3', mute: '#7a7a7a' }
 
 type PL = { key: string; name: string; desc: string; colors: [string, string]; genre?: string; local?: boolean; liked?: boolean }
-// Only original tracks generated in the browser: no third-party catalogue, no network.
 const PLAYLISTS: PL[] = [
+  { key: 'trending', name: 'Tendances du moment', desc: 'Les morceaux les plus écoutés cette semaine', colors: ['#e0457b', '#5b1a6b'] },
+  { key: 'lofi', name: 'Lo-fi pour coder', desc: 'Concentration, sans paroles', colors: ['#509bf5', '#1c2f6b'], genre: 'Lo-Fi' },
+  { key: 'electro', name: 'Électro', desc: 'Électronique, de la deep à la bass', colors: ['#00b3a4', '#0c3a42'], genre: 'Electronic' },
+  { key: 'rap', name: 'Rap', desc: 'Hip-hop et rap du moment', colors: ['#f59b23', '#8a2a14'], genre: 'Hip-Hop/Rap' },
+  { key: 'house', name: 'House', desc: 'Pour garder le rythme', colors: ['#8e44ec', '#2e1060'], genre: 'House' },
+  { key: 'chill', name: 'Chill', desc: 'Ambiances calmes', colors: ['#1db954', '#0b3d20'], genre: 'Ambient' },
+  { key: 'pop', name: 'Pop', desc: 'Refrains qui restent', colors: ['#e8115b', '#4a0a20'], genre: 'Pop' },
   { key: 'local', name: 'Créations originales', desc: 'Composées en direct par ton navigateur', colors: ['#f093fb', '#4a2f7a'], local: true },
 ]
 const LIKED: PL = { key: 'liked', name: 'Titres likés', desc: 'Tes coups de cœur', colors: ['#4b2fd6', '#8ec7c0'], liked: true }
@@ -36,7 +44,10 @@ function useSongs(pl: PL | null, liked: Song[]) {
     if (!pl) return
     if (pl.local) { setSt({ songs: SYNTH_SONGS, loading: false, error: false }); return }
     if (pl.liked) { setSt({ songs: liked, loading: false, error: false }); return }
-    setSt({ songs: SYNTH_SONGS, loading: false, error: false })
+    let live = true
+    setSt((s) => ({ ...s, loading: true }))
+    trending(pl.genre).then((songs) => live && setSt({ songs, loading: false, error: false })).catch(() => live && setSt({ songs: [], loading: false, error: true }))
+    return () => { live = false }
   }, [pl?.key, pl?.liked ? liked : null])
   return st
 }
@@ -145,7 +156,7 @@ export default function Music() {
                     <PlCover pl={p} size={46} radius={4} />
                     <span className="min-w-0">
                       <span className="block text-[15px] truncate" style={{ color: on ? G : '#fff' }}>{p.name}</span>
-                      <span className="block text-[13px] truncate" style={{ color: C.dim }}>{p.liked ? `Playlist · ${liked.length} titre${liked.length > 1 ? 's' : ''}` : p.local ? 'Playlist · Ce Mac' : 'Playlist'}</span>
+                      <span className="block text-[13px] truncate" style={{ color: C.dim }}>{p.liked ? `Playlist · ${liked.length} titre${liked.length > 1 ? 's' : ''}` : p.local ? 'Playlist · Ce Mac' : 'Playlist · Audius'}</span>
                     </span>
                   </button>
                 )
@@ -171,6 +182,9 @@ export default function Music() {
 type PlayProps = { playFrom: (l: Song[], i: number) => void; isCur: (s: Song) => boolean; playing: boolean }
 
 function Home({ hello, narrow, playlists, open, playFrom, isCur, playing }: { hello: string; narrow: boolean; playlists: PL[]; open: (k: string) => void } & PlayProps) {
+  const top = useSongs(playlists[0], [])
+  const lofi = useSongs(playlists[1], [])
+  const electro = useSongs(playlists[2], [])
   const head = playlists[0].colors[1]
   return (
     <div className="pb-8">
@@ -185,8 +199,12 @@ function Home({ hello, narrow, playlists, open, playFrom, isCur, playing }: { he
             </button>
           ))}
         </div>
+        {top.error && <Offline />}
+        <Row title="Tendances du moment" st={top} onMore={() => open('trending')} {...{ playFrom, isCur, playing }} />
+        <Row title="Lo-fi pour coder" st={lofi} onMore={() => open('lofi')} {...{ playFrom, isCur, playing }} />
+        <Row title="Électro" st={electro} onMore={() => open('electro')} {...{ playFrom, isCur, playing }} />
         <Row title="Créations originales" st={{ songs: SYNTH_SONGS, loading: false, error: false }} onMore={() => open('local')} {...{ playFrom, isCur, playing }} />
-        <p className="text-[11.5px] mt-8 px-1" style={{ color: C.mute }}>Musique : morceaux originaux composés en direct par ton navigateur. Interface d’inspiration, sans lien avec un service existant.</p>
+        <p className="text-[11.5px] mt-8 px-1" style={{ color: C.mute }}>Musique : catalogue libre Audius (morceaux complets mis en ligne par leurs artistes) ; dans la recherche, extraits de titres connus fournis par Apple Music. Interface d’inspiration, sans lien avec un service existant.</p>
       </div>
     </div>
   )
@@ -218,16 +236,19 @@ function Card({ s, on, onPlay }: { s: Song; on: boolean; onPlay: () => void }) {
 }
 
 /* ---------- Recherche ---------- */
+type Res = { known: Song[]; full: Song[]; loading: boolean; error: boolean }
 function Search({ q, open, playFrom, isCur, playing }: { q: string; open: (k: string) => void } & PlayProps) {
-  const [st, setSt] = useState<{ songs: Song[]; loading: boolean; error: boolean }>({ songs: [], loading: false, error: false })
+  const [st, setSt] = useState<Res>({ known: [], full: [], loading: false, error: false })
   const term = q.trim()
   useEffect(() => {
-    if (term.length < 2) { setSt({ songs: [], loading: false, error: false }); return }
+    if (term.length < 2) { setSt({ known: [], full: [], loading: false, error: false }); return }
     let live = true
     setSt((s) => ({ ...s, loading: true }))
     const t = setTimeout(() => {
       const local = SYNTH_SONGS.filter((s) => (s.title + s.artist).toLowerCase().includes(term.toLowerCase()))
-      if (live) setSt({ songs: local, loading: false, error: false })
+      let fullFailed = false
+      Promise.all([searchKnown(term), searchAudius(term).catch(() => { fullFailed = true; return [] as Song[] })])
+        .then(([known, full]) => live && setSt({ known, full: [...local, ...full], loading: false, error: fullFailed && !known.length }))
     }, 350)
     return () => { live = false; clearTimeout(t) }
   }, [term])
@@ -242,34 +263,45 @@ function Search({ q, open, playFrom, isCur, playing }: { q: string; open: (k: st
           </button>
         ))}
       </div>
+      <p className="text-[12.5px] mt-6" style={{ color: C.mute }}>Cherche un artiste ou un titre : les titres connus se jouent en extrait de 30 secondes, les morceaux du catalogue libre Audius en entier.</p>
     </div>
   )
-  const [best, ...rest] = st.songs
+  const top = st.known.length ? st.known : st.full
+  const best = top[0]
+  const side = top.slice(1, 5)
+  const fullRest = st.known.length ? st.full : st.full.slice(5)
+  const knownRest = st.known.slice(5)
   return (
     <div className="px-5 pt-5 pb-8">
-      {st.loading && !st.songs.length && <p style={{ color: C.dim }} className="text-[14px]">Recherche…</p>}
-      {!st.loading && !st.songs.length && <p style={{ color: C.dim }} className="text-[14px]">{st.error ? 'Le catalogue en ligne ne répond pas pour le moment.' : `Aucun résultat pour « ${term} ».`}</p>}
+      {st.loading && !best && <p style={{ color: C.dim }} className="text-[14px]">Recherche…</p>}
+      {!st.loading && !best && <p style={{ color: C.dim }} className="text-[14px]">{st.error ? 'Les catalogues en ligne ne répondent pas pour le moment.' : `Aucun résultat pour « ${term} ».`}</p>}
       {best && (
-        <div className="grid gap-6 lg:grid-cols-[minmax(240px,380px)_1fr]" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+        <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
           <div>
             <h3 className="text-[21px] font-bold tracking-[-0.02em] mb-2">Meilleur résultat</h3>
-            <div onDoubleClick={() => playFrom(st.songs, 0)} className="group relative rounded-lg p-5 transition hover:bg-[#282828]" style={{ background: C.card }}>
+            <div onDoubleClick={() => playFrom(top, 0)} className="group relative rounded-lg p-5 transition hover:bg-[#282828]" style={{ background: C.card }}>
               <Cover song={best} size={92} />
               <div className="mt-4 text-[26px] font-bold tracking-[-0.03em] truncate" style={{ color: isCur(best) ? G : '#fff' }}>{best.title}</div>
-              <div className="text-[14px] mt-0.5" style={{ color: C.dim }}>Titre · <span className="text-white">{best.artist}</span></div>
-              <div className={`absolute right-5 bottom-5 transition ${isCur(best) && playing ? '' : 'opacity-0 group-hover:opacity-100'}`}><GreenPlay on={isCur(best) && playing} onClick={() => playFrom(st.songs, 0)} /></div>
+              <div className="text-[14px] mt-0.5 flex items-center gap-2 min-w-0" style={{ color: C.dim }}>{best.preview && <Badge />}<span className="truncate">Titre · <span className="text-white">{best.artist}</span></span></div>
+              <div className={`absolute right-5 bottom-5 transition ${isCur(best) && playing ? '' : 'opacity-0 group-hover:opacity-100'}`}><GreenPlay on={isCur(best) && playing} onClick={() => playFrom(top, 0)} /></div>
             </div>
           </div>
           <div className="min-w-0">
             <h3 className="text-[21px] font-bold tracking-[-0.02em] mb-2">Titres</h3>
-            {rest.slice(0, 4).map((s, i) => <TrackRow key={s.id} s={s} n={i + 2} compact on={isCur(s)} playing={playing} onPlay={() => playFrom(st.songs, i + 1)} />)}
+            {side.map((s, i) => <TrackRow key={s.id} s={s} n={i + 2} compact on={isCur(s)} playing={playing} onPlay={() => playFrom(top, i + 1)} />)}
           </div>
         </div>
       )}
-      {rest.length > 4 && <Shelf title="Autres titres"><div>{rest.slice(4).map((s, i) => <TrackRow key={s.id} s={s} n={i + 6} on={isCur(s)} playing={playing} onPlay={() => playFrom(st.songs, i + 5)} />)}</div></Shelf>}
+      {knownRest.length > 0 && <Shelf title="Plus de titres connus"><div>{knownRest.map((s, i) => <TrackRow key={s.id} s={s} n={i + 6} on={isCur(s)} playing={playing} onPlay={() => playFrom(st.known, i + 5)} />)}</div></Shelf>}
+      {fullRest.length > 0 && <Shelf title="Morceaux complets · catalogue libre"><div>{fullRest.map((s, i) => <TrackRow key={s.id} s={s} n={i + 1} on={isCur(s)} playing={playing} onPlay={() => playFrom(fullRest, i)} />)}</div></Shelf>}
+      {best && <p className="text-[11.5px] mt-8" style={{ color: C.mute }}>Extraits fournis par Apple Music, morceaux complets par Audius.</p>}
     </div>
   )
 }
+const Badge = () => <span className="flex-none rounded-[3px] px-1 text-[9.5px] font-bold uppercase tracking-wide leading-[15px]" style={{ background: '#b3b3b3', color: '#000' }}>Extrait</span>
+const Ext = ({ href }: { href: string }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="flex-none text-[12px] hover:text-white hover:underline" style={{ color: C.dim }} title="Écouter le titre complet sur Apple Music">Apple Music ↗</a>
+)
 
 /* ---------- Playlist ---------- */
 function Playlist({ pl, liked, narrow, playFrom, isCur, playing, isLiked, toggleLike }: { pl: PL; liked: Song[]; narrow: boolean; isLiked: (id: string) => boolean; toggleLike: (s: Song) => void } & PlayProps) {
@@ -285,7 +317,7 @@ function Playlist({ pl, liked, narrow, playFrom, isCur, playing, isLiked, toggle
           <div className="text-[13px] font-semibold">Playlist</div>
           <h2 className="font-extrabold tracking-[-0.04em] leading-none mt-1.5 mb-3" style={{ fontSize: narrow ? 30 : Math.max(36, Math.min(64, 760 / Math.max(8, pl.name.length))) }}>{pl.name}</h2>
           <div className="text-[13.5px]" style={{ color: 'rgba(255,255,255,.75)' }}>{pl.desc}</div>
-          <div className="text-[13.5px] mt-1"><b>{pl.local ? 'Ce Mac' : pl.liked ? 'Toi' : 'Ce Mac'}</b> · {st.songs.length} titres{total ? `, ${Math.floor(total / 60)} min` : ''}</div>
+          <div className="text-[13.5px] mt-1"><b>{pl.local ? 'Ce Mac' : pl.liked ? 'Toi' : 'Audius'}</b> · {st.songs.length} titres{total ? `, ${Math.floor(total / 60)} min` : ''}</div>
         </div>
       </div>
       <div className="relative" style={{ background: `linear-gradient(180deg, ${pl.colors[1]}55, transparent 220px)` }}>
@@ -313,7 +345,7 @@ function TrackRow({ s, n, on, playing, onPlay, liked, onLike, compact }: { s: So
       </button>
       <div className="flex items-center gap-3 min-w-0">
         <Cover song={s} size={40} radius={4} />
-        <div className="min-w-0"><div className="text-[15px] truncate" style={{ color: on ? G : '#fff' }}>{s.title}</div><div className="text-[13.5px] truncate group-hover:text-white" style={{ color: C.dim }}>{s.artist}</div></div>
+        <div className="min-w-0"><div className="text-[15px] truncate" style={{ color: on ? G : '#fff' }}>{s.title}</div><div className="text-[13.5px] flex items-center gap-1.5 min-w-0 group-hover:text-white" style={{ color: C.dim }}>{s.preview && <Badge />}<span className="truncate">{s.artist}</span>{s.link && <span className="hidden group-hover:inline-flex ml-1"><Ext href={s.link} /></span>}</div></div>
       </div>
       {!compact && <button aria-label={liked ? 'Retirer des titres likés' : 'Ajouter aux titres likés'} onClick={onLike} className={`justify-self-center ${liked ? '' : 'opacity-0 group-hover:opacity-100'}`} style={{ color: C.dim }}>{onLike ? I.heart(!!liked) : null}</button>}
       <span className="text-right text-[13.5px] tabular-nums" style={{ color: C.dim }}>{s.duration ? fmtT(s.duration) : ''}</span>
@@ -346,7 +378,7 @@ function Player({ narrow, liked, onLike }: { narrow: boolean; liked: boolean; on
     <div className={`flex-none flex items-center gap-3 px-3 ${narrow ? 'h-[76px]' : 'h-[80px]'}`} style={{ background: C.base }}>
       <div className={`flex items-center gap-3 min-w-0 ${narrow ? 'flex-1' : 'w-[30%]'}`}>
         <Cover song={now} size={54} radius={4} />
-        <div className="min-w-0"><div className="text-[14px] font-medium truncate">{now.title}</div><div className="text-[12px] truncate" style={{ color: C.dim }}>{now.artist}</div></div>
+        <div className="min-w-0"><div className="text-[14px] font-medium truncate">{now.title}</div><div className="text-[12px] flex items-center gap-1.5 min-w-0" style={{ color: C.dim }}>{now.preview && <Badge />}<span className="truncate">{now.artist}</span></div>{now.link && !narrow && <Ext href={now.link} />}</div>
         <button aria-label={liked ? 'Retirer des titres likés' : 'Ajouter aux titres likés'} onClick={onLike} className="flex-none ml-1" style={{ color: C.dim }}>{I.heart(liked)}</button>
       </div>
       <div className={`flex flex-col items-center ${narrow ? '' : 'flex-1 max-w-[720px]'}`}>
