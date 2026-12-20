@@ -25,6 +25,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Custom 404 for unknown URLs (the app has two root layouts: FR and EN)
+  experimental: { globalNotFound: true },
   // Le « Mac » est un build Vite statique servi depuis public/mac
   async rewrites() {
     return [{ source: "/mac", destination: "/mac/index.html" }, { source: "/mac/", destination: "/mac/index.html" }];

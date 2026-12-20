@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { setRootData, useRootData, useScrolledPast } from "@/lib/rootData";
 import { t, pick, type Lang } from "@/data/site";
 import PalettePicker from "./PalettePicker";
@@ -8,6 +8,20 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
   const scrolled = useScrolledPast(24);
   const dark = useRootData("theme", "light") === "dark";
   const [menu, setMenu] = useState(false);
+  // Highlights the section currently on screen in the navigation (home page only)
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const ids = pick(t.nav, lang).map(([id]) => id);
+    // Observe the whole <section> around each anchor, so the item stays lit while reading it.
+    const map = new Map<Element, string>();
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) map.set(el.closest("section") ?? el, id); });
+    if (!map.size) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(map.get(e.target) ?? "");
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    map.forEach((_, el) => io.observe(el));
+    return () => io.disconnect();
+  }, [lang]);
   const toggle = () => setRootData("theme", dark ? "light" : "dark");
   const other = alt ?? (lang === "fr" ? "/en" : "/");
   const home = lang === "fr" ? "/" : "/en";
@@ -20,7 +34,7 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
         </a>
         <nav className="hidden items-center gap-7 text-[13.5px] text-mute lg:flex">
           {pick(t.nav, lang).map(([id, label]) => (
-            <a key={id} href={`${home}#${id}`} className="link-u transition-colors hover:text-ink">{label}</a>
+            <a key={id} href={`${home}#${id}`} aria-current={active === id ? "true" : undefined} className={`link-u transition-colors hover:text-ink ${active === id ? "text-ink" : ""}`}>{label}</a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
