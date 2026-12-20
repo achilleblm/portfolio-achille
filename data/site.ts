@@ -15,8 +15,8 @@ export const person = {
 
 export const t = {
   nav: {
-    fr: [["profil", "Profil"], ["parcours", "Parcours"], ["projets", "Projets"], ["competences", "Compétences"], ["contact", "Contact"]],
-    en: [["profil", "Profile"], ["parcours", "Experience"], ["projets", "Projects"], ["competences", "Skills"], ["contact", "Contact"]],
+    fr: [["profil", "Profil"], ["projets", "Projets"], ["parcours", "Parcours"], ["competences", "Compétences"], ["contact", "Contact"]],
+    en: [["profil", "Profile"], ["projets", "Projects"], ["parcours", "Experience"], ["competences", "Skills"], ["contact", "Contact"]],
   } as L<string[][]>,
   macNav: { fr: "Version Mac", en: "Mac version" } as L<string>,
   hero: {
@@ -30,7 +30,12 @@ export const t = {
       en: "Five years at Jaeger-LeCoultre building internal tools that hold up, then making them pleasant to use. I like clean code, processes that run themselves and things that are well finished.",
     } as L<string>,
     avail: { fr: "Disponible dès le 1er janvier 2027", en: "Available from 1 January 2027" } as L<string>,
-    ctaMac: { fr: "Ouvrir mon Mac", en: "Open my Mac" } as L<string>,
+    ctaMac: { fr: "Explorer la version Mac", en: "Explore the Mac version" } as L<string>,
+    ctaContact: { fr: "Me contacter", en: "Get in touch" } as L<string>,
+    search: {
+      fr: "Je cherche un CDI ou un CDD de 6 à 12 mois, comme développeur ou technicien IT, entre Vevey, Montreux et Lausanne.",
+      en: "I am looking for a permanent role or a 6 to 12 month contract, as a developer or IT technician, around Vevey, Montreux and Lausanne.",
+    } as L<string>,
     ctaCv: { fr: "Télécharger le CV", en: "Download CV" } as L<string>,
     local: { fr: "Heure à Vevey", en: "Time in Vevey" } as L<string>,
     scroll: { fr: "Défiler", en: "Scroll" } as L<string>,
@@ -43,6 +48,7 @@ export const t = {
   ] as { v: number | string; s: string; l: L<string> }[],
   profile: {
     kicker: { fr: "Profil", en: "Profile" } as L<string>,
+    heading: { fr: "Profil", en: "Profile" } as L<string>,
     title: {
       fr: "Un développeur de terrain, à l’aise du code à la hotline.",
       en: "A hands-on developer, comfortable from code to help desk.",
@@ -108,46 +114,28 @@ export const t = {
     ],
   },
   projects: {
-    kicker: { fr: "Projets", en: "Projects" } as L<string>,
-    title: { fr: "Ce que j’ai construit, et ce que je construis.", en: "What I have built, and what I am building." } as L<string>,
-    featured: {
-      tag: { fr: "À la une · Projet de fin d’apprentissage", en: "Featured · Final apprenticeship project" } as L<string>,
-      title: { fr: "Gestion mondiale des points de vente", en: "Global point-of-sale management" } as L<string>,
-      org: "Jaeger-LeCoultre · 2025",
-      text: {
-        fr: "Évolution d’une application interne qui gère les boutiques du monde entier : ouverture et fermeture automatisées, traitements planifiés, mises à jour en base, intégrations XML, et refonte d’une interface héritée.",
-        en: "Evolution of an internal application that manages boutiques worldwide: automated opening and closing, scheduled processing, database updates, XML integrations and a rebuilt legacy interface.",
-      } as L<string>,
-      impact: {
-        fr: ["Ouvertures et fermetures de boutiques automatisées", "Moins d’opérations administratives manuelles", "Fiabilité accrue grâce aux traitements planifiés", "Interface héritée modernisée"],
-        en: ["Boutique opening and closing automated", "Fewer manual administrative operations", "More reliable thanks to scheduled processing", "Legacy interface modernised"],
-      } as L<string[]>,
-      stack: ["Java", "JSP", "SQL", "XML", "Maven", "Git"],
-    },
-    list: [
-      {
-        n: "02", title: "Bô & Rétro", meta: { fr: "E-commerce · en cours", en: "E-commerce · in progress" },
-        text: { fr: "Boutique en ligne pour une brocante vintage familiale : direction artistique chaleureuse, catalogue et paiement via Shopify.", en: "Online shop for a family-run vintage store: warm art direction, catalogue and checkout powered by Shopify." },
-        stack: ["Next.js", "TypeScript", "Tailwind", "Shopify"],
-      },
-      {
-        n: "03", title: "Dajuma", meta: { fr: "Site d’hôtels à Bali · version de travail", en: "Bali hotels website · work in progress" },
-        text: { fr: "Site de Puri Dajuma, deux hôtels familiaux dans l’ouest de Bali : présentation des adresses, histoire, journal, guides, réservation, disponible en cinq langues.", en: "Website for Puri Dajuma, two family-run hotels in West Bali: the properties, story, journal, guides and booking, available in five languages." },
-        stack: ["Vercel"], href: "https://dajuma-theta.vercel.app/",
-      },
-      {
-        n: "04", title: "PMS Hotelier", meta: { fr: "Site d’un éditeur de logiciel hôtelier · en cours", en: "Hotel software vendor website · in progress" },
-        text: { fr: "Nouveau site pour PMS Hôtelier, éditeur d’un logiciel de gestion hôtelière : refonte complète de pmshotelier.com, avec la gestion multi-points de vente et le yield management mis en avant. La version de développement est en ligne.", en: "New website for PMS Hôtelier, a hotel management software vendor: a full rebuild of pmshotelier.com that puts multi-outlet POS and yield management front and centre. The development version is live." },
-        stack: ["Vercel"], href: "https://pmshotelier-dev.vercel.app/",
-      },
-      {
-        n: "05", title: "Mon Mac", meta: { fr: "Portfolio interactif", en: "Interactive portfolio" },
-        text: { fr: "Un macOS complet dans le navigateur : Finder, Safari, Mission Control, Spotlight qui répond aux questions. Le CV, version bureau.", en: "A full macOS in the browser: Finder, Safari, Mission Control, a Spotlight that answers questions. The résumé, desktop edition." },
-        stack: ["React", "TypeScript", "Zustand", "Motion"], href: "/mac/",
-      },
-    ],
-    open: { fr: "Ouvrir", en: "Open" } as L<string>,
-    impactLabel: { fr: "Impact", en: "Impact" } as L<string>,
+    title: { fr: "Projets", en: "Projects" } as L<string>,
+    featuredTitle: { fr: "Ce que j’ai construit, et ce que je construis.", en: "What I have built, and what I am building." } as L<string>,
+    lead: {
+      fr: "Une application métier livrée chez Jaeger-LeCoultre, et des sites que je conçois et développe pour de vrais clients.",
+      en: "A business application delivered at Jaeger-LeCoultre, and websites I design and build for real clients.",
+    } as L<string>,
+    caseStudy: { fr: "Lire l’étude de cas", en: "Read the case study" } as L<string>,
+    internalNote: { fr: "Application interne : pas de captures publiques, par confidentialité.", en: "Internal application: no public screenshots, for confidentiality." } as L<string>,
+    context: { fr: "Contexte", en: "Context" } as L<string>,
+    role: { fr: "Mon rôle", en: "My role" } as L<string>,
+    work: { fr: "Ce que j’ai fait", en: "What I did" } as L<string>,
+    result: { fr: "Résultat", en: "Outcome" } as L<string>,
+    stack: { fr: "Technologies", en: "Technologies" } as L<string>,
+    status: { fr: "Statut", en: "Status" } as L<string>,
+    year: { fr: "Année", en: "Year" } as L<string>,
+    back: { fr: "← Tous les projets", en: "← All projects" } as L<string>,
+    next: { fr: "Projet suivant", en: "Next project" } as L<string>,
+    flow: {
+      fr: ["Référentiel des boutiques", "Traitements planifiés", "Base de données", "Échanges XML", "Interface métier"],
+      en: ["Boutique reference data", "Scheduled jobs", "Database", "XML exchanges", "Business interface"],
+    } as L<string[]>,
+    flowCaption: { fr: "Schéma simplifié du fonctionnement, sans détail confidentiel.", en: "Simplified diagram of how it works, without confidential details." } as L<string>,
   },
   skills: {
     kicker: { fr: "Compétences", en: "Skills" } as L<string>,

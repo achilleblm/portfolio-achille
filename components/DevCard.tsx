@@ -29,7 +29,6 @@ export default function DevCard({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setN(0);
     let i = 0;
     const id = setInterval(() => { i += 2; setN(i); if (i >= total) clearInterval(id); }, 22);
     return () => clearInterval(id);
@@ -42,7 +41,8 @@ export default function DevCard({ lang }: { lang: Lang }) {
   };
   const reset = () => { if (card.current) card.current.style.transform = "perspective(900px) rotateY(0) rotateX(0)"; };
 
-  let left = n;
+  // Start offset of each line, so each segment knows how many of its characters are already typed.
+  const starts = L.reduce<number[]>((acc, line, i) => [...acc, i === 0 ? 0 : acc[i - 1] + L[i - 1].reduce((m, [t]) => m + t.length, 0)], []);
   return (
     <div onMouseMove={move} onMouseLeave={reset} className="relative w-full max-w-[520px]">
       <div className="blob -right-10 -top-10 h-56 w-56 bg-accent2" aria-hidden />
@@ -55,7 +55,8 @@ export default function DevCard({ lang }: { lang: Lang }) {
           {L.map((line, i) => (
             <div key={i} className="whitespace-pre">
               {line.map(([t, c], k) => {
-                const shown = Math.max(0, Math.min(t.length, left)); left -= t.length;
+                const before = starts[i] + line.slice(0, k).reduce((m, [x]) => m + x.length, 0);
+                const shown = Math.max(0, Math.min(t.length, n - before));
                 return <span key={k} className={c}>{t.slice(0, shown)}<span className="opacity-0">{t.slice(shown)}</span></span>;
               })}
               {i === L.length - 1 && <span className="ml-0.5 inline-block h-[1.1em] w-[7px] translate-y-[3px] animate-pulse bg-accent" />}

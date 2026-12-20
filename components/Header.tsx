@@ -1,35 +1,26 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { setRootData, useRootData, useScrolledPast } from "@/lib/rootData";
 import { t, pick, type Lang } from "@/data/site";
 import PalettePicker from "./PalettePicker";
 
-export default function Header({ lang }: { lang: Lang }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [dark, setDark] = useState(false);
+export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
+  const scrolled = useScrolledPast(24);
+  const dark = useRootData("theme", "light") === "dark";
   const [menu, setMenu] = useState(false);
-  useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 24);
-    f(); window.addEventListener("scroll", f, { passive: true });
-    setDark(document.documentElement.dataset.theme === "dark");
-    return () => window.removeEventListener("scroll", f);
-  }, []);
-  const toggle = () => {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch {}
-    setDark(!dark);
-  };
-  const other = lang === "fr" ? "/en" : "/";
+  const toggle = () => setRootData("theme", dark ? "light" : "dark");
+  const other = alt ?? (lang === "fr" ? "/en" : "/");
+  const home = lang === "fr" ? "/" : "/en";
   return (
     <header className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || menu ? "border-b border-line bg-paper/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-8">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Achille Balme">
+        <a href={`${home}#top`} className="flex items-center gap-2.5" aria-label="Achille Balme">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-[14px] font-bold text-paper">AB</span>
           <span className="hidden text-sm font-medium tracking-tight sm:block">Achille Balme</span>
         </a>
         <nav className="hidden items-center gap-7 text-[13.5px] text-mute lg:flex">
           {pick(t.nav, lang).map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="link-u transition-colors hover:text-ink">{label}</a>
+            <a key={id} href={`${home}#${id}`} className="link-u transition-colors hover:text-ink">{label}</a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -56,7 +47,7 @@ export default function Header({ lang }: { lang: Lang }) {
       {menu && (
         <nav className="border-b border-line bg-paper/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden" aria-label="Menu">
           {pick(t.nav, lang).map(([id, label]) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className="block border-b border-line py-4 font-display text-[26px] leading-none">{label}</a>
+            <a key={id} href={`${home}#${id}`} onClick={() => setMenu(false)} className="block border-b border-line py-4 font-display text-[26px] leading-none">{label}</a>
           ))}
           <a href={lang === "en" ? "/mac/?from=en" : "/mac/"} className="mt-5 flex items-center justify-center rounded-full bg-ink px-5 py-3.5 text-sm font-medium text-paper">{pick(t.macNav, lang)} →</a>
         </nav>

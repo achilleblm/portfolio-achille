@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/data/site";
+import { setRootData, useRootData } from "@/lib/rootData";
 
 export const palettes = [
   { id: "cobalt", fr: "Cobalt", en: "Cobalt", c: ["#3b5bff", "#2fb4ff"] },
@@ -12,19 +13,14 @@ export const palettes = [
 
 export default function PalettePicker({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
-  const [cur, setCur] = useState("cobalt");
+  const cur = useRootData("palette", "cobalt");
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    setCur(document.documentElement.dataset.palette || "cobalt");
     const off = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("pointerdown", off);
     return () => document.removeEventListener("pointerdown", off);
   }, []);
-  const pick = (id: string) => {
-    document.documentElement.dataset.palette = id;
-    try { localStorage.setItem("palette", id); } catch {}
-    setCur(id);
-  };
+  const pick = (id: string) => setRootData("palette", id);
   const active = palettes.find((p) => p.id === cur) ?? palettes[0];
   return (
     <div ref={ref} className="relative">

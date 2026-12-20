@@ -77,10 +77,6 @@ body {
 .blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.35; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate3d(40px, 30px, 0) scale(1.1); } }
 
-.marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
 .pulse-dot { position: relative; }
 .pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
@@ -89,9 +85,9 @@ body {
 .link-u:hover { background-size: 100% 1px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee, .pulse-dot::after, .blob { animation: none; }
+  .pulse-dot::after, .blob { animation: none; }
   html { scroll-behavior: auto; }
 }
 @media print { .no-print { display: none !important; } }
 
-@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
