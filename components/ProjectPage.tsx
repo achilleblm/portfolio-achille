@@ -24,7 +24,7 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
   return (
     <>
       <Header lang={L} alt={projectHref(p.id, L === "fr" ? "en" : "fr")} />
-      <main id="top" className="pt-28 md:pt-32">
+      <main id="main" className="pt-28 md:pt-32">
         <article>
           <header className="mx-auto max-w-[1240px] px-5 md:px-8">
             <a href={`${homeHref(L)}#projets`} className="link-u text-[14px] text-mute hover:text-ink">{pick(t.projects.back, L)}</a>
