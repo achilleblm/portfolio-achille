@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Build Vite statique du Mac (dépôt mon-mac)
     "public/mac/**",
+    "mac/**",
   ]),
 ]);
 
