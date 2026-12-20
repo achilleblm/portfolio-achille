@@ -54,7 +54,11 @@ const nextConfig: NextConfig = {
     return [{ source: "/mac", destination: "/mac/index.html" }, { source: "/mac/", destination: "/mac/index.html" }];
   },
   async redirects() {
-    return [{ source: "/cv", destination: "/CV_Achille_Balme.pdf", permanent: false }];
+    return [
+      { source: "/cv", destination: "/CV_Achille_Balme.pdf", permanent: false },
+      // One canonical domain: the default vercel.app alias redirects to achillebalme.dev
+      { source: "/:path*", has: [{ type: "host", value: "achillebalme.vercel.app" }], destination: "https://achillebalme.dev/:path*", permanent: true },
+    ];
   },
   async headers() {
     return [
