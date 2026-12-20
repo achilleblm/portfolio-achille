@@ -242,7 +242,7 @@ export const projects: Project[] = [
     title: { fr: "Mon Mac", en: "Mon Mac" },
     year: "2026",
     kind: { fr: "Portfolio interactif", en: "Interactive portfolio" },
-    status: { fr: "En ligne", en: "Live" },
+    status: { fr: "Terminé", en: "Completed" },
     summary: {
       fr: "Un bureau macOS complet dans le navigateur : fenêtres, Dock, Finder, Safari, Spotlight qui répond aux questions. Version iPhone sur mobile.",
       en: "A full macOS desktop in the browser: windows, Dock, Finder, Safari, a Spotlight that answers questions. iPhone version on mobile.",
