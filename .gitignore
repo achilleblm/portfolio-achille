@@ -44,3 +44,7 @@ next-env.d.ts
 /public/mac/
 /mac/node_modules/
 /mac/dist/
+
+# Playwright
+/test-results/
+/playwright-report/
