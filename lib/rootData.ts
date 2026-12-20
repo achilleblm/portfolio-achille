@@ -29,8 +29,3 @@ export function useScrolledPast(y: number) {
   return useSyncExternalStore(subscribeScroll, () => window.scrollY > y, () => false);
 }
 
-const noop = () => () => {};
-/** "⌘K" on Apple devices, "Ctrl K" elsewhere ("⌘K" during server render). */
-export function useShortcutLabel() {
-  return useSyncExternalStore(noop, () => (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K"), () => "⌘K");
-}

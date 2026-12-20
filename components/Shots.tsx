@@ -3,14 +3,12 @@ import type { Lang, Project } from "@/content/projects";
 
 /** Desktop screenshot in a light browser frame, with the phone screenshot overlapping its corner. */
 export default function Shots({ p, lang, priority = false, large = false }: { p: Project; lang: Lang; priority?: boolean; large?: boolean }) {
-  // Same name on the home page and on the case study: the browser morphs one into the other on navigation.
-  const vt = { viewTransitionName: `shot-${p.id}` } as React.CSSProperties;
   const desktop = p.images?.find((i) => i.device === "desktop");
   const mobile = p.images?.find((i) => i.device === "mobile");
   if (!desktop) return null;
   const host = p.url?.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
-    <div className={`relative ${mobile ? "pb-10 pr-8 sm:pr-14" : ""}`} style={vt}>
+    <div className={`relative ${mobile ? "pb-10 pr-8 sm:pr-14" : ""}`}>
       <figure className="overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_30px_60px_-35px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden>
           <i className="h-2.5 w-2.5 rounded-full bg-line" /><i className="h-2.5 w-2.5 rounded-full bg-line" /><i className="h-2.5 w-2.5 rounded-full bg-line" />

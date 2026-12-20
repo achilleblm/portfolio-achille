@@ -1,13 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { setRootData, useRootData, useScrolledPast, useShortcutLabel } from "@/lib/rootData";
+import { setRootData, useRootData, useScrolledPast } from "@/lib/rootData";
 import { t, pick, type Lang } from "@/data/site";
 import PalettePicker from "./PalettePicker";
 import CommandPalette from "./CommandPalette";
 
 export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
   const scrolled = useScrolledPast(24);
-  const kbd = useShortcutLabel();
   const dark = useRootData("theme", "light") === "dark";
   const [menu, setMenu] = useState(false);
   // Highlights the section currently on screen in the navigation (home page only)
@@ -29,7 +28,7 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
   const home = lang === "fr" ? "/" : "/en";
   return (
     <>
-    <a href="#main" className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">
+    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">
       {lang === "fr" ? "Aller au contenu" : "Skip to content"}
     </a>
     <CommandPalette lang={lang} alt={alt} />
@@ -45,14 +44,6 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            aria-label={lang === "fr" ? `Rechercher (${kbd})` : `Search (${kbd})`} aria-keyshortcuts="Meta+K Control+K"
-            className="hidden h-9 items-center gap-2 rounded-full border border-line pl-3 pr-1.5 text-[12.5px] text-mute transition hover:border-ink hover:text-ink md:flex"
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-            <kbd className="rounded-full bg-paper2 px-2 py-0.5 font-mono text-[11px]">{kbd}</kbd>
-          </button>
           <a href={other} hrefLang={lang === "fr" ? "en" : "fr"} className="grid h-9 min-w-9 place-items-center rounded-full border border-line px-2.5 font-mono text-[11px] uppercase tracking-widest text-mute transition hover:border-ink hover:text-ink">
             {lang === "fr" ? "EN" : "FR"}
           </a>

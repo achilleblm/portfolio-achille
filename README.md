@@ -37,8 +37,7 @@ npm run screenshots  # refait les captures des projets depuis leurs sites
 
 - **CI** (`.github/workflows/ci.yml`) : à chaque push, lint, build et tests de bout en bout (pages FR/EN, études de cas, 404, ⌘K, Mac, sitemap, en-têtes de sécurité).
 - **Captures** (`.github/workflows/screenshots.yml`) : chaque lundi, les captures sont refaites depuis les sites (`shotUrl` dans `content/projects.ts`) et une pull request est ouverte si elles ont changé.
-- **Transitions** : View Transitions entre l’accueil et les études de cas (désactivées si « réduire les animations » est actif).
-- **Impression** : ⌘P ou la commande « Imprimer » de ⌘K donne une version claire, façon CV.
+- **Easter egg** : ⌘K / Ctrl K ouvre une palette de commandes (signalée seulement dans la console).
 
 `public/mac/` est généré à chaque build (il n’est plus versionné). Pour travailler sur le Mac seul : `cd mac && npm run dev`.
 
