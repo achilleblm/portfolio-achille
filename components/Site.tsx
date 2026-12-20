@@ -36,15 +36,16 @@ export default function Site({ lang }: { lang: Lang }) {
   return (
     <>
       <Header lang={L} />
-      <main id="top">
+      <main id="main">
         {/* HERO: who, what, available when, and the two actions a recruiter wants */}
-        <section className="relative overflow-hidden pt-28 md:pt-32">
+        {/* Fills exactly one screen (minus nothing: the fixed header overlays the top padding), content centred vertically */}
+        <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-16">
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
           <div className="blob -left-32 top-10 h-[420px] w-[420px] bg-accent" aria-hidden />
-          <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-5 pb-20 md:px-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:pb-28">
+          <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-12 px-5 py-14 md:px-8 md:py-16 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
             <div className="min-w-0">
               <p className="text-[15px] text-mute">{pick(t.hero.role, L)} · {person.city}</p>
-              <h1 className="mt-4 font-display text-[clamp(60px,17vw,80px)] md:text-[clamp(80px,10vw,144px)] leading-[0.9]">
+              <h1 className="mt-4 font-display text-[clamp(60px,17vw,80px)] md:text-[clamp(80px,10vw,144px)] lg:[@media(max-height:800px)]:text-[clamp(72px,8vw,112px)] leading-[0.9]">
                 Achille<br /><span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Balme</span><span className="text-accent2">.</span>
               </h1>
               <p className="mt-8 max-w-xl font-display text-[clamp(22px,2.4vw,30px)] leading-snug">{pick(t.hero.line, L)}</p>
