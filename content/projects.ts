@@ -31,6 +31,7 @@ export interface Project {
   urlLabel?: T;
   devUrl?: string; // working / development version, while the project is in progress
   devLabel?: T;
+  shotUrl?: string; // page screenshotted by scripts/screenshots.mjs (the most up-to-date version)
   images?: ProjectImage[];
   internal?: boolean; // confidential work, no screenshots
   featured?: boolean;
@@ -132,6 +133,7 @@ export const projects: Project[] = [
     },
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Shopify", "Vercel"],
     url: "https://bo-et-retro.ch/",
+    shotUrl: "https://bo-et-retro-v2.vercel.app/",
     urlLabel: { fr: "Voir le site", en: "Visit the site" },
     images: [
       { src: "/projets/bo-et-retro-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil de Bô & Rétro sur ordinateur", en: "Bô & Rétro home page on desktop" } },
@@ -179,6 +181,7 @@ export const projects: Project[] = [
     url: "https://dajuma.com/",
     urlLabel: { fr: "Voir le site", en: "Visit the site" },
     devUrl: "https://dajuma-dev.vercel.app/",
+    shotUrl: "https://dajuma-dev.vercel.app/fr/home/",
     devLabel: { fr: "Version de travail", en: "Working version" },
     images: [
       { src: "/projets/dajuma-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil de Puri Dajuma sur ordinateur, avec les deux hôtels", en: "Puri Dajuma home page on desktop, showing both hotels" } },
@@ -226,6 +229,7 @@ export const projects: Project[] = [
     url: "https://pmshotelier.com/",
     urlLabel: { fr: "Voir le site", en: "Visit the site" },
     devUrl: "https://pmshotelier-dev.vercel.app/",
+    shotUrl: "https://pmshotelier-dev.vercel.app/",
     devLabel: { fr: "Version de développement", en: "Development version" },
     images: [
       { src: "/projets/pms-hotelier-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil du nouveau site PMS Hotelier sur ordinateur", en: "New PMS Hotelier home page on desktop" } },
