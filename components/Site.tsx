@@ -91,7 +91,7 @@ export default function Site({ lang }: { lang: Lang }) {
           <div className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4">
             {t.stats.map((s, i) => (
               <Reveal key={i} delay={i * 0.07} className="border-b border-line py-8 pr-4 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
-                <div className="font-display text-[clamp(46px,6vw,84px)] leading-none"><CountUp to={s.v} /></div>
+                <div className="font-display text-[clamp(46px,6vw,84px)] leading-none">{typeof s.v === "number" ? <CountUp to={s.v} /> : s.v}</div>
                 <p className="mt-3 max-w-[18ch] text-[13px] leading-5 text-mute">{pick(s.l, L)}</p>
               </Reveal>
             ))}
@@ -184,7 +184,7 @@ export default function Site({ lang }: { lang: Lang }) {
                   <ul className="mt-2">
                     {g.items.map((it, k) => {
                       const label = typeof it === "string" ? it : pick(it, L);
-                      return <li key={k} className="flex items-baseline justify-between border-b border-line py-3 font-display text-[23px] leading-tight"><span>{label}</span><span className="font-mono text-[10px] text-accent">0{k + 1}</span></li>;
+                      return <li key={k} className="flex items-baseline justify-between border-b border-line py-3 font-display text-[23px] leading-tight"><span>{label}</span></li>;
                     })}
                   </ul>
                 </Reveal>

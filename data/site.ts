@@ -37,10 +37,10 @@ export const t = {
   },
   stats: [
     { v: 5, s: "", l: { fr: "ans chez Jaeger-LeCoultre", en: "years at Jaeger-LeCoultre" } },
-    { v: 2025, s: "", l: { fr: "CFC obtenu à l’EPSIC", en: "CFC earned at EPSIC" } },
     { v: 10, s: "", l: { fr: "mois de service militaire, galon payé", en: "months of military service, NCO rank" } },
-    { v: 1, s: "", l: { fr: "entreprise cofondée", en: "company co-founded" } },
-  ] as { v: number; s: string; l: L<string> }[],
+    { v: "CFC", s: "", l: { fr: "obtenu en 2025 à l’EPSIC, Lausanne", en: "Swiss federal diploma, EPSIC Lausanne, 2025" } },
+    { v: 4, s: "", l: { fr: "projets web en cours ou livrés", en: "web projects shipped or in progress" } },
+  ] as { v: number | string; s: string; l: L<string> }[],
   profile: {
     kicker: { fr: "Profil", en: "Profile" } as L<string>,
     title: {
@@ -136,24 +136,14 @@ export const t = {
         stack: ["Vercel"], href: "https://dajuma-theta.vercel.app/",
       },
       {
-        n: "04", title: "PMS Hotelier", meta: { fr: "Logiciel hôtelier · en discussion", en: "Hotel software · under discussion" },
-        text: { fr: "Un PMS pour gérer réservations, chambres et quotidien d’un hôtel. Le projet est en discussion, le cadre n’est pas encore arrêté.", en: "A property management system for reservations, rooms and day-to-day hotel operations. The project is under discussion and the scope is not set yet." },
-        stack: [] as string[],
+        n: "04", title: "PMS Hotelier", meta: { fr: "Site d’un éditeur de logiciel hôtelier · en cours", en: "Hotel software vendor website · in progress" },
+        text: { fr: "Nouveau site pour PMS Hôtelier, éditeur d’un logiciel de gestion hôtelière : refonte complète de pmshotelier.com, avec la gestion multi-points de vente et le yield management mis en avant. La version de développement est en ligne.", en: "New website for PMS Hôtelier, a hotel management software vendor: a full rebuild of pmshotelier.com that puts multi-outlet POS and yield management front and centre. The development version is live." },
+        stack: ["Vercel"], href: "https://pmshotelier-dev.vercel.app/",
       },
       {
         n: "05", title: "Mon Mac", meta: { fr: "Portfolio interactif", en: "Interactive portfolio" },
         text: { fr: "Un macOS complet dans le navigateur : Finder, Safari, Mission Control, Spotlight qui répond aux questions. Le CV, version bureau.", en: "A full macOS in the browser: Finder, Safari, Mission Control, a Spotlight that answers questions. The résumé, desktop edition." },
         stack: ["React", "TypeScript", "Zustand", "Motion"], href: "/mac/",
-      },
-      {
-        n: "06", title: "Sybiz", meta: { fr: "Projet web · démarrage", en: "Web project · early stage" },
-        text: { fr: "Un projet qui vient de démarrer. Le cadre se précise, cette ligne sera complétée au fil de l’avancement.", en: "A project that has just started. The scope is taking shape and this entry will grow with it." },
-        stack: ["Vercel"],
-      },
-      {
-        n: "07", title: "WebCustom", meta: { fr: "Agence · 2024–2025", en: "Agency · 2024–2025" },
-        text: { fr: "Agence de marketing digital cofondée avec un associé. Arrêtée en octobre 2025 sans réalisations concrètes, mais très formatrice.", en: "Digital marketing agency co-founded with a partner. Closed in October 2025 without concrete deliveries, but a great teacher." },
-        stack: [] as string[],
       },
     ],
     open: { fr: "Ouvrir", en: "Open" } as L<string>,
