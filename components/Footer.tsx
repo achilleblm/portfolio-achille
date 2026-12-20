@@ -19,7 +19,7 @@ export default function Footer({ lang: L }: { lang: Lang }) {
           <span className="hidden md:inline"> · {L === "fr" ? "astuce : ⌘K ou Ctrl K" : "tip: ⌘K or Ctrl K"}</span>
         </p>
       </div>
-      <nav className="flex flex-wrap gap-x-6 gap-y-2 opacity-80" aria-label="Footer">
+      <nav className="no-print flex flex-wrap gap-x-6 gap-y-2 opacity-80" aria-label="Footer">
         <a href={`${home}#top`} className="underline-offset-4 hover:underline">{L === "fr" ? "Haut de page" : "Back to top"}</a>
         <a href={L === "en" ? "/mac/?from=en" : "/mac/"} className="underline-offset-4 hover:underline">{pick(t.macNav, L)}</a>
         <a href={pick(t.legalHref, L)} className="underline-offset-4 hover:underline">{pick(t.legal, L)}</a>

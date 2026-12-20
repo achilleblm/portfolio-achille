@@ -29,7 +29,7 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
   const home = lang === "fr" ? "/" : "/en";
   return (
     <>
-    <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">
+    <a href="#main" className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">
       {lang === "fr" ? "Aller au contenu" : "Skip to content"}
     </a>
     <CommandPalette lang={lang} alt={alt} />

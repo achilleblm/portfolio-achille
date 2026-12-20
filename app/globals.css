@@ -88,6 +88,42 @@ body {
   .pulse-dot::after, .blob { animation: none; }
   html { scroll-behavior: auto; }
 }
-@media print { .no-print { display: none !important; } }
+.print-only { display: none; }
+
+/* Print: a clean, light, CV-like version of the page (Ctrl/⌘+P or the ⌘K command) */
+@media print {
+  @page { margin: 14mm 14mm 16mm; }
+  :root, :root[data-theme="dark"] {
+    --paper: #fff; --paper-2: #fff; --ink: #111; --mute: #4a4a4a; --line: #d9d9d9;
+    --card: transparent; --panel: #fff; --panel-fg: #111; --accent: #2f45c9; --accent-2: #1f8fc0;
+    color-scheme: light;
+  }
+  html { font-size: 12px; }
+  body { background: #fff !important; }
+  .no-print, .blob, .grain::after { display: none !important; }
+  .print-only { display: block; }
+  main section { min-height: 0 !important; padding-top: 0 !important; background: #fff !important; }
+  main section > div { padding-top: 6mm !important; padding-bottom: 6mm !important; }
+  h1 { font-size: 44pt !important; }
+  h2, h3 { break-after: avoid; }
+  article, li, dl, figure { break-inside: avoid; }
+  [class*="shadow"] { box-shadow: none !important; }
+  [class*="blur-3xl"] { display: none !important; }
+  [style*="shot-"] { max-width: 105mm; }
+  .print-cols { grid-template-columns: 85mm 1fr !important; gap: 7mm !important; align-items: start !important; }
+  .print-cols > * { order: 0 !important; grid-column: auto !important; }
+  main section > div > div[class*="space-y-24"] { margin-top: 6mm !important; }
+  main section > div > div[class*="space-y-24"] > * + * { margin-top: 8mm !important; }
+  a { text-decoration: none; }
+}
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Page transitions between the home page and the case studies (cross-document View Transitions).
+   Elements sharing a view-transition-name (screenshot, title, panel) morph from one page to the other. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

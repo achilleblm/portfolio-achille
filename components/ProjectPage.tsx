@@ -31,7 +31,7 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
           <header className="mx-auto max-w-[1240px] px-5 md:px-8">
             <a href={`${homeHref(L)}#projets`} className="link-u text-[14px] text-mute hover:text-ink">{pick(t.projects.back, L)}</a>
             <p className="mt-10 text-[15px] text-mute">{pick(p.kind, L)}</p>
-            <h1 className="mt-3 max-w-4xl font-display text-[clamp(46px,8vw,112px)] leading-[0.95]">{pick(p.title, L)}</h1>
+            <h1 className="mt-3 max-w-4xl font-display text-[clamp(46px,8vw,112px)] leading-[0.95]" style={{ viewTransitionName: `title-${p.id}` }}>{pick(p.title, L)}</h1>
             <p className="mt-8 max-w-2xl font-display text-[clamp(20px,2.2vw,26px)] leading-snug">{pick(p.summary, L)}</p>
             <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-6 text-[14px] sm:grid-cols-4">
               <div><dt className="text-mute">{pick(t.projects.status, L)}</dt><dd className="mt-1 font-medium">{pick(p.status, L)}</dd></div>
@@ -52,10 +52,10 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
           {p.images?.length ? (
             <div className="mx-auto mt-16 max-w-[1240px] px-5 md:px-8"><Shots p={p} lang={L} priority large /></div>
           ) : isMac ? (
-            <div className="mx-auto mt-16 max-w-[1240px] px-5 md:px-8"><MacPreview cta={pick(t.mac.cta, L)} href={macHref} /></div>
+            <div className="mx-auto mt-16 max-w-[1240px] px-5 md:px-8" style={{ viewTransitionName: "shot-mon-mac" }}><MacPreview cta={pick(t.mac.cta, L)} href={macHref} /></div>
           ) : p.internal ? (
             <div className="mx-auto mt-16 max-w-[1240px] px-5 md:px-8">
-              <div className="rounded-[28px] bg-panel p-7 text-panel-fg md:p-12">
+              <div className="rounded-[28px] bg-panel p-7 text-panel-fg md:p-12" style={{ viewTransitionName: `panel-${p.id}` }}>
                 <Flow steps={pick(t.projects.flow, L)} caption={pick(t.projects.flowCaption, L)} />
                 <p className="mt-6 text-[13.5px] opacity-70">{pick(t.projects.internalNote, L)}</p>
               </div>
@@ -77,7 +77,7 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
           </div>
         </article>
 
-        <section className="bg-paper2">
+        <section className="no-print bg-paper2">
           <a href={projectHref(next.id, L)} className="group mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-4 px-5 py-16 md:px-8 md:py-24">
             <span>
               <span className="block text-[15px] text-mute">{pick(t.projects.next, L)}</span>
@@ -90,7 +90,7 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
         <section className="bg-panel text-panel-fg">
           <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8">
             <p className="max-w-2xl font-display text-[clamp(28px,3.6vw,44px)] leading-tight">{pick(t.hero.avail, L)}. {L === "fr" ? "Parlons-en." : "Let’s talk."}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="no-print mt-8 flex flex-wrap gap-3">
               <a href={`mailto:${person.email}`} className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-white">{person.email}</a>
               <a href={person.cv} className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">{pick(t.hero.ctaCv, L)} ↓</a>
             </div>

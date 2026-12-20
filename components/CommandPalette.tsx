@@ -24,6 +24,7 @@ const copy = {
   copied: { fr: "Adresse copiée", en: "Address copied" },
   mac: { fr: "Ouvrir mon Mac", en: "Open my Mac" },
   theme: { fr: "Basculer clair / sombre", en: "Toggle light / dark" },
+  print: { fr: "Imprimer ou enregistrer en PDF", en: "Print or save as PDF" },
   lang: { fr: "Read in English", en: "Lire en français" },
   nav: { fr: "↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer", en: "↑ ↓ to move · Enter to open · Esc to close" },
 };
@@ -59,6 +60,7 @@ export default function CommandPalette({ lang: L, alt }: { lang: Lang; alt?: str
       { id: "copy", group: copy.actions[L], label: copy.copyMail[L], keywords: "contact clipboard", run: () => { navigator.clipboard?.writeText(person.email).then(() => { setToast(copy.copied[L]); setTimeout(() => setToast(""), 1800); }).catch(() => {}); } },
       { id: "mac", group: copy.actions[L], label: copy.mac[L], hint: "/mac", keywords: "macos desktop bureau", run: go(L === "en" ? "/mac/?from=en" : "/mac/") },
       { id: "theme", group: copy.actions[L], label: copy.theme[L], keywords: "dark light mode theme sombre clair", run: () => setRootData("theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark") },
+      { id: "print", group: copy.actions[L], label: copy.print[L], hint: "⌘P", keywords: "imprimer print pdf cv", run: () => setTimeout(() => window.print(), 50) },
       { id: "lang", group: copy.actions[L], label: copy.lang[L], keywords: "language langue english francais", run: go(alt ?? (L === "fr" ? "/en" : "/")) },
       { id: "gh", group: copy.links[L], label: "GitHub", hint: "im4R3S", run: go(person.github) },
       { id: "li", group: copy.links[L], label: "LinkedIn", hint: "achille-balme", run: go(person.linkedin) },
@@ -97,9 +99,9 @@ export default function CommandPalette({ lang: L, alt }: { lang: Lang; alt?: str
   const isHead = (i: number) => i === 0 || shown[i - 1].group !== shown[i].group;
   return (
     <>
-      {toast && <div role="status" className="fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-[13px] text-paper shadow-lg">{toast}</div>}
+      {toast && <div role="status" className="no-print fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-[13px] text-paper shadow-lg">{toast}</div>}
       {open && (
-        <div className="fixed inset-0 z-[70] flex items-start justify-center bg-black/40 px-4 pt-[12vh] backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+        <div className="no-print fixed inset-0 z-[70] flex items-start justify-center bg-black/40 px-4 pt-[12vh] backdrop-blur-sm" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
           <div role="dialog" aria-modal="true" aria-label={copy.open[L]} className="w-full max-w-[560px] overflow-hidden rounded-2xl border border-line bg-paper shadow-[0_40px_100px_-30px_rgba(0,0,0,0.6)]" onKeyDown={onKeyDown}>
             <div className="flex items-center gap-3 border-b border-line px-4">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-mute" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
