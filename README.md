@@ -1,25 +1,36 @@
 # Achille Balme — Portfolio
 
-Portfolio bilingue (FR `/`, EN `/en`) construit avec **Next.js 16**, **TypeScript**, **Tailwind CSS 4** et **Framer Motion**, déployé sur Vercel (`achillebalme.dev`).
+Portfolio bilingue (FR `/`, EN `/en`) construit avec **Next.js 16**, **TypeScript** et **Tailwind CSS 4**, déployé sur Vercel (`achillebalme.dev`).
 
-- Direction visuelle : Bricolage Grotesque + Geist, mode clair/sombre, 5 palettes de couleurs au choix (cobalt, ultraviolet, émeraude, corail, graphite), carte « profile.ts » animée dans l'en-tête.
-- Tout le contenu est dans `data/site.ts` (FR et EN côte à côte).
-- **Version Mac** : le portfolio macOS interactif (`im4R3S/mon-mac`, Vite + React) est servi en statique sous `/mac/` (dossier `public/mac`). La page d'accueil en montre un aperçu vivant (`/mac/?embed`).
+- Mode clair/sombre, 5 palettes (cobalt par défaut), carte « profile.ts » dans l’en-tête.
+- Une page par projet : `/projets/<id>` et `/en/projects/<id>` (contexte, rôle, réalisation, résultat, captures).
+- **Version Mac** (`mac/`, Vite + React) : un bureau macOS interactif servi sous `/mac/`.
+- Mesure d’audience anonyme avec Vercel Web Analytics (sans cookie).
+
+## Où modifier le contenu
+
+| Contenu | Fichier |
+| --- | --- |
+| Projets (site **et** Mac) | `content/projects.ts` |
+| Textes du site, parcours, compétences | `data/site.ts` |
+| Identité, CV et notes du Mac | `mac/src/content.ts` |
+| Confidentialité | `data/legal.ts` |
+| Captures des projets | `public/projets/*.webp` (1440×900 ordinateur, 390×844 @2x mobile) |
+
+Les projets n’existent qu’à un seul endroit : `content/projects.ts`. Le site et le Mac le lisent tous les deux, donc une mise à jour apparaît partout.
 
 ## Développer
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build
+npm run dev        # construit le Mac une fois si besoin, puis http://localhost:3000
+npm run build      # construit le Mac (mac/ → public/mac/) puis le site
+npm run build:mac  # reconstruit seulement le Mac
+npm run lint
 ```
 
-## Mettre à jour la version Mac
+`public/mac/` est généré à chaque build (il n’est plus versionné). Pour travailler sur le Mac seul : `cd mac && npm run dev`.
 
-Dans le dépôt `mon-mac` :
+## Historique
 
-```bash
-npm run build:mac          # génère dist/ avec la base /mac/
-```
-
-Puis copier le contenu de `dist/` dans `public/mac/` (sans `CV_Achille_Balme.pdf`, qui vit à la racine de `public/`).
+Le Mac vivait dans le dépôt `im4R3S/mon-mac`, qu’il fallait construire puis copier à la main dans `public/mac`. Son code est maintenant dans `mac/` : un seul dépôt, un seul déploiement.
