@@ -21,6 +21,8 @@ function SectionHead({ id, label, title, lead }: { id: string; label: string; ti
   );
 }
 
+const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
 const Chips = ({ items, dark = false }: { items: string[]; dark?: boolean }) => (
   <ul className="flex flex-wrap gap-1.5">
     {items.map((s) => <li key={s} className={`rounded-full border px-2.5 py-0.5 text-[12px] ${dark ? "border-white/20" : "border-line text-mute"}`}>{s}</li>)}
@@ -130,7 +132,8 @@ export default function Site({ lang }: { lang: Lang }) {
                       <a href={projectHref(p.id, L)} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">
                         {pick(t.projects.caseStudy, L)} <span aria-hidden>→</span>
                       </a>
-                      {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="link-u text-sm font-medium text-mute hover:text-ink">{p.urlLabel ? pick(p.urlLabel, L) : p.url} ↗</a>}
+                      {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="link-u text-sm font-medium text-mute hover:text-ink">{host(p.url)} ↗</a>}
+                      {p.devUrl && <a href={p.devUrl} target="_blank" rel="noreferrer" className="link-u text-sm text-mute hover:text-ink">{p.devLabel ? pick(p.devLabel, L) : host(p.devUrl)} ↗</a>}
                     </div>
                   </div>
                 </article>

@@ -7,6 +7,8 @@ import Shots from "./Shots";
 import Flow from "./Flow";
 import Footer from "./Footer";
 
+const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-3 border-t border-line py-10 md:grid-cols-12 md:gap-8">
@@ -31,12 +33,17 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
             <p className="mt-10 text-[15px] text-mute">{pick(p.kind, L)}</p>
             <h1 className="mt-3 max-w-4xl font-display text-[clamp(46px,8vw,112px)] leading-[0.95]">{pick(p.title, L)}</h1>
             <p className="mt-8 max-w-2xl font-display text-[clamp(20px,2.2vw,26px)] leading-snug">{pick(p.summary, L)}</p>
-            <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-6 text-[14px] sm:grid-cols-3">
+            <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-6 text-[14px] sm:grid-cols-4">
               <div><dt className="text-mute">{pick(t.projects.status, L)}</dt><dd className="mt-1 font-medium">{pick(p.status, L)}</dd></div>
               <div><dt className="text-mute">{pick(t.projects.year, L)}</dt><dd className="mt-1 font-medium">{p.year}</dd></div>
               {p.url && (
-                <div className="col-span-2 sm:col-span-1"><dt className="text-mute">{L === "fr" ? "En ligne" : "Online"}</dt>
-                  <dd className="mt-1 font-medium"><a href={isMac ? macHref : p.url} {...(isMac ? {} : { target: "_blank", rel: "noreferrer" })} className="link-u text-accent">{p.urlLabel ? pick(p.urlLabel, L) : p.url}{isMac ? "" : " ↗"}</a></dd>
+                <div><dt className="text-mute">{isMac ? (L === "fr" ? "En ligne" : "Online") : (L === "fr" ? "Site" : "Website")}</dt>
+                  <dd className="mt-1 font-medium"><a href={isMac ? macHref : p.url} {...(isMac ? {} : { target: "_blank", rel: "noreferrer" })} className="link-u text-accent">{isMac ? pick(p.urlLabel!, L) : `${host(p.url)} ↗`}</a></dd>
+                </div>
+              )}
+              {p.devUrl && (
+                <div><dt className="text-mute">{p.devLabel ? pick(p.devLabel, L) : (L === "fr" ? "Version de travail" : "Working version")}</dt>
+                  <dd className="mt-1 font-medium"><a href={p.devUrl} target="_blank" rel="noreferrer" className="link-u text-accent">{host(p.devUrl)} ↗</a></dd>
                 </div>
               )}
             </dl>

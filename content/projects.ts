@@ -27,8 +27,10 @@ export interface Project {
   work: TL; // what was built
   result: TL; // outcome, only facts
   stack: string[];
-  url?: string;
+  url?: string; // final, official address
   urlLabel?: T;
+  devUrl?: string; // working / development version, while the project is in progress
+  devLabel?: T;
   images?: ProjectImage[];
   internal?: boolean; // confidential work, no screenshots
   featured?: boolean;
@@ -125,11 +127,11 @@ export const projects: Project[] = [
       ],
     },
     result: {
-      fr: ["Version en ligne, en cours de finition avant l’ouverture de la boutique"],
-      en: ["Live version, being finished before the shop opens"],
+      fr: ["Site en cours de finition, publié sur bo-et-retro.ch à l’ouverture de la boutique"],
+      en: ["Site being finished, to go live on bo-et-retro.ch when the shop opens"],
     },
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Shopify", "Vercel"],
-    url: "https://bo-et-retro-v2.vercel.app/",
+    url: "https://bo-et-retro.ch/",
     urlLabel: { fr: "Voir le site", en: "Visit the site" },
     images: [
       { src: "/projets/bo-et-retro-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil de Bô & Rétro sur ordinateur", en: "Bô & Rétro home page on desktop" } },
@@ -142,7 +144,7 @@ export const projects: Project[] = [
     title: { fr: "Puri Dajuma", en: "Puri Dajuma" },
     year: "2026",
     kind: { fr: "Site d’hôtels à Bali", en: "Hotel website, Bali" },
-    status: { fr: "Version de travail en ligne", en: "Working version live" },
+    status: { fr: "En cours", en: "In progress" },
     summary: {
       fr: "Site pour deux hôtels familiaux de l’ouest de Bali : les deux adresses, un séjour combiné, l’histoire de la famille, des guides et la réservation, en cinq langues.",
       en: "Website for two family-run hotels in West Bali: both properties, a combined stay, the family story, guides and booking, in five languages.",
@@ -170,12 +172,14 @@ export const projects: Project[] = [
       ],
     },
     result: {
-      fr: ["Base en ligne, pas encore la version finale"],
-      en: ["Base version live, not the final release yet"],
+      fr: ["Version de travail en ligne, avant la mise en production sur dajuma.com"],
+      en: ["Working version live, ahead of the release on dajuma.com"],
     },
     stack: ["Next.js", "React", "TypeScript", "Vercel"],
-    url: "https://dajuma-theta.vercel.app/",
-    urlLabel: { fr: "Voir la version de travail", en: "See the working version" },
+    url: "https://dajuma.com/",
+    urlLabel: { fr: "Voir le site", en: "Visit the site" },
+    devUrl: "https://dajuma-dev.vercel.app/",
+    devLabel: { fr: "Version de travail", en: "Working version" },
     images: [
       { src: "/projets/dajuma-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil de Puri Dajuma sur ordinateur, avec les deux hôtels", en: "Puri Dajuma home page on desktop, showing both hotels" } },
       { src: "/projets/dajuma-mobile.webp", device: "mobile", alt: { fr: "Page d’accueil de Puri Dajuma sur mobile", en: "Puri Dajuma home page on mobile" } },
@@ -215,12 +219,14 @@ export const projects: Project[] = [
       ],
     },
     result: {
-      fr: ["Version de développement en ligne, reprise du contenu en cours"],
-      en: ["Development version live, content migration in progress"],
+      fr: ["Version de développement en ligne, avant de remplacer le site actuel de pmshotelier.com"],
+      en: ["Development version live, before it replaces the current pmshotelier.com site"],
     },
     stack: ["Vite", "JavaScript", "HTML / CSS", "Vercel"],
-    url: "https://pmshotelier-dev.vercel.app/",
-    urlLabel: { fr: "Voir la version de développement", en: "See the development version" },
+    url: "https://pmshotelier.com/",
+    urlLabel: { fr: "Voir le site", en: "Visit the site" },
+    devUrl: "https://pmshotelier-dev.vercel.app/",
+    devLabel: { fr: "Version de développement", en: "Development version" },
     images: [
       { src: "/projets/pms-hotelier-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil du nouveau site PMS Hotelier sur ordinateur", en: "New PMS Hotelier home page on desktop" } },
       { src: "/projets/pms-hotelier-mobile.webp", device: "mobile", alt: { fr: "Page d’accueil du nouveau site PMS Hotelier sur mobile", en: "New PMS Hotelier home page on mobile" } },

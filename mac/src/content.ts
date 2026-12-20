@@ -24,6 +24,7 @@ export interface Project {
   tools: string[]
   behindTheScenes: { name: string; ext: string }[] // les « coulisses » dans le Finder
   url?: string
+  devUrl?: string
   role: string
   work: string[]
   result: string[]
@@ -51,6 +52,7 @@ function toMacProject(p: SharedProject): Project {
     tools: p.stack,
     behindTheScenes: p.mac.behindTheScenes ?? [],
     url: p.url,
+    devUrl: p.devUrl,
     role: p.role.fr,
     work: p.work.fr,
     result: p.result.fr,

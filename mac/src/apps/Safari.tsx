@@ -48,7 +48,10 @@ function ProjectPage({ p }: { p: Project }) {
         </>) : p.internal ? (
           <p className="dim text-[13.5px] mt-8">Application interne : pas de captures publiques, par confidentialité.</p>
         ) : null}
-        {p.url && !p.url.startsWith('/') && <a href={p.url} target="_blank" rel="noreferrer" className="inline-block mt-8 rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent)' }}>Voir le projet en ligne</a>}
+        <div className="flex flex-wrap gap-3 mt-8">
+          {p.url && !p.url.startsWith('/') && <a href={p.url} target="_blank" rel="noreferrer" className="inline-block rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent)' }}>Voir le site ↗</a>}
+          {p.devUrl && <a href={p.devUrl} target="_blank" rel="noreferrer" className="chip inline-block rounded-full px-5 py-2.5 font-medium">Version de travail ↗</a>}
+        </div>
       </div>
     </article>
   )
