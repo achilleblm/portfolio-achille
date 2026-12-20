@@ -18,7 +18,7 @@ export const TRACKS: Track[] = [
 ]
 
 /** Morceau affichable (créations locales ou catalogue en ligne). */
-export interface Song { id: string; title: string; artist: string; art?: string; duration: number; color: [string, string]; src?: string }
+export interface Song { id: string; title: string; artist: string; art?: string; duration: number; color: [string, string]; src?: string; /** extrait de 30 s d'un titre connu */ preview?: boolean; /** page du titre complet (Apple Music) */ link?: string }
 interface M {
   playing: boolean; idx: number; elapsed: number
   /** 'synth' : créations générées localement ; 'stream' : file d'attente du catalogue en ligne */
@@ -158,3 +158,9 @@ export const fmtT = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s 
 export const SYNTH_SONGS: Song[] = TRACKS.map((t) => ({ id: t.id, title: t.title, artist: `Créations originales · ${t.mood}`, duration: trackDuration(t), color: t.color }))
 /** Morceau en cours, quelle que soit la source. */
 export const useNow = (): Song => useMusic((m) => (m.mode === 'stream' && m.queue[m.qi]) ? m.queue[m.qi] : SYNTH_SONGS[m.idx])
+
+// Fermer l'app Musique coupe la lecture (comme sur macOS). La réduire dans le Dock la laisse jouer.
+// Sur mobile, revenir à l'écran d'accueil ferme la fenêtre : la musique continue, comme sur iPhone.
+useStore.subscribe((s, p) => {
+  if (p.windows.music && !s.windows.music && window.innerWidth >= 760 && useMusic.getState().playing) useMusic.getState().pause()
+})

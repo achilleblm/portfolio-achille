@@ -218,7 +218,7 @@ export default function Site({ lang }: { lang: Lang }) {
         <section id="contact" className="relative overflow-hidden bg-panel text-panel-fg">
           <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-accent opacity-25 blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
-            <h2 className="text-[15px] font-medium text-accent">{pick(t.contact.kicker, L)}</h2>
+            <h2 className="text-[15px] font-medium text-[var(--panel-accent)]">{pick(t.contact.kicker, L)}</h2>
             <p className="mt-6 font-display text-[clamp(48px,9vw,136px)] leading-[0.92] tracking-[-0.02em]">{pick(t.contact.title, L)}</p>
             <div className="mt-14 grid gap-10 md:grid-cols-12">
               <p className="max-w-md text-[16px] leading-7 opacity-75 md:col-span-4">{pick(t.contact.text, L)}</p>
