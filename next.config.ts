@@ -37,9 +37,9 @@ const macCsp = [
   "media-src 'self' blob: https:",
   `connect-src 'self' https://api.audius.co https://discoveryprovider.audius.co https://api.open-meteo.com${live}`,
   "font-src 'self' data:",
-  "frame-src https:",
+  "frame-src 'self' https:",
   "worker-src 'self' blob:",
-  "object-src 'none'",
+  "object-src 'self'", // the CV app embeds /CV_Achille_Balme.pdf
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'self'",

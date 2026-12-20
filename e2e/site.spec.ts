@@ -102,6 +102,8 @@ test("the Mac has its own strict CSP", async ({ request }) => {
   const h = (await request.get("/mac/")).headers();
   expect(h["content-security-policy"]).toContain("script-src 'self'");
   expect(h["content-security-policy"]).not.toContain("'unsafe-eval'");
+  // the CV app embeds the PDF with <object>
+  expect(h["content-security-policy"]).toContain("object-src 'self'");
 });
 
 test("music search route validates its input", async ({ request }) => {
