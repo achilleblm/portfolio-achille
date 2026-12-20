@@ -4,19 +4,22 @@ const common = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
-// CSP stricte pour le site Next (le Mac, build Vite statique, garde les en-têtes communs)
+// Strict CSP for the Next site (the Mac, a static Vite build, keeps the common headers).
+// Preview deployments also allow the Vercel toolbar (vercel.live), never production.
+const preview = process.env.VERCEL_ENV === "preview";
+const live = preview ? " https://vercel.live https://*.pusher.com wss://*.pusher.com" : "";
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self'",
-  "frame-src 'self'",
+  `script-src 'self' 'unsafe-inline'${preview ? " https://vercel.live" : ""}`,
+  `style-src 'self' 'unsafe-inline'${preview ? " https://vercel.live" : ""}`,
+  `img-src 'self' data: blob:${preview ? " https://vercel.live https://vercel.com" : ""}`,
+  `font-src 'self' data:${preview ? " https://vercel.live https://assets.vercel.com" : ""}`,
+  `connect-src 'self'${live}`,
+  `frame-src 'self'${preview ? " https://vercel.live" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
