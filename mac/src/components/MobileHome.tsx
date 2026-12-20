@@ -84,10 +84,10 @@ export default function MobileHome() {
 
       {pages.length > 1 && (
         <div className="flex justify-center py-2 flex-none">
-          <div className="glass rounded-full px-3 h-[22px] flex items-center gap-2.5">
+          <div className="glass rounded-full px-1 h-6 flex items-center">
             {pages.map((_, i) => (
               <button key={i} aria-label={`Page ${i + 1}`} onClick={() => pager.current?.scrollTo({ left: i * pager.current.clientWidth, behavior: 'smooth' })}
-                className="w-[7px] h-[7px] rounded-full" style={{ background: '#fff', opacity: i === page ? 1 : 0.4 }} />
+                className="w-6 h-6 grid place-items-center"><span className="block w-[7px] h-[7px] rounded-full" style={{ background: '#fff', opacity: i === page ? 1 : 0.4 }} /></button>
             ))}
           </div>
         </div>

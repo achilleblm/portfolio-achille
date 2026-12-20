@@ -49,7 +49,7 @@ function ProjectPage({ p }: { p: Project }) {
           <p className="dim text-[13.5px] mt-8">Application interne : pas de captures publiques, par confidentialité.</p>
         ) : null}
         <div className="flex flex-wrap gap-3 mt-8">
-          {p.url && !p.url.startsWith('/') && <a href={p.url} target="_blank" rel="noreferrer" className="inline-block rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent)' }}>Voir le site ↗</a>}
+          {p.url && !p.url.startsWith('/') && <a href={p.url} target="_blank" rel="noreferrer" className="inline-block rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent-strong)' }}>Voir le site ↗</a>}
           {p.devUrl && <a href={p.devUrl} target="_blank" rel="noreferrer" className="chip inline-block rounded-full px-5 py-2.5 font-medium">Version de travail ↗</a>}
         </div>
       </div>
@@ -102,7 +102,7 @@ function WebPage({ url, n }: { url: string; n: number }) {
     <div className="h-full flex flex-col">
       <div className="flex-none flex items-center gap-3 px-4 py-2 text-[12.5px] border-b sep" style={{ background: 'var(--win2)' }}>
         <span className="dim flex-1 min-w-0">Certains sites interdisent l'affichage dans une page. S'il reste blanc, ouvre-le dans un vrai onglet.</span>
-        <a href={url} target="_blank" rel="noreferrer" className="rounded-full px-3 py-1 text-white font-medium whitespace-nowrap" style={{ background: 'var(--accent)' }}>Ouvrir ↗</a>
+        <a href={url} target="_blank" rel="noreferrer" className="rounded-full px-3 py-1 text-white font-medium whitespace-nowrap" style={{ background: 'var(--accent-strong)' }}>Ouvrir ↗</a>
       </div>
       <iframe key={`${url}-${n}`} src={url} title={url} className="flex-1 min-h-0 w-full border-0 bg-white" referrerPolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" />
     </div>
@@ -148,7 +148,7 @@ function Search({ q, go }: { q: string; go: (pg: Page) => void }) {
           </button>
         ))}
       </div>
-      <a className="inline-block rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent)' }} href={`https://duckduckgo.com/?q=${encodeURIComponent(q)}`} target="_blank" rel="noreferrer">Chercher sur le web ↗</a>
+      <a className="inline-block rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent-strong)' }} href={`https://duckduckgo.com/?q=${encodeURIComponent(q)}`} target="_blank" rel="noreferrer">Chercher sur le web ↗</a>
     </div>
   )
 }

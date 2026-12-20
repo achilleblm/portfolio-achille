@@ -47,7 +47,7 @@ export default function StatusMenus({ kind }: { kind: 'wifi' | 'battery' }) {
             <>
               <div className="px-2 pt-0.5 pb-1 text-[11.5px] dim font-semibold">Réseau préféré</div>
               <div className="px-2 h-[30px] flex items-center gap-2 text-[13px]">
-                <span className="w-[22px] h-[22px] rounded-full grid place-items-center text-white flex-none" style={{ background: 'var(--accent)' }}><IWifi size={13} /></span>
+                <span className="w-[22px] h-[22px] rounded-full grid place-items-center text-white flex-none" style={{ background: 'var(--accent-strong)' }}><IWifi size={13} /></span>
                 <span className="flex-1">Mon réseau</span>
                 <span className="dim text-[12px]">✓</span>
               </div>

@@ -26,6 +26,25 @@ const csp = [
   "frame-ancestors 'self'",
 ].join("; ");
 
+// CSP for the Mac (static Vite build): no inline scripts; it only talks to the Audius catalogue,
+// Open-Meteo and this site's own /api routes. Artwork and audio come from several CDNs (https: only),
+// and the built-in Safari frames external https sites.
+const macCsp = [
+  "default-src 'self'",
+  `script-src 'self'${preview ? " https://vercel.live" : ""}`,
+  `style-src 'self' 'unsafe-inline'${preview ? " https://vercel.live" : ""}`,
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' blob: https:",
+  `connect-src 'self' https://api.audius.co https://discoveryprovider.audius.co https://api.open-meteo.com${live}`,
+  "font-src 'self' data:",
+  "frame-src https:",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Custom 404 for unknown URLs (the app has two root layouts: FR and EN)
@@ -41,6 +60,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: common },
       { source: "/((?!mac).*)", headers: [{ key: "Content-Security-Policy", value: csp }] },
+      { source: "/mac", headers: [{ key: "Content-Security-Policy", value: macCsp }] },
+      { source: "/mac/:path*", headers: [{ key: "Content-Security-Policy", value: macCsp }] },
     ];
   },
 };

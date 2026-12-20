@@ -11,6 +11,7 @@
 :root {
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, system-ui, Roboto, sans-serif;
   --accent: #0a84ff;
+  --accent-strong: #0071e3; /* boutons à texte blanc : contraste AA */
   --glass-a: .55;
   --blur: 12px;
 }
@@ -90,13 +91,14 @@ body {
 .lights { position: absolute; top: 15px; left: 17px; z-index: 50; display: flex; gap: 8px; }
 .light {
   --c: #ff5f57; --hi: #ff8a82; --lo: #e8453c; --g: #7a0b06;
-  position: relative; width: 12px; height: 12px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+  position: relative; width: 12px; height: 12px; border-radius: 50%; display: grid; place-items: center;
   background: radial-gradient(circle at 50% 38%, var(--hi) 0%, var(--c) 62%, var(--lo) 100%);
   box-shadow: inset 0 0 0 .6px rgba(255,255,255,.28), inset 0 1px 1px rgba(255,255,255,.35), 0 0 0 .5px rgba(0,0,0,.32), 0 1px 2px rgba(0,0,0,.22);
   transition: filter .12s;
 }
 .light::before { content: ''; position: absolute; left: 14%; top: 8%; width: 72%; height: 48%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0)); pointer-events: none; }
 .light:active { filter: brightness(.88); }
+.light::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; } /* zone de clic 20 px, aspect inchangé */
 .light svg { position: relative; width: 7px; height: 7px; opacity: 0; transition: opacity .1s; stroke: var(--g); stroke-width: 1.3; stroke-linecap: round; fill: none; }
 .light svg .f { fill: var(--g); stroke: none; }
 .lights:hover .light svg { opacity: 1; }

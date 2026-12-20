@@ -30,7 +30,7 @@ function Readme(_: AppProps) {
       <p className="mt-5 text-[15.5px] leading-relaxed">{content.bio}</p>
       <p className="dim mt-3 text-[15px] leading-relaxed">{content.goal}</p>
       <div className="flex flex-wrap gap-2.5 mt-5" data-nodrag>
-        <button onClick={() => open('finder', { loc: 'projects' })} className="rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent)' }}>Mes projets</button>
+        <button onClick={() => open('finder', { loc: 'projects' })} className="rounded-full px-5 py-2.5 text-white font-medium" style={{ background: 'var(--accent-strong)' }}>Mes projets</button>
         <button onClick={() => open('cv')} className="chip rounded-full px-5 py-2.5 font-medium">Mon CV</button>
         <button onClick={() => open('mail')} className="chip rounded-full px-5 py-2.5 font-medium">M'écrire</button>
       </div>

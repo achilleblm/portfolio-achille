@@ -26,7 +26,7 @@ function CV(_: AppProps) {
       <div className="flex-1 min-h-0 flex flex-col" style={{ background: '#525659' }}>
         <div className="flex-none h-9 flex items-center justify-end gap-2 px-3 border-b sep" style={{ background: 'var(--win)' }} data-nodrag>
           <a href={content.cvUrl} target="_blank" rel="noopener" className="chip rounded-full px-3.5 h-[26px] grid place-items-center text-[12.5px] font-medium">Ouvrir dans un onglet</a>
-          <a href={content.cvUrl} download className="rounded-full px-3.5 h-[26px] grid place-items-center text-[12.5px] font-medium text-white" style={{ background: 'var(--accent)' }}>Télécharger</a>
+          <a href={content.cvUrl} download className="rounded-full px-3.5 h-[26px] grid place-items-center text-[12.5px] font-medium text-white" style={{ background: 'var(--accent-strong)' }}>Télécharger</a>
         </div>
         <object data={`${content.cvUrl}#toolbar=0&navpanes=0&view=FitH`} type="application/pdf" aria-label="CV" className="flex-1 min-h-0 w-full" />
       </div>
@@ -38,7 +38,7 @@ function CV(_: AppProps) {
     <div className="flex-1 min-h-0 scroll p-5 selectable" style={{ background: 'var(--win2)' }}>
       {content.cvUrl && (
         <div className="flex justify-center gap-2.5 mb-4" data-nodrag>
-          <a href={content.cvUrl} target="_blank" rel="noopener" className="rounded-full px-5 py-2 text-white font-medium" style={{ background: 'var(--accent)' }}>Ouvrir le PDF</a>
+          <a href={content.cvUrl} target="_blank" rel="noopener" className="rounded-full px-5 py-2 text-white font-medium" style={{ background: 'var(--accent-strong)' }}>Ouvrir le PDF</a>
           <a href={content.cvUrl} download className="chip rounded-full px-5 py-2 font-medium">Télécharger</a>
         </div>
       )}

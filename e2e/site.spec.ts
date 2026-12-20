@@ -97,3 +97,15 @@ test("security headers are set", async ({ request }) => {
   expect(h["x-content-type-options"]).toBe("nosniff");
   expect(h["permissions-policy"]).not.toContain("interest-cohort");
 });
+
+test("the Mac has its own strict CSP", async ({ request }) => {
+  const h = (await request.get("/mac/")).headers();
+  expect(h["content-security-policy"]).toContain("script-src 'self'");
+  expect(h["content-security-policy"]).not.toContain("'unsafe-eval'");
+});
+
+test("music search route validates its input", async ({ request }) => {
+  const res = await request.get("/api/music/search?q=a");
+  expect(res.ok()).toBe(true);
+  expect((await res.json()).data).toEqual([]);
+});

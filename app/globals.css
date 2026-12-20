@@ -14,7 +14,9 @@
   --ink: oklch(0.19 0.03 var(--h));
   --mute: oklch(0.49 0.02 var(--h));
   --line: oklch(0.19 0.03 var(--h) / 0.13);
-  --accent: oklch(0.57 var(--ac) var(--h));
+  --accent: oklch(0.52 var(--ac) var(--h));
+  /* accent lisible sur le panneau sombre (section contact), en clair comme en sombre */
+  --panel-accent: oklch(0.8 var(--ac) var(--h));
   --accent-2: oklch(0.68 var(--ac) var(--hue2));
   --card: oklch(1 0 0 / 0.6);
   --panel: oklch(0.21 0.05 var(--h));
@@ -91,3 +93,6 @@ body {
 @media print { .no-print { display: none !important; } }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Liens texte isolés : zone de clic ≥ 24 px (WCAG 2.2, 2.5.8) sans changer la mise en page */
+.link-u, footer a { padding-block: 4px; margin-block: -4px; }
