@@ -10,7 +10,7 @@ if (!force && process.env.npm_lifecycle_event === "predev" && existsSync("public
   console.log("[mac] public/mac already built, skipping (npm run build:mac to rebuild)");
   process.exit(0);
 }
-if (!existsSync("mac/node_modules")) run("npm ci --no-audit --no-fund");
+if (!existsSync("mac/node_modules/.bin/vite")) run("npm ci --include=dev --no-audit --no-fund"); // Vercel sets NODE_ENV=production, which would skip Vite and TypeScript
 run("npm run build:mac");
 rmSync("public/mac", { recursive: true, force: true });
 cpSync("mac/dist", "public/mac", { recursive: true });
