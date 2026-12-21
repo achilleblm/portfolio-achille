@@ -150,8 +150,8 @@ export const projects: Project[] = [
     kind: { fr: "Site d’hôtels à Bali", en: "Hotel website, Bali" },
     status: { fr: "En cours", en: "In progress" },
     summary: {
-      fr: "Site pour deux hôtels familiaux de l’ouest de Bali : les deux adresses, un séjour combiné, l’histoire de la famille, des guides et la réservation, en cinq langues.",
-      en: "Website for two family-run hotels in West Bali: both properties, a combined stay, the family story, guides and booking, in five languages.",
+      fr: "Site pour Puri Dajuma, deux hôtels de l’ouest de Bali : les deux adresses, un séjour combiné, l’histoire du lieu, des guides et la réservation, en cinq langues.",
+      en: "Website for Puri Dajuma, two hotels in West Bali: both properties, a combined stay, the story of the place, guides and booking, in five languages.",
     },
     context: {
       fr: "Puri Dajuma compte deux adresses : un éco-resort en bord de mer à Pekutatan et un éco-lodge dans les rizières de Pupuan Sawah. Le site devait présenter les deux, donner envie de les combiner et mener vers la réservation, pour une clientèle internationale.",
@@ -164,7 +164,7 @@ export const projects: Project[] = [
     work: {
       fr: [
         "Routage par langue et par page (cinq langues)",
-        "Pages hôtels, séjour combiné, histoire, journal, guides et plans d’accès",
+        "Pages hôtels, séjour combiné, histoire du lieu, journal, guides et plans d’accès",
         "Liens vers la réservation de chaque hôtel et contact WhatsApp",
         "Assistant « Ask Dajuma » pour les questions des voyageurs",
       ],
