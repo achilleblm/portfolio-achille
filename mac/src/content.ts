@@ -76,7 +76,7 @@ export const content = {
   github: 'https://github.com/im4R3S',
   domain: 'achillebalme.dev', // affiché dans la barre d'adresse de Safari
   location: { city: 'Vevey', lat: 46.4628, lon: 6.8431 }, // pour la météo
-  cvUrl: '/CV_Achille_Balme.pdf', // fichier dans le dossier public/
+  cvUrl: '/Achille%20Balme%20CV.pdf', // fichier dans le dossier public/
   // Icônes du Dock : remplace les fichiers de src/assets/icons/ (finder, apps, safari, photos, notes, mail, terminal, trash .webp)
 
   about: [

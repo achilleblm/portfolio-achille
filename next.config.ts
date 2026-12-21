@@ -39,7 +39,7 @@ const macCsp = [
   "font-src 'self' data:",
   "frame-src 'self' https:",
   "worker-src 'self' blob:",
-  "object-src 'self'", // the CV app embeds /CV_Achille_Balme.pdf
+  "object-src 'self'", // the CV app embeds /Achille%20Balme%20CV.pdf
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'self'",
@@ -55,7 +55,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/cv", destination: "/CV_Achille_Balme.pdf", permanent: false },
+      { source: "/CV_Achille_Balme.pdf", destination: "/Achille%20Balme%20CV.pdf", permanent: false },
+      { source: "/cv", destination: "/Achille%20Balme%20CV.pdf", permanent: false },
       // One canonical domain: the default vercel.app alias redirects to achillebalme.dev
       { source: "/:path*", has: [{ type: "host", value: "achillebalme.vercel.app" }], destination: "https://achillebalme.dev/:path*", permanent: true },
     ];
