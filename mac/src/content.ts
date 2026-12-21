@@ -87,7 +87,7 @@ export const content = {
     ['Système', 'Portfolio OS 1.0'],
   ] as [string, string][],
 
-  featuredId: 'bo-et-retro',
+  featuredId: 'sybiz',
 
   // Projects come from the shared file ../../content/projects.ts (same source as the main site).
   projects: sharedProjects.filter((p) => p.id !== 'mon-mac').map(toMacProject),
