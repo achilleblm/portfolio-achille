@@ -134,9 +134,9 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Vercel"],
     url: "https://sybiz.ch/",
     urlLabel: { fr: "Voir le site", en: "Visit the site" },
-    devUrl: "https://sybiz-dev.vercel.app/",
+    devUrl: "https://sybiz.vercel.app/",
     devLabel: { fr: "Version de travail", en: "Working version" },
-    shotUrl: "https://sybiz-dev.vercel.app/",
+    shotUrl: "https://sybiz.vercel.app/",
     images: [
       { src: "/projets/sybiz-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil du nouveau site SyBiz sur ordinateur", en: "New SyBiz home page on desktop" } },
       { src: "/projets/sybiz-mobile.webp", device: "mobile", alt: { fr: "Page d’accueil du nouveau site SyBiz sur mobile", en: "New SyBiz home page on mobile" } },
@@ -182,8 +182,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Vercel"],
     url: "https://dajuma.com/",
     urlLabel: { fr: "Voir le site", en: "Visit the site" },
-    devUrl: "https://dajuma-dev.vercel.app/",
-    shotUrl: "https://dajuma-dev.vercel.app/fr/home/",
+    devUrl: "https://dajuma.vercel.app/",
+    shotUrl: "https://dajuma.vercel.app/fr/home/",
     devLabel: { fr: "Version de travail", en: "Working version" },
     images: [
       { src: "/projets/dajuma-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil de Puri Dajuma sur ordinateur, avec les deux hôtels", en: "Puri Dajuma home page on desktop, showing both hotels" } },
@@ -230,8 +230,8 @@ export const projects: Project[] = [
     stack: ["Vite", "JavaScript", "HTML / CSS", "Vercel"],
     url: "https://pmshotelier.com/",
     urlLabel: { fr: "Voir le site", en: "Visit the site" },
-    devUrl: "https://pmshotelier-dev.vercel.app/",
-    shotUrl: "https://pmshotelier-dev.vercel.app/",
+    devUrl: "https://pmshotelier.vercel.app/",
+    shotUrl: "https://pmshotelier.vercel.app/",
     devLabel: { fr: "Version de développement", en: "Development version" },
     images: [
       { src: "/projets/pms-hotelier-desktop.webp", device: "desktop", alt: { fr: "Page d’accueil du nouveau site PMS Hotelier sur ordinateur", en: "New PMS Hotelier home page on desktop" } },
