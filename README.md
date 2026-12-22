@@ -1,46 +1,70 @@
-# Achille Balme — Portfolio
+<div align="center">
 
-[![CI](https://github.com/im4R3S/portfolio-achille/actions/workflows/ci.yml/badge.svg)](https://github.com/im4R3S/portfolio-achille/actions/workflows/ci.yml)
+<h1>achillebalme.dev</h1>
 
-Portfolio bilingue (FR `/`, EN `/en`) construit avec **Next.js 16**, **TypeScript** et **Tailwind CSS 4**, déployé sur Vercel (`achillebalme.dev`).
+<p>Mon portfolio, en français et en anglais, avec un bureau macOS jouable dans le navigateur.</p>
 
-- Mode clair/sombre, 5 palettes (cobalt par défaut), carte « profile.ts » dans l’en-tête.
-- Une page par projet : `/projets/<id>` et `/en/projects/<id>` (contexte, rôle, réalisation, résultat, captures).
-- **Version Mac** (`mac/`, Vite + React) : un bureau macOS interactif servi sous `/mac/`.
-- Mesure d’audience anonyme avec Vercel Web Analytics (sans cookie).
+<p><img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white"> <img alt="React 19" src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white"> <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white"> <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white"> <img alt="Playwright" src="https://img.shields.io/badge/Tests-Playwright-2EAD33"></p>
 
-## Où modifier le contenu
+<p><a href="https://achillebalme.dev"><strong>Voir le site</strong></a> · <a href="https://achillebalme.dev/mac/"><strong>Ouvrir le Mac</strong></a> · <a href="https://github.com/im4R3S/portfolio-achille/actions/workflows/ci.yml"><strong>CI</strong></a></p>
 
-| Contenu | Fichier |
-| --- | --- |
-| Projets (site **et** Mac) | `content/projects.ts` |
-| Textes du site, parcours, compétences | `data/site.ts` |
-| Identité, CV et notes du Mac | `mac/src/content.ts` |
-| Confidentialité | `data/legal.ts` |
-| Captures des projets | `public/projets/*.webp` (1440×900 ordinateur, 390×844 @2x mobile) |
+<img src="docs/preview.webp" alt="Accueil du portfolio, sur ordinateur et mobile" width="880">
 
-Les projets n’existent qu’à un seul endroit : `content/projects.ts`. Le site et le Mac le lisent tous les deux, donc une mise à jour apparaît partout.
+</div>
 
-## Développer
+## Ce qu’il y a dedans
 
-```bash
-npm install
-npm run dev        # construit le Mac une fois si besoin, puis http://localhost:3000
-npm run build      # construit le Mac (mac/ → public/mac/) puis le site
-npm run build:mac  # reconstruit seulement le Mac
-npm run lint
-npm run test:e2e     # tests Playwright (desktop + mobile) sur le build de production
-npm run screenshots  # refait les captures des projets depuis leurs sites
+- Une page par projet : contexte, rôle, réalisation, résultat et captures.
+- Un mode clair et un mode sombre, cinq palettes, et une palette de commandes avec <kbd>⌘</kbd> <kbd>K</kbd>.
+- Une version Mac avec Finder, Musique, Terminal, Safari et une interface mobile.
+- Une mesure d’audience sans cookie.
+
+## Démarrer
+
+Il faut Node 24 (`nvm use` lit `.nvmrc`). Aucune variable d’environnement n’est nécessaire.
+
+```sh
+npm ci
+npm run dev      # http://localhost:3000, construit aussi le Mac au premier lancement
 ```
+
+| Commande | Rôle |
+| --- | --- |
+| `npm run build` | Construit le Mac puis le site |
+| `npm run build:mac` | Reconstruit seulement le Mac |
+| `npm run lint` | Vérifie le code |
+| `npm run test:e2e` | Lance les tests Playwright sur ordinateur et mobile, après un build |
+| `npm run screenshots` | Refait les captures des projets depuis leurs sites |
+
+Pour travailler sur le Mac seul : `cd mac && npm ci && npm run dev`.
+
+## Comment ça marche
+
+```mermaid
+flowchart LR
+  C["content/projects.ts<br>source unique des projets"] --> S["Site Next.js<br>app/"]
+  C --> M["Mac Vite<br>mac/"] -->|build| P["public/mac/"]
+  S --> V["achillebalme.dev"]
+  P --> V
+```
+
+`public/mac/` est généré à chaque build et n’est pas suivi par Git.
+
+## Où intervenir
+
+| Je veux modifier… | Fichiers |
+| --- | --- |
+| Les projets, sur le site et le Mac | `content/projects.ts` |
+| Les textes, le parcours, les compétences | `data/site.ts` |
+| L’identité et les notes du Mac | `mac/src/content.ts` |
+| La confidentialité | `data/legal.ts` |
+| Les captures | `public/projets/*.webp` |
+| Les en-têtes de sécurité et la CSP | `next.config.ts` |
 
 ## Qualité
 
-- **CI** (`.github/workflows/ci.yml`) : à chaque push, lint, build et tests de bout en bout (pages FR/EN, études de cas, 404, ⌘K, Mac, sitemap, en-têtes de sécurité).
-- **Captures** (`.github/workflows/screenshots.yml`) : chaque lundi, les captures sont refaites depuis les sites (`shotUrl` dans `content/projects.ts`) et une pull request est ouverte si elles ont changé.
-- **Easter egg** : ⌘K / Ctrl K ouvre une palette de commandes (signalée seulement dans la console).
+À chaque push, la CI vérifie les dépendances, le lint, le build et les parcours de bout en bout : pages FR et EN, études de cas, 404, Mac, sitemap et en-têtes de sécurité. Un second workflow refait les captures des projets et ouvre une pull request si elles ont changé.
 
-`public/mac/` est généré à chaque build (il n’est plus versionné). Pour travailler sur le Mac seul : `cd mac && npm run dev`.
+## Déploiement
 
-## Historique
-
-Le Mac vivait dans le dépôt `im4R3S/mon-mac`, qu’il fallait construire puis copier à la main dans `public/mac`. Son code est maintenant dans `mac/` : un seul dépôt, un seul déploiement.
+Vercel publie `main` sur [achillebalme.dev](https://achillebalme.dev). Chaque autre branche reçoit une prévisualisation. Partir de `main`, créer une branche courte, puis ouvrir une pull request.
