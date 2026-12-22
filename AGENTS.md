@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Portfolio — achillebalme.dev
 
-Repo : im4R3S/portfolio-achille. Note vault : `10 Projets/Portfolio.md`.
+Repo : im4R3S/portfolio-achille.
 
 ## Stack
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vercel (+ Web Analytics anonyme).
@@ -24,9 +24,6 @@ Tests : Playwright (`e2e/`), CI GitHub Actions (`.github/workflows/`).
 
 ## Décisions
 - Site FR/EN, palette Cobalt, mode clair/sombre.
-- Pas de section « fait avec l'IA ».
-- Ne jamais mentionner les cours de répétition militaires.
-- Objectif : sortir en premier sur une recherche « Achille Balme » (soigner SEO et metadata).
 - Sécurité : CSP stricte sur le site et sur `/mac` (`next.config.ts`) ; toute nouvelle source externe doit y être ajoutée et décrite dans `data/legal.ts`.
 - Musique du Mac : morceaux complets du catalogue libre Audius, titres connus en extraits de 30 s (recherche iTunes via `/api/music/search`). Pas de lecture complète de titres sous licence.
 - Accessibilité : contraste AA, zones de clic ≥ 24 px (exception assumée : feux des fenêtres du Mac, fidèles à macOS).
@@ -36,5 +33,3 @@ Tests : Playwright (`e2e/`), CI GitHub Actions (`.github/workflows/`).
 - Avant de finir une tâche : `npm run build` doit passer (et `npm run lint` s'il existe).
 - Ne touche pas aux fichiers `.env*` et ne mets jamais de secret dans le code.
 - Ne pousse pas sur `main` sans qu'Achille le demande. Petits commits, message clair.
-- Contexte et décisions du projet : `~/Documents/Vault/10 Projets/` (note indiquée plus haut).
-- En fin de session, résume en 3 lignes ce qui a changé, pour qu'Achille le note dans le vault.

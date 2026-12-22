@@ -2,6 +2,9 @@
   "name": "portfolio-achille",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "predev": "node scripts/build-mac.mjs",
     "dev": "next dev",
@@ -17,13 +20,13 @@
     "@vercel/analytics": "^2.0.1",
     "geist": "^1.10.0",
     "next": "^16.5.3",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
