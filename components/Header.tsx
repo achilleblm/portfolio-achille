@@ -44,19 +44,21 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href={other} hrefLang={lang === "fr" ? "en" : "fr"} className="grid h-9 min-w-9 place-items-center rounded-full border border-line px-2.5 font-mono text-[11px] uppercase tracking-widest text-mute transition hover:border-ink hover:text-ink">
+          <a href={other} hrefLang={lang === "fr" ? "en" : "fr"} className="grid h-9 min-w-9 pointer-coarse:h-11 pointer-coarse:min-w-11 place-items-center rounded-full border border-line px-2.5 font-mono text-[11px] uppercase tracking-widest text-mute transition hover:border-ink hover:text-ink">
             {lang === "fr" ? "EN" : "FR"}
           </a>
           <PalettePicker lang={lang} />
-          <button onClick={toggle} aria-label={lang === "fr" ? (dark ? "Passer en mode clair" : "Passer en mode sombre") : (dark ? "Switch to light mode" : "Switch to dark mode")} className="grid h-9 w-9 place-items-center rounded-full border border-line text-mute transition hover:border-ink hover:text-ink">
-            {dark ? (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
-            ) : (
+          <button onClick={toggle} aria-label={lang === "fr" ? (dark ? "Passer en mode clair" : "Passer en mode sombre") : (dark ? "Switch to light mode" : "Switch to dark mode")} className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full border border-line text-mute transition hover:border-ink hover:text-ink">
+            <span className="icon-swap" data-on={dark} aria-hidden>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
-            )}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            </span>
           </button>
-          <button onClick={() => setMenu((m) => !m)} aria-label={lang === "fr" ? "Ouvrir le menu" : "Open menu"} aria-expanded={menu} className="grid h-9 w-9 place-items-center rounded-full border border-line text-mute transition hover:border-ink hover:text-ink lg:hidden">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden>{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}</svg>
+          <button onClick={() => setMenu((m) => !m)} aria-label={lang === "fr" ? "Ouvrir le menu" : "Open menu"} aria-expanded={menu} className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full border border-line text-mute transition hover:border-ink hover:text-ink lg:hidden">
+            <span className="icon-swap" data-on={menu} aria-hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden><path d="M4 8h16M4 16h16" /></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </span>
           </button>
           <a href={lang === "en" ? "/mac/?from=en" : "/mac/"} className="ml-1 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition hover:bg-accent hover:text-white sm:flex">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.4 8.3 4.6 9.8c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1.1-2.8-4.4zM14.2 5.7c.6-.8 1.1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1.1.1 2.1-.5 2.8-1.3z" /></svg>

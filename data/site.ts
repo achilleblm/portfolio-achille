@@ -171,7 +171,7 @@ export const t = {
       en: "I am looking for a place in an IT team around Vevey–Lausanne from January 2027. A project, a question, a coffee: write to me.",
     } as L<string>,
     copy: { fr: "Copier l’adresse", en: "Copy address" } as L<string>,
-    copied: { fr: "Copié ✓", en: "Copied ✓" } as L<string>,
+    copied: { fr: "Copié", en: "Copied" } as L<string>,
   },
   legal: { fr: "Confidentialité et mentions légales", en: "Privacy and legal notice" } as L<string>,
   legalHref: { fr: "/confidentialite", en: "/en/privacy" } as L<string>,

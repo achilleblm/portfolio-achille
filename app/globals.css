@@ -83,11 +83,17 @@ body {
 .pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
 
+/* Two stacked icons that cross-fade; data-on shows the second one. */
+.icon-swap { display: inline-grid; place-items: center; }
+.icon-swap > svg { grid-area: 1 / 1; transition: opacity 0.2s, scale 0.2s, filter 0.2s; }
+.icon-swap[data-on="false"] > :last-child, .icon-swap[data-on="true"] > :first-child { opacity: 0; scale: 0.6; filter: blur(4px); }
+
 .link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s; }
 .link-u:hover { background-size: 100% 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   .pulse-dot::after, .blob { animation: none; }
+  .icon-swap > svg { transition: none; }
   html { scroll-behavior: auto; }
 }
 @media print { .no-print { display: none !important; } }

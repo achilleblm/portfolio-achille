@@ -25,7 +25,7 @@ export default function PalettePicker({ lang }: { lang: Lang }) {
   return (
     <div ref={ref} className="relative">
       <button onClick={() => setOpen((o) => !o)} aria-label={lang === "fr" ? "Couleurs" : "Colours"} aria-expanded={open}
-        className="grid h-9 w-9 place-items-center rounded-full border border-line transition hover:border-ink">
+        className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full border border-line transition hover:border-ink">
         <span className="h-4 w-4 rounded-full" style={{ background: `conic-gradient(${active.c[0]} 0 50%, ${active.c[1]} 50% 100%)` }} />
       </button>
       {open && (
