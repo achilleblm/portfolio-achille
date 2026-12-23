@@ -51,7 +51,7 @@ export default function DevCard({ lang }: { lang: Lang }) {
           <i className="h-3 w-3 rounded-full bg-[#ff5f57]" /><i className="h-3 w-3 rounded-full bg-[#febc2e]" /><i className="h-3 w-3 rounded-full bg-[#28c840]" />
           <span className="ml-3 font-mono text-[11.5px] text-mute">profile.ts</span>
         </div>
-        <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-[1.85] sm:text-[13.5px]" aria-label="profile.ts">
+        <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-[1.85] sm:text-[13.5px]" aria-label="profile.ts" tabIndex={0}>
           {L.map((line, i) => (
             <div key={i} className="whitespace-pre">
               {line.map(([t, c], k) => {

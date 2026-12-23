@@ -35,7 +35,7 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
     <header className={`no-print fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || menu ? "border-b border-line bg-paper/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-8">
         <a href={`${home}#top`} className="flex items-center gap-2.5" aria-label="Achille Balme">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-[14px] font-bold text-paper">AB</span>
+          <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-[14px] font-bold text-paper">AB</span>
           <span className="hidden text-sm font-medium tracking-tight sm:block">Achille Balme</span>
         </a>
         <nav className="hidden items-center gap-7 text-[13.5px] text-mute lg:flex">

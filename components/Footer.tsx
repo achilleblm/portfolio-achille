@@ -11,7 +11,7 @@ export default function Footer({ lang: L }: { lang: Lang }) {
       <div className="space-y-1.5">
         <p className="font-display text-[20px] leading-none">Achille Balme</p>
         <p className="opacity-60">{pick(t.footer, L)}</p>
-        <p className="text-[12px] opacity-50">© 2026 · {person.site}</p>
+        <p className="text-[12px] opacity-70">© 2026 · {person.site}</p>
         <p className="font-mono text-[11px] opacity-65">
           {L === "fr" ? "Version" : "Build"}{" "}
           {sha ? <a href={`https://github.com/achilleblm/portfolio-achille/commit/${sha}`} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">{sha.slice(0, 7)}</a> : "local"}

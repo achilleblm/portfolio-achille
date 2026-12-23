@@ -9,7 +9,7 @@ export default function Battery({ small }: { small?: boolean }) {
   const fill = charging ? '#30d158' : low ? '#ff453a' : lowPower ? '#ffd60a' : 'currentColor'
   const title = `Batterie : ${pct} %${charging ? ' · en charge' : ''}${real ? '' : ' (simulée)'}`
   return (
-    <span className="px-1.5 flex items-center gap-1.5 whitespace-nowrap" title={title} aria-label={title}>
+    <span className="px-1.5 flex items-center gap-1.5 whitespace-nowrap" title={title} role="img" aria-label={title}>
       {!small && <span className="tabular-nums text-[12.5px] opacity-90">{pct} %</span>}
       <svg width="26" height="13" viewBox="0 0 26 13" fill="none" aria-hidden>
         <rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="currentColor" opacity=".45" />
