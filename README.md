@@ -1,6 +1,6 @@
 # Achille Balme — Portfolio
 
-[![CI](https://github.com/im4R3S/portfolio-achille/actions/workflows/ci.yml/badge.svg)](https://github.com/im4R3S/portfolio-achille/actions/workflows/ci.yml)
+[![CI](https://github.com/achilleblm/portfolio-achille/actions/workflows/ci.yml/badge.svg)](https://github.com/achilleblm/portfolio-achille/actions/workflows/ci.yml)
 
 Portfolio bilingue (FR `/`, EN `/en`) construit avec **Next.js 16**, **TypeScript** et **Tailwind CSS 4**, déployé sur Vercel (`achillebalme.dev`).
 
@@ -43,4 +43,4 @@ npm run screenshots  # refait les captures des projets depuis leurs sites
 
 ## Historique
 
-Le Mac vivait dans le dépôt `im4R3S/mon-mac`, qu’il fallait construire puis copier à la main dans `public/mac`. Son code est maintenant dans `mac/` : un seul dépôt, un seul déploiement.
+Le Mac vivait dans le dépôt `achilleblm/mon-mac`, qu’il fallait construire puis copier à la main dans `public/mac`. Son code est maintenant dans `mac/` : un seul dépôt, un seul déploiement.

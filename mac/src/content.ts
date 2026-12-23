@@ -73,7 +73,7 @@ export const content = {
   email: 'achille.balme@gmail.com',
   phone: '078 916 15 06', // affiché uniquement dans la fenêtre CV ; mets '' pour le masquer
   linkedin: 'https://www.linkedin.com/in/achille-balme',
-  github: 'https://github.com/im4R3S',
+  github: 'https://github.com/achilleblm',
   domain: 'achillebalme.dev', // affiché dans la barre d'adresse de Safari
   location: { city: 'Vevey', lat: 46.4628, lon: 6.8431 }, // pour la météo
   cvUrl: '/Achille%20Balme%20CV.pdf', // fichier dans le dossier public/

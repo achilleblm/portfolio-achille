@@ -4,7 +4,7 @@ type L<T> = Record<Lang, T>;
 export const person = {
   name: "Achille Balme",
   email: "achille.balme@gmail.com",
-  github: "https://github.com/im4R3S",
+  github: "https://github.com/achilleblm",
   linkedin: "https://www.linkedin.com/in/achille-balme/",
   cv: "/Achille%20Balme%20CV.pdf",
   city: "Vevey",

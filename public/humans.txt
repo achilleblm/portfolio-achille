@@ -2,12 +2,12 @@
 Developer: Achille Balme
 Contact: achille.balme [at] gmail.com
 From: Vevey, Switzerland
-GitHub: https://github.com/im4R3S
+GitHub: https://github.com/achilleblm
 LinkedIn: https://www.linkedin.com/in/achille-balme/
 
 /* SITE */
 Standards: HTML5, CSS3, TypeScript
 Components: Next.js 16, React 19, Tailwind CSS 4 (site) · Vite, Zustand, Motion (Mac version)
 Hosting: Vercel
-Source: https://github.com/im4R3S/portfolio-achille
+Source: https://github.com/achilleblm/portfolio-achille
 Language: French / English

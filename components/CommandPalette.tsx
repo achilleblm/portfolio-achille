@@ -60,7 +60,7 @@ export default function CommandPalette({ lang: L, alt }: { lang: Lang; alt?: str
       { id: "mac", group: copy.actions[L], label: copy.mac[L], hint: "/mac", keywords: "macos desktop bureau", run: go(L === "en" ? "/mac/?from=en" : "/mac/") },
       { id: "theme", group: copy.actions[L], label: copy.theme[L], keywords: "dark light mode theme sombre clair", run: () => setRootData("theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark") },
       { id: "lang", group: copy.actions[L], label: copy.lang[L], keywords: "language langue english francais", run: go(alt ?? (L === "fr" ? "/en" : "/")) },
-      { id: "gh", group: copy.links[L], label: "GitHub", hint: "im4R3S", run: go(person.github) },
+      { id: "gh", group: copy.links[L], label: "GitHub", hint: "achilleblm", run: go(person.github) },
       { id: "li", group: copy.links[L], label: "LinkedIn", hint: "achille-balme", run: go(person.linkedin) },
     ];
   }, [L, alt, router]);

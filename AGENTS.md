@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Portfolio — achillebalme.dev
 
-Repo : im4R3S/portfolio-achille. Note vault : `10 Projets/Portfolio.md`.
+Repo : achilleblm/portfolio-achille. Note vault : `10 Projets/Portfolio.md`.
 
 ## Stack
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vercel (+ Web Analytics anonyme).
