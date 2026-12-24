@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: common },
+      // The CV stays downloadable but out of search results
+      { source: "/:file(.*\\.pdf)", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/((?!mac).*)", headers: [{ key: "Content-Security-Policy", value: csp }] },
       { source: "/mac", headers: [{ key: "Content-Security-Policy", value: macCsp }] },
       { source: "/mac/:path*", headers: [{ key: "Content-Security-Policy", value: macCsp }] },

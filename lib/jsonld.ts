@@ -10,7 +10,6 @@ export function jsonLd(lang: "fr" | "en") {
         "@id": "https://achillebalme.dev/#person",
         name: person.name,
         url,
-        image: "https://achillebalme.dev/og-fr.png",
         jobTitle: lang === "fr" ? "Informaticien CFC, développement d’applications" : "Software developer (Swiss federal diploma, application development)",
         address: { "@type": "PostalAddress", addressLocality: "Vevey", addressRegion: "VD", addressCountry: "CH" },
         nationality: ["CH", "FR"].map((c) => ({ "@type": "Country", name: c })),
