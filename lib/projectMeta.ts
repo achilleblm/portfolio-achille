@@ -12,7 +12,7 @@ export function projectMeta(p: Project, lang: Lang): Metadata {
     alternates: { canonical: projectHref(p.id, lang), languages: { fr: projectHref(p.id, "fr"), en: projectHref(p.id, "en") } },
     openGraph: {
       title, description, type: "article", url: projectHref(p.id, lang), locale: lang === "fr" ? "fr_CH" : "en_GB",
-      images: img ? [{ url: img.src, width: 1440, height: 900, alt: img.alt[lang] }] : [{ url: lang === "fr" ? "/og-fr.png" : "/og-en.png", width: 1200, height: 630 }],
+      images: img ? [{ url: img.src, width: 1440, height: 900, alt: img.alt[lang] }] : [{ url: "/og-share.png", width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
   };

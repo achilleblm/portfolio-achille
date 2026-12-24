@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   keywords: ["Achille Balme","software developer","Vevey","Switzerland","Java","React","Next.js","developer portfolio","Lausanne"],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "none", "max-snippet": -1 } },
   formatDetection: { telephone: false, email: false, address: false },
-  openGraph: { title: "Achille Balme Portfolio · Full Stack Developer", description: "Applications and websites, from interface to server. Swiss-certified developer in Vevey.", siteName: "Achille Balme", images: [{ url: "/og-en.png", width: 1200, height: 630, alt: "Achille Balme, software developer" }], type: "website", locale: "en_US", url: "/en" },
-  twitter: { card: "summary_large_image", images: ["/og-en.png"] },
+  openGraph: { title: "Achille Balme Portfolio · Full Stack Developer", description: "Applications and websites, from interface to server. Swiss-certified developer in Vevey.", siteName: "Achille Balme", images: [{ url: "/og-share.png", width: 1200, height: 630, alt: "Achille Balme, Full Stack Developer" }], type: "website", locale: "en_US", url: "/en" },
+  twitter: { card: "summary_large_image", images: ["/og-share.png"] },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
