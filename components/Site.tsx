@@ -49,7 +49,7 @@ export default function Site({ lang }: { lang: Lang }) {
             <div className="min-w-0">
               <p className="text-[14px] text-mute">{pick(t.hero.role, L)} · {person.city}</p>
               <h1 className="mt-4 font-display text-[clamp(60px,17vw,80px)] md:text-[clamp(80px,10vw,144px)] lg:[@media(max-height:800px)]:text-[clamp(72px,8vw,112px)] leading-[0.9]">
-                Achille<br />Balme<span className="text-accent">.</span>
+                Achille<br />Balme
               </h1>
               <p className="mt-8 max-w-xl text-pretty text-[clamp(18px,1.6vw,20px)] leading-[1.5] text-mute">{keepBrand(pick(t.hero.line, L))}</p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
