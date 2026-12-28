@@ -65,8 +65,8 @@ export default function Site({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* PROFIL */}
-        <section className="border-t border-line">
+        {/* PROFIL — data-nosnippet: still indexed, but Google may not quote it instead of the meta description */}
+        <section className="border-t border-line" data-nosnippet="">
           <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
             <SectionHead id="profil" label={pick(t.profile.kicker, L)} title={pick(t.profile.title, L)} />
             <div className="grid gap-12 md:grid-cols-12">

@@ -132,3 +132,9 @@ test("project captures are kept out of image search", async ({ request }) => {
   for (const url of [projects.flatMap((p) => p.images ?? [])[0].src, "/og-share.png"])
     expect((await request.get(url)).headers()["x-robots-tag"]).toContain("noimageindex");
 });
+
+test("search results show the meta description, not the profile text", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Achille Balme, développeur full stack/);
+  await expect(page.locator("section[data-nosnippet] #profil")).toBeAttached();
+});
