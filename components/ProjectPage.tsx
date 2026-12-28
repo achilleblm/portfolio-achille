@@ -6,6 +6,7 @@ import Header from "./Header";
 import Shots from "./Shots";
 import Flow from "./Flow";
 import Footer from "./Footer";
+import { projectJsonLd } from "@/lib/jsonld";
 
 const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
@@ -22,10 +23,11 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
   const i = projects.findIndex((x) => x.id === p.id);
   const next = projects[(i + 1) % projects.length];
   const isMac = p.id === "mon-mac";
-  const macHref = L === "en" ? "/mac/?from=en" : "/mac/";
+  const macHref = L === "en" ? "/mac?from=en" : "/mac";
   return (
     <>
       <Header lang={L} alt={projectHref(p.id, L === "fr" ? "en" : "fr")} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(p, L)) }} />
       <main id="main" className="pt-28 md:pt-32">
         <article>
           <header className="mx-auto max-w-[1240px] px-5 md:px-8">
@@ -37,7 +39,7 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
               <div><dt className="text-mute">{pick(t.projects.status, L)}</dt><dd className="mt-1 font-medium">{pick(p.status, L)}</dd></div>
               <div><dt className="text-mute">{pick(t.projects.year, L)}</dt><dd className="mt-1 font-medium">{p.year}</dd></div>
               {p.url && (
-                <div><dt className="text-mute">{isMac ? (L === "fr" ? "En ligne" : "Online") : (L === "fr" ? "Site" : "Website")}</dt>
+                <div><dt className="text-mute">{isMac ? (L === "fr" ? "En ligne" : "Online") : p.devUrl ? pick(t.projects.currentSite, L) : (L === "fr" ? "Site" : "Website")}</dt>
                   <dd className="mt-1 font-medium"><a href={isMac ? macHref : p.url} {...(isMac ? {} : { target: "_blank", rel: "noreferrer" })} className="link-u text-accent">{isMac ? pick(p.urlLabel!, L) : `${host(p.url)} ↗`}</a></dd>
                 </div>
               )}
@@ -89,9 +91,9 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
 
         <section className="bg-panel text-panel-fg">
           <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8">
-            <p className="max-w-2xl font-display text-[clamp(28px,3.6vw,44px)] leading-tight">{pick(t.hero.avail, L)}. {L === "fr" ? "Parlons-en." : "Let’s talk."}</p>
+            <p className="max-w-2xl font-display text-[clamp(28px,3.6vw,44px)] leading-tight">{pick(t.contact.projectCta, L)}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${person.email}`} className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-white">{person.email}</a>
+              <a href={`mailto:${person.email}`} className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-[var(--on-accent)]">{person.email}</a>
               <a href={person.cv} className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">{pick(t.hero.ctaCv, L)} ↓</a>
             </div>
             <Footer lang={L} />

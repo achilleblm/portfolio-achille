@@ -12,9 +12,9 @@ import Footer from "./Footer";
 function SectionHead({ id, label, title, lead }: { id: string; label: string; title: string; lead?: string }) {
   return (
     <div id={id} className="mb-14 grid gap-4 md:grid-cols-12 md:gap-6">
-      <h2 className="text-[15px] font-medium text-accent md:col-span-3 md:pt-3">{label}</h2>
+      <p className="text-[15px] font-medium text-accent md:col-span-3 md:pt-3">{label}</p>
       <div className="md:col-span-9">
-        <p className="font-display text-[clamp(32px,4.6vw,58px)] leading-[1.04]">{title}</p>
+        <h2 className="text-balance font-display text-[clamp(32px,4.6vw,58px)] leading-[1.04]">{title}</h2>
         {lead && <p className="mt-5 max-w-2xl text-[16.5px] leading-7 text-mute">{lead}</p>}
       </div>
     </div>
@@ -31,7 +31,7 @@ const Chips = ({ items, dark = false }: { items: string[]; dark?: boolean }) => 
 
 export default function Site({ lang }: { lang: Lang }) {
   const L = lang;
-  const macHref = L === "en" ? "/mac/?from=en" : "/mac/";
+  const macHref = L === "en" ? "/mac?from=en" : "/mac";
   const featured = projects.find((p) => p.featured)!;
   const web = projects.filter((p) => p.images?.length);
   const mac = projects.find((p) => p.id === "mon-mac")!;
@@ -39,7 +39,7 @@ export default function Site({ lang }: { lang: Lang }) {
     <>
       <Header lang={L} />
       <main id="main">
-        {/* HERO: who, what, available when, and the two actions a recruiter wants */}
+        {/* HERO: who, what, and the actions a recruiter wants (CV first) */}
         {/* Fills exactly one screen (minus nothing: the fixed header overlays the top padding), content centred vertically */}
         <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-16">
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
@@ -48,21 +48,18 @@ export default function Site({ lang }: { lang: Lang }) {
             <div className="min-w-0">
               <p className="text-[15px] text-mute">{pick(t.hero.role, L)} · {person.city}</p>
               <h1 className="mt-4 font-display text-[clamp(60px,17vw,80px)] md:text-[clamp(80px,10vw,144px)] lg:[@media(max-height:800px)]:text-[clamp(72px,8vw,112px)] leading-[0.9]">
-                Achille<br /><span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Balme</span><span className="text-accent2">.</span>
+                Achille<br /><span className="text-accent">Balme</span><span className="text-accent2">.</span>
               </h1>
-              <p className="mt-8 max-w-xl font-display text-[clamp(22px,2.4vw,30px)] leading-snug">{pick(t.hero.line, L)}</p>
+              <p className="mt-8 max-w-xl text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-snug">{pick(t.hero.line, L)}</p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a href={macHref} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">
-                  {pick(t.hero.ctaMac, L)} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-                </a>
-                <a href={person.cv} className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium transition hover:border-ink">
+                <a href={person.cv} className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-[var(--on-accent)]">
                   {pick(t.hero.ctaCv, L)} <span aria-hidden>↓</span>
+                </a>
+                <a href={macHref} className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium transition hover:border-ink">
+                  {pick(t.hero.ctaMac, L)} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </a>
                 <a href="#contact" className="link-u ml-1 text-sm font-medium text-mute hover:text-ink">{pick(t.hero.ctaContact, L)}</a>
               </div>
-              <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-line bg-card px-4 py-2 text-[13px]">
-                <span className="pulse-dot h-2 w-2 rounded-full bg-[#2fb457]" />{pick(t.hero.avail, L)}
-              </p>
             </div>
             <div className="justify-self-center w-full max-w-[500px]"><DevCard lang={L} /></div>
           </div>
@@ -79,10 +76,9 @@ export default function Site({ lang }: { lang: Lang }) {
             </div>
             <dl className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4">
               {t.stats.map((s, i) => (
-                <div key={i} className="border-b border-line py-8 pr-4 md:border-b-0 md:border-r md:px-6 md:first:pl-0 md:last:border-r-0">
-                  <dt className="sr-only">{pick(s.l, L)}</dt>
-                  <dd className="font-display text-[clamp(44px,5.5vw,76px)] leading-none">{s.v}</dd>
-                  <dd className="mt-3 max-w-[20ch] text-[13.5px] leading-5 text-mute">{pick(s.l, L)}</dd>
+                <div key={i} className="flex flex-col-reverse justify-end border-b border-line py-6 pr-4 md:border-b-0 md:pr-8">
+                  <dt className="mt-1.5 max-w-[24ch] text-[14.5px] leading-6 text-mute">{pick(s.l, L)}</dt>
+                  <dd className="font-display text-[28px] leading-none tabular-nums">{s.v}</dd>
                 </div>
               ))}
             </dl>
@@ -103,7 +99,7 @@ export default function Site({ lang }: { lang: Lang }) {
                   <h3 className="mt-4 font-display text-[clamp(32px,4.4vw,58px)] leading-[1.02]">{pick(featured.title, L)}</h3>
                   <p className="mt-6 max-w-xl text-[16px] leading-7 opacity-80">{pick(featured.summary, L)}</p>
                   <div className="mt-7"><Chips items={featured.stack} dark /></div>
-                  <a href={projectHref(featured.id, L)} className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-white">
+                  <a href={projectHref(featured.id, L)} className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-[var(--on-accent)]">
                     {pick(t.projects.caseStudy, L)} <span aria-hidden>→</span>
                   </a>
                 </div>
@@ -129,11 +125,11 @@ export default function Site({ lang }: { lang: Lang }) {
                     <p className="mt-5 flex items-center gap-2 text-[13.5px]"><span className="h-1.5 w-1.5 rounded-full bg-accent" />{pick(p.status, L)}</p>
                     <div className="mt-5"><Chips items={p.stack} /></div>
                     <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                      <a href={projectHref(p.id, L)} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">
+                      <a href={projectHref(p.id, L)} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-[var(--on-accent)]">
                         {pick(t.projects.caseStudy, L)} <span aria-hidden>→</span>
                       </a>
-                      {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="link-u text-sm font-medium text-mute hover:text-ink">{host(p.url)} ↗</a>}
-                      {p.devUrl && <a href={p.devUrl} target="_blank" rel="noreferrer" className="link-u text-sm text-mute hover:text-ink">{p.devLabel ? pick(p.devLabel, L) : host(p.devUrl)} ↗</a>}
+                      {p.devUrl && <a href={p.devUrl} target="_blank" rel="noreferrer" className="link-u text-sm font-medium text-mute hover:text-ink">{p.devLabel ? pick(p.devLabel, L) : host(p.devUrl)} ↗</a>}
+                      {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="link-u text-sm text-mute hover:text-ink">{p.devUrl ? pick(t.projects.currentSite, L) : host(p.url)} ↗</a>}
                     </div>
                   </div>
                 </article>
@@ -148,10 +144,10 @@ export default function Site({ lang }: { lang: Lang }) {
                 <p className="mt-5 text-[16px] leading-7 text-mute">{pick(t.mac.text, L)}</p>
                 <div className="mt-5"><Chips items={mac.stack} /></div>
                 <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <a href={macHref} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-white">{pick(t.mac.cta, L)} <span aria-hidden>→</span></a>
+                  <a href={macHref} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-[var(--on-accent)]">{pick(t.mac.cta, L)} <span aria-hidden>→</span></a>
                   <a href={projectHref(mac.id, L)} className="link-u text-sm font-medium text-mute hover:text-ink">{pick(t.projects.caseStudy, L)}</a>
                 </div>
-                <p className="mt-5 text-[13px] text-mute">{pick(t.mac.hint, L)}</p>
+                <p className="mt-5 text-[13px] text-mute pointer-coarse:hidden">{pick(t.mac.hint, L)}</p>
               </div>
               <div><MacPreview cta={pick(t.mac.cta, L)} href={macHref} /></div>
             </article>
@@ -188,9 +184,9 @@ export default function Site({ lang }: { lang: Lang }) {
               {t.skills.groups.map((g, i) => (
                 <div key={i}>
                   <h3 className="border-b border-ink pb-3 text-[14px] font-medium">{pick(g.h, L)}</h3>
-                  <ul className="mt-2">
+                  <ul className="mt-2 grid grid-cols-2 gap-x-6 md:block">
                     {g.items.map((it, k) => (
-                      <li key={k} className="border-b border-line py-3 font-display text-[22px] leading-tight">{typeof it === "string" ? it : pick(it, L)}</li>
+                      <li key={k} className="border-b border-line py-3 font-display text-[18px] leading-tight md:text-[22px]">{typeof it === "string" ? it : pick(it, L)}</li>
                     ))}
                   </ul>
                 </div>
@@ -201,8 +197,8 @@ export default function Site({ lang }: { lang: Lang }) {
                 <h3 className="border-b border-ink pb-3 text-[14px] font-medium">{pick(t.skills.langs.h, L)}</h3>
                 {t.skills.langs.items.map((x, i) => (
                   <div key={i} className="flex items-center justify-between border-b border-line py-4">
-                    <div><p className="font-display text-[22px] leading-tight">{pick(x.n, L)}</p><p className="text-[13px] text-mute">{pick(x.l, L)}</p></div>
-                    <span className="flex gap-1.5" aria-hidden>{Array.from({ length: 5 }).map((_, d) => <i key={d} className={`h-2.5 w-2.5 rounded-full ${d < x.d ? "bg-accent" : "bg-line"}`} />)}</span>
+                    <p className="font-display text-[22px] leading-tight">{pick(x.n, L)}</p>
+                    <p className="text-[14.5px] text-mute">{pick(x.l, L)}</p>
                   </div>
                 ))}
               </div>
@@ -218,14 +214,14 @@ export default function Site({ lang }: { lang: Lang }) {
         <section id="contact" className="relative overflow-hidden bg-panel text-panel-fg">
           <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-accent opacity-25 blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
-            <h2 className="text-[15px] font-medium text-[var(--panel-accent)]">{pick(t.contact.kicker, L)}</h2>
-            <p className="mt-6 font-display text-[clamp(48px,9vw,136px)] leading-[0.92] tracking-[-0.02em]">{pick(t.contact.title, L)}</p>
+            <p className="text-[15px] font-medium text-[var(--panel-accent)]">{pick(t.contact.kicker, L)}</p>
+            <h2 className="mt-6 font-display text-[clamp(48px,8vw,96px)] leading-[0.95] tracking-[-0.03em]">{pick(t.contact.title, L)}</h2>
             <div className="mt-14 grid gap-10 md:grid-cols-12">
               <p className="max-w-md text-[16px] leading-7 opacity-75 md:col-span-4">{pick(t.contact.text, L)}</p>
               <div className="md:col-span-8">
                 <a href={`mailto:${person.email}`} className="link-u break-all font-display text-[clamp(26px,4.6vw,58px)] leading-tight">{person.email}</a>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a href={person.cv} className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-white">{pick(t.hero.ctaCv, L)} ↓</a>
+                  <a href={person.cv} className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-[var(--on-accent)]">{pick(t.hero.ctaCv, L)} ↓</a>
                   <CopyEmail email={person.email} label={pick(t.contact.copy, L)} done={pick(t.contact.copied, L)} />
                   <a href={person.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">LinkedIn ↗</a>
                   <a href={person.github} target="_blank" rel="noreferrer" className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">GitHub ↗</a>

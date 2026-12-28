@@ -20,12 +20,11 @@ export const t = {
   } as L<string[][]>,
   macNav: { fr: "Version Mac", en: "Mac version" } as L<string>,
   hero: {
-    role: { fr: "Informaticien CFC", en: "Software developer" } as L<string>,
+    role: { fr: "Développeur full stack", en: "Full stack developer" } as L<string>,
     line: {
-      fr: "Développement d’applications et support IT, entre Vevey et Lausanne.",
-      en: "Application development and IT support, between Vevey and Lausanne.",
+      fr: "Informaticien CFC, formé chez Jaeger-LeCoultre. Applications et sites web, de l’interface au serveur.",
+      en: "Swiss-certified developer, trained at Jaeger-LeCoultre. Applications and websites, from interface to server.",
     } as L<string>,
-    avail: { fr: "Disponible dès le 1er janvier 2027", en: "Available from 1 January 2027" } as L<string>,
     ctaMac: { fr: "Ouvrir mon Mac", en: "Open my Mac" } as L<string>,
     ctaContact: { fr: "Me contacter", en: "Get in touch" } as L<string>,
     ctaCv: { fr: "Télécharger le CV", en: "Download CV" } as L<string>,
@@ -121,6 +120,7 @@ export const t = {
     stack: { fr: "Technologies", en: "Technologies" } as L<string>,
     status: { fr: "Statut", en: "Status" } as L<string>,
     year: { fr: "Année", en: "Year" } as L<string>,
+    currentSite: { fr: "Site actuel", en: "Current site" } as L<string>,
     back: { fr: "← Tous les projets", en: "← All projects" } as L<string>,
     next: { fr: "Projet suivant", en: "Next project" } as L<string>,
     flow: {
@@ -140,9 +140,9 @@ export const t = {
     langs: {
       h: { fr: "Langues", en: "Languages" } as L<string>,
       items: [
-        { n: { fr: "Français", en: "French" }, l: { fr: "langue maternelle", en: "native" }, d: 5 },
-        { n: { fr: "Anglais", en: "English" }, l: { fr: "B2, usage professionnel", en: "B2, professional use" }, d: 4 },
-        { n: { fr: "Allemand", en: "German" }, l: { fr: "niveau scolaire", en: "school level" }, d: 2 },
+        { n: { fr: "Français", en: "French" }, l: { fr: "langue maternelle", en: "native" } },
+        { n: { fr: "Anglais", en: "English" }, l: { fr: "B2, usage professionnel", en: "B2, professional use" } },
+        { n: { fr: "Allemand", en: "German" }, l: { fr: "niveau scolaire", en: "school level" } },
       ],
     },
     life: {
@@ -167,9 +167,10 @@ export const t = {
     kicker: { fr: "Contact", en: "Contact" } as L<string>,
     title: { fr: "Travaillons ensemble.", en: "Let’s work together." } as L<string>,
     text: {
-      fr: "Je cherche une place dans une équipe IT de la région Vevey–Lausanne, dès janvier 2027. Un projet, une question, un café : écris-moi.",
-      en: "I am looking for a place in an IT team around Vevey–Lausanne from January 2027. A project, a question, a coffee: write to me.",
+      fr: "Basé à Vevey, au bord du Léman. Un projet, une question, un café : écris-moi.",
+      en: "Based in Vevey, on Lake Geneva. A project, a question, a coffee: write to me.",
     } as L<string>,
+    projectCta: { fr: "Une question sur ce projet ? Parlons-en.", en: "A question about this project? Let’s talk." } as L<string>,
     copy: { fr: "Copier l’adresse", en: "Copy address" } as L<string>,
     copied: { fr: "Copié", en: "Copied" } as L<string>,
   },

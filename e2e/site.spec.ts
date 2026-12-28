@@ -111,3 +111,24 @@ test("music search route validates its input", async ({ request }) => {
   expect(res.ok()).toBe(true);
   expect((await res.json()).data).toEqual([]);
 });
+
+test("the colour picker closes with Escape and gives focus back", async ({ page }) => {
+  await page.goto("/");
+  const btn = page.getByRole("button", { name: "Couleurs", exact: true });
+  await btn.click();
+  await expect(btn).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(btn).toHaveAttribute("aria-expanded", "false");
+  await expect(btn).toBeFocused();
+});
+
+test("no availability date anywhere on the site", async ({ request }) => {
+  for (const url of ["/", "/en", ...projects.flatMap((p) => [`/projets/${p.id}`, `/en/projects/${p.id}`])]) {
+    expect(await (await request.get(url)).text(), url).not.toMatch(/disponible dès|available from|2027/i);
+  }
+});
+
+test("project captures are kept out of image search", async ({ request }) => {
+  for (const url of [projects.flatMap((p) => p.images ?? [])[0].src, "/og-share.png"])
+    expect((await request.get(url)).headers()["x-robots-tag"]).toContain("noimageindex");
+});

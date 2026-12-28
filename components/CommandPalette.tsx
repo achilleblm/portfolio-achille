@@ -57,7 +57,7 @@ export default function CommandPalette({ lang: L, alt }: { lang: Lang; alt?: str
       { id: "cv", group: copy.actions[L], label: copy.cv[L], hint: "PDF", keywords: "resume curriculum", run: go(person.cv) },
       { id: "mail", group: copy.actions[L], label: copy.mail[L], hint: person.email, keywords: "contact email", run: go(`mailto:${person.email}`) },
       { id: "copy", group: copy.actions[L], label: copy.copyMail[L], keywords: "contact clipboard", run: () => { navigator.clipboard?.writeText(person.email).then(() => { setToast(copy.copied[L]); setTimeout(() => setToast(""), 1800); }).catch(() => {}); } },
-      { id: "mac", group: copy.actions[L], label: copy.mac[L], hint: "/mac", keywords: "macos desktop bureau", run: go(L === "en" ? "/mac/?from=en" : "/mac/") },
+      { id: "mac", group: copy.actions[L], label: copy.mac[L], hint: "/mac", keywords: "macos desktop bureau", run: go(L === "en" ? "/mac?from=en" : "/mac") },
       { id: "theme", group: copy.actions[L], label: copy.theme[L], keywords: "dark light mode theme sombre clair", run: () => setRootData("theme", document.documentElement.dataset.theme === "dark" ? "light" : "dark") },
       { id: "lang", group: copy.actions[L], label: copy.lang[L], keywords: "language langue english francais", run: go(alt ?? (L === "fr" ? "/en" : "/")) },
       { id: "gh", group: copy.links[L], label: "GitHub", hint: "achilleblm", run: go(person.github) },
@@ -118,10 +118,10 @@ export default function CommandPalette({ lang: L, alt }: { lang: Lang; alt?: str
                     <button
                       id={`cmd-${c.id}`} data-i={i} role="option" aria-selected={i === sel} tabIndex={-1}
                       onMouseMove={() => setSel(i)} onClick={() => run(c)}
-                      className={`flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left text-[14.5px] ${i === sel ? "bg-accent text-white" : ""}`}
+                      className={`flex w-full items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left text-[14.5px] ${i === sel ? "bg-accent text-[var(--on-accent)]" : ""}`}
                     >
                       <span className="truncate">{c.label}</span>
-                      {c.hint && <span className={`truncate text-[12.5px] ${i === sel ? "text-white/80" : "text-mute"}`}>{c.hint}</span>}
+                      {c.hint && <span className={`truncate text-[12.5px] ${i === sel ? "opacity-85" : "text-mute"}`}>{c.hint}</span>}
                     </button>
                   </li>
                 );

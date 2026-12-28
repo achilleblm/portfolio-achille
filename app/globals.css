@@ -2,9 +2,9 @@
 @import "@fontsource-variable/bricolage-grotesque";
 
 /* Palettes : une teinte (--h) + une intensité d'accent (--ac), déclinées en clair et sombre */
-:root, :root[data-palette="cobalt"] { --h: 262; --bgc: 0.008; --ac: 0.2; --hue2: 215; }
+:root, :root[data-palette="cobalt"] { --h: 262; --bgc: 0.008; --ac: 0.2; --hue2: 215; --al: 0.52; }
 :root[data-palette="violet"] { --h: 300; --bgc: 0.01; --ac: 0.21; --hue2: 350; }
-:root[data-palette="emeraude"] { --h: 162; --bgc: 0.01; --ac: 0.16; --hue2: 110; }
+:root[data-palette="emeraude"] { --h: 162; --bgc: 0.01; --ac: 0.16; --hue2: 110; --al: 0.49; }
 :root[data-palette="corail"] { --h: 28; --bgc: 0.008; --ac: 0.2; --hue2: 75; }
 :root[data-palette="graphite"] { --h: 128; --bgc: 0; --ac: 0.2; --hue2: 160; }
 
@@ -14,10 +14,13 @@
   --ink: oklch(0.19 0.03 var(--h));
   --mute: oklch(0.49 0.02 var(--h));
   --line: oklch(0.19 0.03 var(--h) / 0.13);
-  --accent: oklch(0.52 var(--ac) var(--h));
+  --accent: oklch(var(--al) var(--ac) var(--h));
   /* accent lisible sur le panneau sombre (section contact), en clair comme en sombre */
   --panel-accent: oklch(0.8 var(--ac) var(--h));
   --accent-2: oklch(0.68 var(--ac) var(--hue2));
+  /* accent-2 for small text: AA on light surfaces */
+  --accent-2-text: oklch(0.5 calc(var(--ac) * 0.6) var(--hue2));
+  --on-accent: #fff;
   --card: oklch(1 0 0 / 0.6);
   --panel: oklch(0.21 0.05 var(--h));
   --panel-fg: oklch(0.97 0.01 var(--h));
@@ -31,6 +34,8 @@
   --line: oklch(0.965 0.01 var(--h) / 0.13);
   --accent: oklch(0.74 var(--ac) var(--h));
   --accent-2: oklch(0.78 var(--ac) var(--hue2));
+  --accent-2-text: var(--accent-2);
+  --on-accent: oklch(0.16 0.03 var(--h));
   --card: oklch(1 0 0 / 0.05);
   --panel: oklch(0.27 0.06 var(--h));
   --panel-fg: oklch(0.93 0.012 var(--h));
@@ -79,9 +84,17 @@ body {
 .blob { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.35; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate3d(40px, 30px, 0) scale(1.1); } }
 
-.pulse-dot { position: relative; }
-.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
-@keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+/* Press feedback, on pointer-down */
+:is(a, button)[class*="rounded-full"] { transition-property: color, background-color, border-color, transform, translate, scale; }
+:is(a, button)[class*="rounded-full"]:active { scale: 0.97; transition-duration: 0.1s; }
+
+/* Surfaces that open grow from the button that opened them; critically damped, no bounce */
+.pop-in { transform-origin: calc(100% - 18px) top; transition: opacity 0.18s ease-out, scale 0.28s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.menu-in { transition: opacity 0.18s ease-out, translate 0.28s cubic-bezier(0.2, 0.9, 0.3, 1); }
+@starting-style {
+  .pop-in { opacity: 0; scale: 0.92; }
+  .menu-in { opacity: 0; translate: 0 -8px; }
+}
 
 /* Two stacked icons that cross-fade; data-on shows the second one. */
 .icon-swap { display: inline-grid; place-items: center; }
@@ -92,9 +105,20 @@ body {
 .link-u:hover { background-size: 100% 1px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse-dot::after, .blob { animation: none; }
+  .blob { animation: none; }
+  .pop-in, .menu-in { transition: opacity 0.18s ease-out; }
+  :is(a, button)[class*="rounded-full"]:active { scale: none; }
+  @starting-style { .pop-in { scale: none; } .menu-in { translate: none; } }
   .icon-swap > svg { transition: none; }
   html { scroll-behavior: auto; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-card { background-color: var(--paper); backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --mute: oklch(0.36 0.02 var(--h)); --line: oklch(0.19 0.03 var(--h) / 0.55); }
+  :root[data-theme="dark"] { --mute: oklch(0.86 0.02 var(--h)); --line: oklch(0.965 0.01 var(--h) / 0.55); }
+  .glass, .glass-card { background-color: var(--paper); backdrop-filter: none; }
 }
 @media print { .no-print { display: none !important; } }
 
@@ -102,3 +126,7 @@ body {
 
 /* Liens texte isolés : zone de clic ≥ 24 px (WCAG 2.2, 2.5.8) sans changer la mise en page */
 .link-u, footer a { padding-block: 4px; margin-block: -4px; }
+/* Touch: comfortable 44 px targets */
+@media (pointer: coarse) {
+  .link-u, footer a { padding-block: 11px; margin-block: -7px; }
+}
