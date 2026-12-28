@@ -43,11 +43,11 @@ export default function MobileLock() {
       <div className="mt-8 w-[calc(100%-24px)]">
         <div className="rounded-[22px] p-3 flex gap-3 items-center" style={{ background: 'rgba(255,255,255,.18)', backdropFilter: 'blur(22px)' }}>
           <span className="w-[38px] h-[38px] flex-none"><AppIcon id="mail" /></span>
-          <span className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1">
             <span className="flex justify-between text-[12px] opacity-70"><span>Mail</span><span>maintenant</span></span>
-            <span className="block text-[14.5px] font-semibold leading-snug">{content.name}</span>
+            <h1 className="block text-[14.5px] font-semibold leading-snug">{content.name}</h1>
             <span className="block text-[13.5px] leading-snug opacity-90">Bienvenue sur mon portfolio. Glisse vers le haut pour entrer.</span>
-          </span>
+          </div>
         </div>
       </div>
 

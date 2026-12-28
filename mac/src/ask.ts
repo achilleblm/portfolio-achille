@@ -32,6 +32,6 @@ export function ask(raw: string): Answer | null {
   if (has(q, 'meteo', 'il fait quel temps', 'pluie')) return { text: 'La météo de Vevey, en direct.', actions: [{ label: 'Ouvrir Météo', do: 'open', app: 'weather' }] }
   if (has(q, 'salaire', 'pretention', 'tarif', 'remuneration')) return { text: 'Ça se discute volontiers, selon le poste et l’équipe : le mieux est d’écrire à Achille.', actions: [{ label: 'Écrire à Achille', do: 'open', app: 'mail' }] }
   if (has(q, 'ce site', 'ce mac', 'comment as', 'techno du site', 'fabrique')) return { text: 'Ce « Mac » est une application web React/TypeScript : fenêtres, Dock, Spotlight, Mission Control… tout est codé à la main, sans bibliothèque d’interface.', actions: [{ label: 'Ouvrir le code', do: 'open', app: 'code' }, { label: 'Voir GitHub', do: 'link', url: c.github }] }
-  if (has(q, 'merci', 'salut', 'bonjour', 'coucou', 'hello')) return { text: 'Salut ! Pose-moi une question : dispo, compétences, projets, contact…', actions: [] }
+  if (has(q, 'merci', 'salut', 'bonjour', 'coucou', 'hello')) return { text: 'Salut ! Pose-moi une question : parcours, compétences, projets, contact…', actions: [] }
   return null
 }

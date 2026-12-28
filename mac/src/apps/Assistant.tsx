@@ -9,12 +9,12 @@ import { content } from '../content'
 
 type Msg = { id: number; from: 'me' | 'bot'; text: string; shown?: number; actions?: Answer['actions'] }
 const SUGG: { icon: string; label: string; q: string }[] = [
-  { icon: '✦', label: 'Disponibilité', q: 'Es-tu disponible ?' },
+  { icon: '✦', label: 'Parcours', q: 'Quel est son parcours ?' },
   { icon: '⌘', label: 'Compétences', q: 'Quelles sont ses compétences ?' },
   { icon: '◐', label: 'Projets', q: 'Montre-moi ses projets' },
   { icon: '✉', label: 'Contact', q: 'Comment le contacter ?' },
 ]
-const FALLBACK = 'Là, je sèche : je ne connais que ce qui figure dans ce portfolio. Essaie de me demander sa disponibilité, ses compétences, ses projets ou comment le contacter.'
+const FALLBACK = 'Là, je sèche : je ne connais que ce qui figure dans ce portfolio. Essaie de me demander son parcours, ses compétences, ses projets ou comment le contacter.'
 
 const T = {
   dark: { bg: '#262624', side: '#1f1e1d', text: '#f5f4ee', dim: '#a6a39b', faint: '#6f6c64', card: '#30302e', border: 'rgba(255,255,255,.09)', me: '#141413', chip: 'rgba(255,255,255,.04)' },

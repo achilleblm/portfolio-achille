@@ -35,7 +35,7 @@ export default function Login() {
 
       <div className="mt-auto mb-[7vh] flex flex-col items-center">
         <Avatar size={64} />
-        <div className="mt-2.5 text-[15px] font-medium">{content.name}</div>
+        <h1 className="mt-2.5 text-[15px] font-medium">{content.name}</h1>
         <button className="mt-3 flex items-center gap-2.5 rounded-full pl-4 pr-1 h-[34px] text-[13.5px] font-normal" style={{ background: 'rgba(255,255,255,.2)', backdropFilter: 'blur(20px)' }} onClick={(e) => { e.stopPropagation(); go() }}>
           Entrer sur mon Mac
           <span className="grid place-items-center w-[26px] h-[26px] rounded-full" style={{ background: 'rgba(255,255,255,.3)' }}>

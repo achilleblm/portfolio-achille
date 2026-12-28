@@ -67,9 +67,9 @@ export const content = {
   firstName: 'Achille',
   initials: 'AB',
   avatar: '', // URL d'une image ronde (sinon les initiales)
-  tagline: 'Informaticien CFC · Développement d\'applications · Vevey',
+  tagline: 'Développeur full stack · Informaticien CFC · Vevey',
   bio: 'Informaticien CFC, développeur de formation, avec cinq ans d\'expérience chez Jaeger-LeCoultre entre développement d\'applications internes et support aux utilisateurs.',
-  goal: 'Disponible dès le 1er janvier 2027 : je cherche une place dans une équipe IT de la région Vevey–Lausanne.',
+  goal: 'Un projet, une question, un café : écris-moi. Je suis basé à Vevey, près de Lausanne.',
   email: 'achille.balme@gmail.com',
   phone: '078 916 15 06', // affiché uniquement dans la fenêtre CV ; mets '' pour le masquer
   linkedin: 'https://www.linkedin.com/in/achille-balme',
@@ -94,7 +94,7 @@ export const content = {
 
   cv: {
     summary: 'Informaticien CFC, développeur de formation, avec cinq ans d\'expérience chez Jaeger-LeCoultre entre développement d\'applications internes et support aux utilisateurs (ServiceNow, comptes et droits d\'accès, parc informatique). Autonome et orienté solution.',
-    facts: ['Vevey, Suisse · Nationalité suisse', 'Permis de conduire cat. B', 'Disponible dès le 1er janvier 2027'],
+    facts: ['Vevey, Suisse · Nationalité suisse', 'Permis de conduire cat. B'],
     experience: [
       { when: '2026', what: 'Service militaire · 10 mois effectués', where: 'Armée suisse', points: ['École de recrues, école de sous-officiers et paiement de galon', 'Leadership, organisation et gestion du stress'] },
       { when: '2024 – 2025', what: 'Cofondateur', where: 'WebCustom SNC', points: ['Lancement d\'une agence de marketing digital à deux associés'] },
@@ -111,7 +111,7 @@ export const content = {
 
   notes: [
     { id: 'n1', title: 'Bienvenue', body: 'Ces notes sont modifiables : tout est enregistré dans ton navigateur.\n\nTu peux en ajouter, en renommer ou en supprimer.' },
-    { id: 'a-propos', title: 'À propos de moi', body: 'Informaticien CFC, développeur de formation. Cinq ans chez Jaeger-LeCoultre entre développement d\'applications internes et support aux utilisateurs.\n\nDisponible dès le 1er janvier 2027, région Vevey–Lausanne.' },
+    { id: 'a-propos', title: 'À propos de moi', body: 'Informaticien CFC, développeur de formation. Cinq ans chez Jaeger-LeCoultre entre développement d\'applications internes et support aux utilisateurs.\n\nBasé à Vevey.' },
     { id: 'parcours', title: 'Parcours', body: '2026 · Service militaire (10 mois effectués) : école de recrues, école de sous-officiers, paiement de galon.\n2024–2025 · Cofondateur de WebCustom SNC.\n2020–2025 · Apprenti informaticien (CFC) chez Jaeger-LeCoultre, en développement d\'applications.\n2018–2020 · Scolarité obligatoire à Lausanne.' },
     { id: 'competences', title: 'Compétences', body: 'Développement : Java, SQL, JavaScript, HTML / CSS, React.\nSupport : ServiceNow, comptes et droits d\'accès, gestion de parc, résolution d\'incidents.\nSystèmes : Windows, macOS, Linux, notions de Bash et PowerShell.\nLangues : français (langue maternelle), anglais B2, allemand scolaire.' },
     { id: 'outils', title: 'Outils', body: 'Git et GitHub, Vercel, ServiceNow.\nReact, Vite, Next.js, Tailwind CSS, TypeScript.\nShopify pour le e-commerce.' },
