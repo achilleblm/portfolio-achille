@@ -1,53 +1,28 @@
-const links = [
-  {
-    label: "GitHub",
-    href: "https://github.com/im4R3S",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/achille-balme/",
-  },
-  {
-    label: "Email",
-    href: "mailto:achille.balme@gmail.com",
-  },
-];
+import { person, pick, t, type Lang } from "@/data/site";
 
-export default function Footer() {
+// Filled in by Vercel at build time; empty in local builds.
+const sha = process.env.VERCEL_GIT_COMMIT_SHA ?? "";
+const built = new Date().toISOString().slice(0, 10);
+
+export default function Footer({ lang: L }: { lang: Lang }) {
+  const home = L === "en" ? "/en" : "/";
   return (
-    <footer className="border-t border-zinc-900 px-6 py-16">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="text-lg font-semibold tracking-tight text-white">
-            Achille Balme
-          </p>
-          <p className="mt-2 max-w-md text-sm leading-6 text-zinc-500">
-            Software Developer based in Switzerland, focused on building
-            useful software, automation tools and modern web applications.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-4 md:items-end">
-          <div className="flex flex-wrap gap-5 text-sm text-zinc-500">
-            {links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                className="transition-colors hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="text-sm text-zinc-600 md:text-right">
-            <p>Built with Next.js, TypeScript, Tailwind CSS and Vercel.</p>
-            <p className="mt-1">© 2026 Achille Balme.</p>
-          </div>
-        </div>
+    <footer className="mt-20 grid gap-8 border-t border-white/15 pt-8 text-[13px] md:mt-24 md:grid-cols-[1fr_auto] md:items-end">
+      <div className="space-y-1.5">
+        <p className="font-display text-[20px] leading-none">Achille Balme</p>
+        <p className="opacity-60">{pick(t.footer, L)}</p>
+        <p className="text-[12px] opacity-70">© 2026 · {person.site}</p>
+        <p className="font-mono text-[11px] opacity-65">
+          {L === "fr" ? "Version" : "Build"}{" "}
+          {sha ? <a href={`https://github.com/achilleblm/portfolio-achille/commit/${sha}`} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">{sha.slice(0, 7)}</a> : "local"}
+          {" · "}{built}{" · "}<a href="https://github.com/achilleblm/portfolio-achille" target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">{L === "fr" ? "code source" : "source code"}</a>
+        </p>
       </div>
+      <nav className="flex flex-wrap gap-x-6 gap-y-2 opacity-80" aria-label="Footer">
+        <a href={`${home}#top`} className="underline-offset-4 hover:underline">{L === "fr" ? "Haut de page" : "Back to top"}</a>
+        <a href={L === "en" ? "/mac?from=en" : "/mac"} className="underline-offset-4 hover:underline">{pick(t.macNav, L)}</a>
+        <a href={pick(t.legalHref, L)} className="underline-offset-4 hover:underline">{pick(t.legal, L)}</a>
+      </nav>
     </footer>
   );
 }

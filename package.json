@@ -3,24 +3,32 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-mac.mjs",
     "dev": "next dev",
-    "build": "next build",
+    "build:mac": "node scripts/build-mac.mjs --force",
+    "build": "node scripts/build-mac.mjs --force && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
-    "framer-motion": "^12.40.0",
-    "next": "16.2.7",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@vercel/analytics": "^2.0.1",
+    "geist": "^1.10.0",
+    "next": "^16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.7",
+    "eslint-config-next": "^16.5.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

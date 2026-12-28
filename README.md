@@ -1,109 +1,46 @@
-
 # Achille Balme — Portfolio
 
-Personal portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS** and deployed on **Vercel**.
+[![CI](https://github.com/achilleblm/portfolio-achille/actions/workflows/ci.yml/badge.svg)](https://github.com/achilleblm/portfolio-achille/actions/workflows/ci.yml)
 
-The goal of this project is to present my profile, technical background, professional experience and selected projects in a clean, modern and maintainable way.
+Portfolio bilingue (FR `/`, EN `/en`) construit avec **Next.js 16**, **TypeScript** et **Tailwind CSS 4**, déployé sur Vercel (`achillebalme.dev`).
 
-## Overview
+- Mode clair/sombre, palette Cobalt, carte « profile.ts » dans l’en-tête.
+- Une page par projet : `/projets/<id>` et `/en/projects/<id>` (contexte, rôle, réalisation, résultat, captures).
+- **Version Mac** (`mac/`, Vite + React) : un bureau macOS interactif servi sous `/mac/`.
+- Mesure d’audience anonyme avec Vercel Web Analytics (sans cookie).
 
-This portfolio highlights:
+## Où modifier le contenu
 
-- my background as a software developer from Switzerland;
-- my CFC in application development;
-- my professional experience at Jaeger-LeCoultre;
-- selected technical and entrepreneurial projects;
-- the modern web technologies I am currently using and improving.
+| Contenu | Fichier |
+| --- | --- |
+| Projets (site **et** Mac) | `content/projects.ts` |
+| Textes du site, parcours, compétences | `data/site.ts` |
+| Identité, CV et notes du Mac | `mac/src/content.ts` |
+| Confidentialité | `data/legal.ts` |
+| Captures des projets | `public/projets/*.webp` (1440×900 ordinateur, 390×844 @2x mobile) |
 
-## Tech Stack
+Les projets n’existent qu’à un seul endroit : `content/projects.ts`. Le site et le Mac le lisent tous les deux, donc une mise à jour apparaît partout.
 
-- **Next.js** — React framework used for the application structure and routing
-- **React** — component-based UI development
-- **TypeScript** — typed JavaScript for safer and more maintainable code
-- **Tailwind CSS** — utility-first styling and responsive design
-- **Framer Motion** — subtle section reveal animations
-- **Vercel** — hosting and automatic deployment
-- **Git / GitHub** — version control and repository hosting
-
-## Features
-
-- Responsive one-page portfolio
-- Smooth scrolling navigation
-- Back-to-top button
-- Animated section reveals
-- Custom favicon
-- SEO metadata
-- Structured sections: Hero, About, Skills, Projects, Contact and Footer
-
-## Project Structure
-
-```txt
-app/
-├── globals.css
-├── layout.tsx
-└── page.tsx
-
-components/
-├── About.tsx
-├── Contact.tsx
-├── Footer.tsx
-├── Hero.tsx
-├── MotionSection.tsx
-├── Navbar.tsx
-├── Projects.tsx
-└── Skills.tsx
-
-public/
-└── logo.svg
-```
-
-## Getting Started
-
-Install dependencies:
+## Développer
 
 ```bash
 npm install
+npm run dev        # construit le Mac une fois si besoin, puis http://localhost:3000
+npm run build      # construit le Mac (mac/ → public/mac/) puis le site
+npm run build:mac  # reconstruit seulement le Mac
+npm run lint
+npm run test:e2e     # tests Playwright (desktop + mobile) sur le build de production
+npm run screenshots  # refait les captures des projets depuis leurs sites
 ```
 
-Run the development server:
+## Qualité
 
-```bash
-npm run dev
-```
+- **CI** (`.github/workflows/ci.yml`) : à chaque push, lint, build et tests de bout en bout (pages FR/EN, études de cas, 404, ⌘K, Mac, sitemap, en-têtes de sécurité).
+- **Captures** (`.github/workflows/screenshots.yml`) : chaque lundi, les captures sont refaites depuis les sites (`shotUrl` dans `content/projects.ts`) et une pull request est ouverte si elles ont changé.
+- **Easter egg** : ⌘K / Ctrl K ouvre une palette de commandes (signalée seulement dans la console).
 
-Open the local development URL:
+`public/mac/` est généré à chaque build (il n’est plus versionné). Pour travailler sur le Mac seul : `cd mac && npm run dev`.
 
-```txt
-http://localhost:3000
-```
+## Historique
 
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-The project is deployed with **Vercel**.
-
-The workflow is:
-
-```txt
-dev branch  → preview deployment
-main branch → production deployment
-```
-
-Development is done on the `dev` branch. Once the version is stable, it is merged into `main` to trigger the production deployment.
-
-## Purpose
-
-This project is not only a personal portfolio, but also a way to practice and demonstrate a modern frontend workflow using Next.js, TypeScript, Tailwind CSS, GitHub and Vercel.
-
-## Author
-
-**Achille Balme**
-Software Developer — Switzerland
-
-- GitHub: https://github.com/im4R3S
-- Email: achille.balme@gmail.com
+Le Mac vivait dans le dépôt `achilleblm/mon-mac`, qu’il fallait construire puis copier à la main dans `public/mac`. Son code est maintenant dans `mac/` : un seul dépôt, un seul déploiement.
