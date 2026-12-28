@@ -61,9 +61,12 @@ test.describe("case studies", () => {
 test("command palette opens with the keyboard and navigates", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard shortcut");
   await page.goto("/");
-  await page.keyboard.press("ControlOrMeta+k");
   const box = page.getByRole("combobox");
-  await expect(box).toBeFocused();
+  // The shortcut only exists once React has started: press again until the palette opens
+  await expect(async () => {
+    if (!(await box.isVisible())) await page.keyboard.press("ControlOrMeta+k");
+    await expect(box).toBeFocused({ timeout: 1000 });
+  }).toPass();
   await box.fill("dajuma");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/projets\/dajuma$/);
