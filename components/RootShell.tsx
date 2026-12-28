@@ -5,7 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import ConsoleHello from "./ConsoleHello";
 import "@/app/globals.css";
 
-const themeScript = `try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var pl=localStorage.getItem('palette');if(pl)document.documentElement.dataset.palette=pl}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}`;
 
 export function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
@@ -17,7 +17,7 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         <meta name="google-site-verification" content="8QJlmuJLpoL1IrIQxaBgMz7M3f9XFSFNhvHWfgb3EOU" />
         <link rel="author" href="/humans.txt" />
       </head>
-      <body className="grain min-h-screen font-sans">{children}<Analytics /><ConsoleHello /></body>
+      <body className="min-h-screen font-sans">{children}<Analytics /><ConsoleHello /></body>
     </html>
   );
 }

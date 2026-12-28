@@ -1,15 +1,15 @@
 "use client";
 import { useSyncExternalStore } from "react";
 
-type Key = "theme" | "palette";
+type Key = "theme";
 
 const subscribe = (cb: () => void) => {
   const mo = new MutationObserver(cb);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   return () => mo.disconnect();
 };
 
-/** Reads <html data-theme / data-palette>, kept in sync with changes; `fallback` during server render. */
+/** Reads <html data-theme>, kept in sync with changes; `fallback` during server render. */
 export function useRootData(key: Key, fallback: string) {
   return useSyncExternalStore(subscribe, () => document.documentElement.dataset[key] || fallback, () => fallback);
 }

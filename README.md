@@ -4,7 +4,7 @@
 
 Portfolio bilingue (FR `/`, EN `/en`) construit avec **Next.js 16**, **TypeScript** et **Tailwind CSS 4**, déployé sur Vercel (`achillebalme.dev`).
 
-- Mode clair/sombre, 5 palettes (cobalt par défaut), carte « profile.ts » dans l’en-tête.
+- Mode clair/sombre, palette Cobalt, carte « profile.ts » dans l’en-tête.
 - Une page par projet : `/projets/<id>` et `/en/projects/<id>` (contexte, rôle, réalisation, résultat, captures).
 - **Version Mac** (`mac/`, Vite + React) : un bureau macOS interactif servi sous `/mac/`.
 - Mesure d’audience anonyme avec Vercel Web Analytics (sans cookie).

@@ -26,7 +26,6 @@ export const t = {
       en: "Swiss-certified developer, trained at Jaeger-LeCoultre. Applications and websites, from interface to server.",
     } as L<string>,
     ctaMac: { fr: "Ouvrir mon Mac", en: "Open my Mac" } as L<string>,
-    ctaContact: { fr: "Me contacter", en: "Get in touch" } as L<string>,
     ctaCv: { fr: "Télécharger le CV", en: "Download CV" } as L<string>,
     local: { fr: "Heure à Vevey", en: "Time in Vevey" } as L<string>,
     scroll: { fr: "Défiler", en: "Scroll" } as L<string>,
@@ -46,8 +45,8 @@ export const t = {
     } as L<string>,
     p: {
       fr: [
-        "J’ai appris le métier dans une manufacture horlogère : des applications internes (Java, SQL, intranets), des données qui doivent être justes, et des utilisateurs qui ne pardonnent pas une interface bancale.",
-        "Je passe naturellement du backend au support : tickets ServiceNow, comptes et droits d’accès, parc informatique. Ça m’a appris à écouter avant de coder, et à livrer ce qui sert vraiment.",
+        "J’ai appris le métier dans une manufacture horlogère : des applications internes (Java, SQL, intranets), des données qui doivent être justes, et des utilisateurs qui ne pardonnent pas une interface bancale.",
+        "Je passe naturellement du backend au support : tickets ServiceNow, comptes et droits d’accès, parc informatique. Ça m’a appris à écouter avant de coder, et à livrer ce qui sert vraiment.",
         "En parallèle, je construis mes propres projets web avec une stack moderne (React, Next.js, TypeScript). Ce site en est un exemple, et son petit frère se trouve en version Mac.",
       ],
       en: [
@@ -59,14 +58,14 @@ export const t = {
   },
   path: {
     kicker: { fr: "Parcours", en: "Experience" } as L<string>,
-    title: { fr: "Cinq ans de métier, un CFC et quelques détours utiles.", en: "Five years on the job, a CFC and a few useful detours." } as L<string>,
+    title: { fr: "Cinq ans chez Jaeger-LeCoultre, un CFC et quelques détours utiles.", en: "Five years at Jaeger-LeCoultre, a CFC and a few useful detours." } as L<string>,
     items: [
       {
         when: "2026",
         what: { fr: "Service militaire", en: "Military service" },
         where: { fr: "Armée suisse", en: "Swiss Armed Forces" },
         pts: {
-          fr: ["10 mois effectués : école de recrues, école de sous-officiers, paiement du galon", "Leadership, organisation, gestion du stress"] ,
+          fr: ["10 mois effectués : école de recrues, école de sous-officiers, paiement du galon", "Leadership, organisation, gestion du stress"] ,
           en: ["10 months completed: recruit school, NCO school, rank earned in the field", "Leadership, organisation, stress management"],
         },
       },
@@ -108,11 +107,11 @@ export const t = {
     title: { fr: "Projets", en: "Projects" } as L<string>,
     featuredTitle: { fr: "Ce que j’ai construit, et ce que je construis.", en: "What I have built, and what I am building." } as L<string>,
     lead: {
-      fr: "Une application métier livrée chez Jaeger-LeCoultre, et des sites que je conçois et développe pour de vrais clients.",
-      en: "A business application delivered at Jaeger-LeCoultre, and websites I design and build for real clients.",
+      fr: "Une application métier livrée chez Jaeger-LeCoultre, et des sites que je conçois et développe pour des clients.",
+      en: "A business application delivered at Jaeger-LeCoultre, and websites I design and build for clients.",
     } as L<string>,
     caseStudy: { fr: "Lire l’étude de cas", en: "Read the case study" } as L<string>,
-    internalNote: { fr: "Application interne : pas de captures publiques, par confidentialité.", en: "Internal application: no public screenshots, for confidentiality." } as L<string>,
+    internalNote: { fr: "Application interne : pas de captures publiques, par confidentialité.", en: "Internal application: no public screenshots, for confidentiality." } as L<string>,
     context: { fr: "Contexte", en: "Context" } as L<string>,
     role: { fr: "Mon rôle", en: "My role" } as L<string>,
     work: { fr: "Ce que j’ai fait", en: "What I did" } as L<string>,
@@ -148,29 +147,29 @@ export const t = {
     life: {
       h: { fr: "Hors écran", en: "Off screen" } as L<string>,
       items: {
-        fr: ["Natation : Traversée du Léman 2025, Championnats suisses 2018", "Automobile et ingénierie mécanique", "Fitness et boxe anglaise"],
+        fr: ["Natation : Traversée du Léman 2025, Championnats suisses 2018", "Automobile et ingénierie mécanique", "Fitness et boxe anglaise"],
         en: ["Swimming: Lake Geneva crossing 2025, Swiss Championships 2018", "Cars and mechanical engineering", "Fitness and boxing"],
       } as L<string[]>,
     },
   },
   mac: {
     kicker: { fr: "Version Mac", en: "Mac version" } as L<string>,
-    title: { fr: "Et si mon CV était un Mac ?", en: "What if my résumé were a Mac?" } as L<string>,
+    title: { fr: "Et si mon CV était un Mac ?", en: "What if my résumé were a Mac?" } as L<string>,
     text: {
-      fr: "J’ai aussi construit mon portfolio comme un vrai bureau macOS : fenêtres qu’on déplace, Dock, Finder, Safari à onglets, Spotlight qui répond à tes questions, Mission Control et même une corbeille. Même contenu, autre manière de l’explorer.",
+      fr: "J’ai aussi construit mon portfolio comme un vrai bureau macOS : fenêtres qu’on déplace, Dock, Finder, Safari à onglets, Spotlight qui répond à tes questions, Mission Control et même une corbeille. Même contenu, autre manière de l’explorer.",
       en: "I also built my portfolio as a real macOS desktop: draggable windows, a Dock, Finder, tabbed Safari, a Spotlight that answers your questions, Mission Control and even a trash can. Same content, another way to explore it.",
     } as L<string>,
     cta: { fr: "Entrer dans le Mac", en: "Enter the Mac" } as L<string>,
-    hint: { fr: "Conseil : essaie ⌘ Espace, puis pose une question.", en: "Tip: try ⌘ Space, then ask a question." } as L<string>,
+    hint: { fr: "Conseil : essaie ⌘ Espace, puis pose une question.", en: "Tip: try ⌘ Space, then ask a question." } as L<string>,
   },
   contact: {
     kicker: { fr: "Contact", en: "Contact" } as L<string>,
     title: { fr: "Travaillons ensemble.", en: "Let’s work together." } as L<string>,
     text: {
-      fr: "Basé à Vevey, au bord du Léman. Un projet, une question, un café : écris-moi.",
+      fr: "Basé à Vevey, au bord du Léman. Un projet, une question, un café : écris-moi.",
       en: "Based in Vevey, on Lake Geneva. A project, a question, a coffee: write to me.",
     } as L<string>,
-    projectCta: { fr: "Une question sur ce projet ? Parlons-en.", en: "A question about this project? Let’s talk." } as L<string>,
+    projectCta: { fr: "Une question sur ce projet ? Parlons-en.", en: "A question about this project? Let’s talk." } as L<string>,
     copy: { fr: "Copier l’adresse", en: "Copy address" } as L<string>,
     copied: { fr: "Copié", en: "Copied" } as L<string>,
   },

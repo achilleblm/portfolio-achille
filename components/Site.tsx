@@ -9,13 +9,16 @@ import Shots from "./Shots";
 import Flow from "./Flow";
 import Footer from "./Footer";
 
+/** Keeps the brand name on one line instead of breaking at its hyphen. */
+const keepBrand = (s: string) => s.split(/(Jaeger-LeCoultre)/).map((x, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{x}</span> : x));
+
 function SectionHead({ id, label, title, lead }: { id: string; label: string; title: string; lead?: string }) {
   return (
     <div id={id} className="mb-14 grid gap-4 md:grid-cols-12 md:gap-6">
-      <p className="text-[15px] font-medium text-accent md:col-span-3 md:pt-3">{label}</p>
+      <p className="text-[14px] font-medium text-accent md:col-span-3 md:pt-3">{label}</p>
       <div className="md:col-span-9">
-        <h2 className="text-balance font-display text-[clamp(32px,4.6vw,58px)] leading-[1.04]">{title}</h2>
-        {lead && <p className="mt-5 max-w-2xl text-[16.5px] leading-7 text-mute">{lead}</p>}
+        <h2 className="text-balance font-display text-[clamp(32px,4.6vw,58px)] leading-[1.04]">{keepBrand(title)}</h2>
+        {lead && <p className="mt-5 max-w-2xl text-[16px] leading-7 text-mute">{lead}</p>}
       </div>
     </div>
   );
@@ -25,7 +28,7 @@ const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 const Chips = ({ items, dark = false }: { items: string[]; dark?: boolean }) => (
   <ul className="flex flex-wrap gap-1.5">
-    {items.map((s) => <li key={s} className={`rounded-full border px-2.5 py-0.5 text-[12px] ${dark ? "border-white/20" : "border-line text-mute"}`}>{s}</li>)}
+    {items.map((s) => <li key={s} className={`rounded-md border px-2 py-0.5 text-[12px] ${dark ? "border-white/20" : "border-line text-mute"}`}>{s}</li>)}
   </ul>
 );
 
@@ -42,26 +45,23 @@ export default function Site({ lang }: { lang: Lang }) {
         {/* HERO: who, what, and the actions a recruiter wants (CV first) */}
         {/* Fills exactly one screen (minus nothing: the fixed header overlays the top padding), content centred vertically */}
         <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-16">
-          <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
-          <div className="blob -left-32 top-10 h-[420px] w-[420px] bg-accent" aria-hidden />
           <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-12 px-5 py-14 md:px-8 md:py-16 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)]">
             <div className="min-w-0">
-              <p className="text-[15px] text-mute">{pick(t.hero.role, L)} · {person.city}</p>
+              <p className="text-[14px] text-mute">{pick(t.hero.role, L)} · {person.city}</p>
               <h1 className="mt-4 font-display text-[clamp(60px,17vw,80px)] md:text-[clamp(80px,10vw,144px)] lg:[@media(max-height:800px)]:text-[clamp(72px,8vw,112px)] leading-[0.9]">
-                Achille<br /><span className="text-accent">Balme</span><span className="text-accent2">.</span>
+                Achille<br />Balme<span className="text-accent">.</span>
               </h1>
-              <p className="mt-8 max-w-xl text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-snug">{pick(t.hero.line, L)}</p>
+              <p className="mt-8 max-w-xl text-pretty text-[clamp(18px,1.6vw,20px)] leading-[1.5] text-mute">{keepBrand(pick(t.hero.line, L))}</p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a href={person.cv} className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-accent hover:text-[var(--on-accent)]">
+                <a href={person.cv} className="inline-flex items-center gap-2 btn bg-ink px-6 py-3 text-sm font-medium text-paper hover:bg-accent hover:text-[var(--on-accent)]">
                   {pick(t.hero.ctaCv, L)} <span aria-hidden>↓</span>
                 </a>
-                <a href={macHref} className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium transition hover:border-ink">
+                <a href={macHref} className="group inline-flex items-center gap-2 btn border border-line px-6 py-3 text-sm font-medium hover:border-ink">
                   {pick(t.hero.ctaMac, L)} <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </a>
-                <a href="#contact" className="link-u ml-1 text-sm font-medium text-mute hover:text-ink">{pick(t.hero.ctaContact, L)}</a>
               </div>
             </div>
-            <div className="justify-self-center w-full max-w-[500px]"><DevCard lang={L} /></div>
+            <div className="flex w-full justify-center lg:justify-end"><DevCard lang={L} /></div>
           </div>
         </section>
 
@@ -69,15 +69,15 @@ export default function Site({ lang }: { lang: Lang }) {
         <section className="border-t border-line" data-nosnippet="">
           <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
             <SectionHead id="profil" label={pick(t.profile.kicker, L)} title={pick(t.profile.title, L)} />
-            <div className="grid gap-12 md:grid-cols-12">
-              <div className="space-y-6 text-[17px] leading-8 text-mute md:col-span-6 md:col-start-4">
+            <div className="grid gap-6 md:grid-cols-12">
+              <div className="space-y-6 text-[16px] leading-7 text-mute md:col-span-6 md:col-start-4">
                 {pick(t.profile.p, L).map((p, i) => <p key={i}>{p}</p>)}
               </div>
             </div>
-            <dl className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4">
+            <dl className="mt-20 grid grid-cols-2 gap-x-6 border-t border-line md:grid-cols-4">
               {t.stats.map((s, i) => (
-                <div key={i} className="flex flex-col-reverse justify-end border-b border-line py-6 pr-4 md:border-b-0 md:pr-8">
-                  <dt className="mt-1.5 max-w-[24ch] text-[14.5px] leading-6 text-mute">{pick(s.l, L)}</dt>
+                <div key={i} className="flex flex-col-reverse justify-end border-b border-line py-6 md:border-b-0">
+                  <dt className="mt-1.5 max-w-[24ch] text-[14px] leading-6 text-mute">{pick(s.l, L)}</dt>
                   <dd className="font-display text-[28px] leading-none tabular-nums">{s.v}</dd>
                 </div>
               ))}
@@ -91,15 +91,14 @@ export default function Site({ lang }: { lang: Lang }) {
             <SectionHead id="projets" label={pick(t.projects.title, L)} title={pick(t.projects.featuredTitle, L)} lead={pick(t.projects.lead, L)} />
 
             {/* Featured: internal app, explained with a diagram instead of screenshots */}
-            <article className="relative overflow-hidden rounded-[28px] bg-panel p-7 text-panel-fg md:p-12">
-              <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent opacity-30 blur-3xl" aria-hidden />
+            <article className="relative overflow-hidden rounded-[20px] bg-panel p-6 text-panel-fg md:p-12">
               <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr]">
                 <div>
                   <p className="text-[14px] opacity-70">Jaeger-LeCoultre · {featured.year} · {pick(featured.kind, L)}</p>
                   <h3 className="mt-4 font-display text-[clamp(32px,4.4vw,58px)] leading-[1.02]">{pick(featured.title, L)}</h3>
                   <p className="mt-6 max-w-xl text-[16px] leading-7 opacity-80">{pick(featured.summary, L)}</p>
                   <div className="mt-7"><Chips items={featured.stack} dark /></div>
-                  <a href={projectHref(featured.id, L)} className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-[var(--on-accent)]">
+                  <a href={projectHref(featured.id, L)} className="mt-8 inline-flex items-center gap-2 btn bg-white px-5 py-3 text-sm font-medium text-black hover:bg-accent hover:text-[var(--on-accent)]">
                     {pick(t.projects.caseStudy, L)} <span aria-hidden>→</span>
                   </a>
                 </div>
@@ -114,7 +113,7 @@ export default function Site({ lang }: { lang: Lang }) {
               {web.map((p, i) => (
                 <article key={p.id} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
                   <div className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
-                    <a href={projectHref(p.id, L)} aria-label={`${pick(p.title, L)} · ${pick(t.projects.caseStudy, L)}`} className="block transition-transform duration-300 hover:-translate-y-1">
+                    <a href={projectHref(p.id, L)} aria-label={`${pick(p.title, L)} · ${pick(t.projects.caseStudy, L)}`} className="block">
                       <Shots p={p} lang={L} />
                     </a>
                   </div>
@@ -122,10 +121,10 @@ export default function Site({ lang }: { lang: Lang }) {
                     <p className="text-[14px] text-mute">{pick(p.kind, L)} · {p.year}</p>
                     <h3 className="mt-3 font-display text-[clamp(34px,4vw,52px)] leading-none">{pick(p.title, L)}</h3>
                     <p className="mt-5 text-[16px] leading-7 text-mute">{pick(p.summary, L)}</p>
-                    <p className="mt-5 flex items-center gap-2 text-[13.5px]"><span className="h-1.5 w-1.5 rounded-full bg-accent" />{pick(p.status, L)}</p>
+                    <p className="mt-5 flex items-center gap-2 text-[14px]"><span className="h-1.5 w-1.5 rounded-full bg-accent" />{pick(p.status, L)}</p>
                     <div className="mt-5"><Chips items={p.stack} /></div>
                     <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                      <a href={projectHref(p.id, L)} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-[var(--on-accent)]">
+                      <a href={projectHref(p.id, L)} className="inline-flex items-center gap-2 btn bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-accent hover:text-[var(--on-accent)]">
                         {pick(t.projects.caseStudy, L)} <span aria-hidden>→</span>
                       </a>
                       {p.devUrl && <a href={p.devUrl} target="_blank" rel="noreferrer" className="link-u text-sm font-medium text-mute hover:text-ink">{p.devLabel ? pick(p.devLabel, L) : host(p.devUrl)} ↗</a>}
@@ -144,7 +143,7 @@ export default function Site({ lang }: { lang: Lang }) {
                 <p className="mt-5 text-[16px] leading-7 text-mute">{pick(t.mac.text, L)}</p>
                 <div className="mt-5"><Chips items={mac.stack} /></div>
                 <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <a href={macHref} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent hover:text-[var(--on-accent)]">{pick(t.mac.cta, L)} <span aria-hidden>→</span></a>
+                  <a href={macHref} className="inline-flex items-center gap-2 btn bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-accent hover:text-[var(--on-accent)]">{pick(t.mac.cta, L)} <span aria-hidden>→</span></a>
                   <a href={projectHref(mac.id, L)} className="link-u text-sm font-medium text-mute hover:text-ink">{pick(t.projects.caseStudy, L)}</a>
                 </div>
                 <p className="mt-5 text-[13px] text-mute pointer-coarse:hidden">{pick(t.mac.hint, L)}</p>
@@ -160,13 +159,13 @@ export default function Site({ lang }: { lang: Lang }) {
             <SectionHead id="parcours" label={pick(t.path.kicker, L)} title={pick(t.path.title, L)} />
             <ol>
               {t.path.items.map((it, i) => (
-                <li key={i} className="grid gap-3 border-t border-line py-9 md:grid-cols-12 md:gap-8">
+                <li key={i} className="grid gap-3 border-t border-line py-8 md:grid-cols-12 md:gap-6">
                   <p className="text-[14px] tabular-nums text-mute md:col-span-3">{it.when}</p>
                   <div className="md:col-span-5">
                     <h3 className="font-display text-[28px] leading-tight">{pick(it.what, L)}</h3>
                     <p className="mt-1 text-[14px] text-mute">{pick(it.where, L)}</p>
                   </div>
-                  <ul className="space-y-2 text-[14.5px] leading-6 text-mute md:col-span-4">
+                  <ul className="space-y-2 text-[14px] leading-6 text-mute md:col-span-4">
                     {pick(it.pts, L).map((p) => <li key={p} className="flex gap-3"><span className="mt-[10px] h-px w-3 flex-none bg-accent" />{p}</li>)}
                   </ul>
                 </li>
@@ -180,31 +179,31 @@ export default function Site({ lang }: { lang: Lang }) {
         <section className="bg-paper2">
           <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
             <SectionHead id="competences" label={pick(t.skills.kicker, L)} title={pick(t.skills.title, L)} />
-            <div className="grid gap-10 md:grid-cols-3">
+            <div className="grid gap-x-6 gap-y-10 md:grid-cols-4">
               {t.skills.groups.map((g, i) => (
-                <div key={i}>
+                <div key={i} className={i === 0 ? "md:col-span-2" : ""}>
                   <h3 className="border-b border-ink pb-3 text-[14px] font-medium">{pick(g.h, L)}</h3>
-                  <ul className="mt-2 grid grid-cols-2 gap-x-6 md:block">
+                  <ul className={`mt-2 grid grid-cols-2 gap-x-6 ${i === 0 ? "" : "md:block"}`}>
                     {g.items.map((it, k) => (
-                      <li key={k} className="border-b border-line py-3 font-display text-[18px] leading-tight md:text-[22px]">{typeof it === "string" ? it : pick(it, L)}</li>
+                      <li key={k} className={`border-b border-line ${i === 0 ? "py-3 font-display text-[20px] leading-7 md:text-[24px]" : "py-3 text-[14px] leading-5"}`}>{typeof it === "string" ? it : pick(it, L)}</li>
                     ))}
                   </ul>
                 </div>
               ))}
             </div>
-            <div className="mt-20 grid gap-12 md:grid-cols-2">
+            <div className="mt-20 grid gap-x-6 gap-y-12 md:grid-cols-2">
               <div>
                 <h3 className="border-b border-ink pb-3 text-[14px] font-medium">{pick(t.skills.langs.h, L)}</h3>
                 {t.skills.langs.items.map((x, i) => (
                   <div key={i} className="flex items-center justify-between border-b border-line py-4">
-                    <p className="font-display text-[22px] leading-tight">{pick(x.n, L)}</p>
-                    <p className="text-[14.5px] text-mute">{pick(x.l, L)}</p>
+                    <p className="text-[16px] leading-6">{pick(x.n, L)}</p>
+                    <p className="text-[14px] text-mute">{pick(x.l, L)}</p>
                   </div>
                 ))}
               </div>
               <div>
                 <h3 className="border-b border-ink pb-3 text-[14px] font-medium">{pick(t.skills.life.h, L)}</h3>
-                <ul>{pick(t.skills.life.items, L).map((x) => <li key={x} className="border-b border-line py-4 text-[15.5px] leading-6">{x}</li>)}</ul>
+                <ul>{pick(t.skills.life.items, L).map((x) => <li key={x} className="border-b border-line py-4 text-[16px] leading-6">{x}</li>)}</ul>
               </div>
             </div>
           </div>
@@ -212,19 +211,18 @@ export default function Site({ lang }: { lang: Lang }) {
 
         {/* CONTACT */}
         <section id="contact" className="relative overflow-hidden bg-panel text-panel-fg">
-          <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-accent opacity-25 blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-32">
-            <p className="text-[15px] font-medium text-[var(--panel-accent)]">{pick(t.contact.kicker, L)}</p>
+            <p className="text-[14px] font-medium text-[var(--panel-accent)]">{pick(t.contact.kicker, L)}</p>
             <h2 className="mt-6 font-display text-[clamp(48px,8vw,96px)] leading-[0.95] tracking-[-0.03em]">{pick(t.contact.title, L)}</h2>
             <div className="mt-14 grid gap-10 md:grid-cols-12">
               <p className="max-w-md text-[16px] leading-7 opacity-75 md:col-span-4">{pick(t.contact.text, L)}</p>
               <div className="md:col-span-8">
                 <a href={`mailto:${person.email}`} className="link-u break-all font-display text-[clamp(26px,4.6vw,58px)] leading-tight">{person.email}</a>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <a href={person.cv} className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-[var(--on-accent)]">{pick(t.hero.ctaCv, L)} ↓</a>
+                  <a href={person.cv} className="btn bg-white px-5 py-3 text-sm font-medium text-black hover:bg-accent hover:text-[var(--on-accent)]">{pick(t.hero.ctaCv, L)} ↓</a>
                   <CopyEmail email={person.email} label={pick(t.contact.copy, L)} done={pick(t.contact.copied, L)} />
-                  <a href={person.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">LinkedIn ↗</a>
-                  <a href={person.github} target="_blank" rel="noreferrer" className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">GitHub ↗</a>
+                  <a href={person.linkedin} target="_blank" rel="noreferrer" className="btn border border-white/25 px-5 py-3 text-sm font-medium hover:border-white">LinkedIn ↗</a>
+                  <a href={person.github} target="_blank" rel="noreferrer" className="btn border border-white/25 px-5 py-3 text-sm font-medium hover:border-white">GitHub ↗</a>
                 </div>
               </div>
             </div>

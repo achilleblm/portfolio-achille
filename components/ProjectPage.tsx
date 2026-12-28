@@ -13,8 +13,8 @@ const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="grid gap-3 border-t border-line py-10 md:grid-cols-12 md:gap-8">
-      <h2 className="text-[15px] font-medium text-accent md:col-span-3">{title}</h2>
-      <div className="text-[17px] leading-8 md:col-span-8">{children}</div>
+      <h2 className="text-[14px] font-medium text-accent md:col-span-3">{title}</h2>
+      <div className="text-[16px] leading-7 md:col-span-8">{children}</div>
     </section>
   );
 }
@@ -32,7 +32,7 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
         <article>
           <header className="mx-auto max-w-[1240px] px-5 md:px-8">
             <a href={`${homeHref(L)}#projets`} className="link-u text-[14px] text-mute hover:text-ink">{pick(t.projects.back, L)}</a>
-            <p className="mt-10 text-[15px] text-mute">{pick(p.kind, L)}</p>
+            <p className="mt-10 text-[14px] text-mute">{pick(p.kind, L)}</p>
             <h1 className="mt-3 max-w-4xl font-display text-[clamp(46px,8vw,112px)] leading-[0.95]">{pick(p.title, L)}</h1>
             <p className="mt-8 max-w-2xl font-display text-[clamp(20px,2.2vw,26px)] leading-snug">{pick(p.summary, L)}</p>
             <dl className="mt-10 grid max-w-4xl grid-cols-2 gap-6 text-[14px] sm:grid-cols-4">
@@ -57,9 +57,9 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
             <div className="mx-auto mt-16 max-w-[1240px] px-5 md:px-8"><MacPreview cta={pick(t.mac.cta, L)} href={macHref} /></div>
           ) : p.internal ? (
             <div className="mx-auto mt-16 max-w-[1240px] px-5 md:px-8">
-              <div className="rounded-[28px] bg-panel p-7 text-panel-fg md:p-12">
+              <div className="rounded-[20px] bg-panel p-7 text-panel-fg md:p-12">
                 <Flow steps={pick(t.projects.flow, L)} caption={pick(t.projects.flowCaption, L)} />
-                <p className="mt-6 text-[13.5px] opacity-70">{pick(t.projects.internalNote, L)}</p>
+                <p className="mt-6 text-[14px] opacity-70">{pick(t.projects.internalNote, L)}</p>
               </div>
             </div>
           ) : null}
@@ -68,13 +68,13 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
             <Block title={pick(t.projects.context, L)}><p className="text-mute">{pick(p.context, L)}</p></Block>
             <Block title={pick(t.projects.role, L)}><p>{pick(p.role, L)}</p></Block>
             <Block title={pick(t.projects.work, L)}>
-              <ul className="space-y-3">{pick(p.work, L).map((w) => <li key={w} className="flex gap-4"><span className="mt-[15px] h-px w-4 flex-none bg-accent" /><span>{w}</span></li>)}</ul>
+              <ul className="space-y-3">{pick(p.work, L).map((w) => <li key={w} className="flex gap-4"><span className="mt-[14px] h-px w-4 flex-none bg-accent" /><span>{w}</span></li>)}</ul>
             </Block>
             <Block title={pick(t.projects.result, L)}>
-              <ul className="space-y-3">{pick(p.result, L).map((w) => <li key={w} className="flex gap-4"><span className="mt-[15px] h-px w-4 flex-none bg-accent" /><span>{w}</span></li>)}</ul>
+              <ul className="space-y-3">{pick(p.result, L).map((w) => <li key={w} className="flex gap-4"><span className="mt-[14px] h-px w-4 flex-none bg-accent" /><span>{w}</span></li>)}</ul>
             </Block>
             <Block title={pick(t.projects.stack, L)}>
-              <ul className="flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="rounded-full border border-line px-3 py-1 text-[14px]">{s}</li>)}</ul>
+              <ul className="flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="rounded-md border border-line px-3 py-1 text-[14px]">{s}</li>)}</ul>
             </Block>
           </div>
         </article>
@@ -82,7 +82,7 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
         <section className="bg-paper2">
           <a href={projectHref(next.id, L)} className="group mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-4 px-5 py-16 md:px-8 md:py-24">
             <span>
-              <span className="block text-[15px] text-mute">{pick(t.projects.next, L)}</span>
+              <span className="block text-[14px] text-mute">{pick(t.projects.next, L)}</span>
               <span className="mt-2 block font-display text-[clamp(36px,6vw,80px)] leading-none transition-colors group-hover:text-accent">{pick(next.title, L)}</span>
             </span>
             <span aria-hidden className="font-display text-[clamp(36px,6vw,80px)] leading-none transition-transform group-hover:translate-x-2">→</span>
@@ -93,8 +93,8 @@ export default function ProjectPage({ p, lang: L }: { p: Project; lang: Lang }) 
           <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8">
             <p className="max-w-2xl font-display text-[clamp(28px,3.6vw,44px)] leading-tight">{pick(t.contact.projectCta, L)}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={`mailto:${person.email}`} className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-[var(--on-accent)]">{person.email}</a>
-              <a href={person.cv} className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium transition hover:border-white">{pick(t.hero.ctaCv, L)} ↓</a>
+              <a href={`mailto:${person.email}`} className="btn bg-white px-5 py-3 text-sm font-medium text-black hover:bg-accent hover:text-[var(--on-accent)]">{person.email}</a>
+              <a href={person.cv} className="btn border border-white/25 px-5 py-3 text-sm font-medium hover:border-white">{pick(t.hero.ctaCv, L)} ↓</a>
             </div>
             <Footer lang={L} />
           </div>
