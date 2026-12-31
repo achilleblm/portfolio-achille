@@ -1,8 +1,29 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { setRootData, useRootData, useScrolledPast } from "@/lib/rootData";
 import { t, pick, type Lang } from "@/data/site";
-import CommandPalette from "./CommandPalette";
+
+const CommandPalette = lazy(() => import("./CommandPalette"));
+
+// Keep the project catalogue and router actions out of the initial client bundle.
+function PaletteShortcut({ lang, alt }: { lang: Lang; alt?: string }) {
+  const [trigger, setTrigger] = useState<{ focus: HTMLElement | null } | null>(null);
+  useEffect(() => {
+    if (trigger) return;
+    const activate = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      event.preventDefault();
+      setTrigger({ focus: document.activeElement instanceof HTMLElement ? document.activeElement : null });
+    };
+    window.addEventListener("keydown", activate);
+    return () => window.removeEventListener("keydown", activate);
+  }, [trigger]);
+  return trigger ? (
+    <Suspense fallback={null}>
+      <CommandPalette lang={lang} alt={alt} initialFocus={trigger.focus} />
+    </Suspense>
+  ) : null;
+}
 
 export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
   const scrolled = useScrolledPast(24);
@@ -41,7 +62,7 @@ export default function Header({ lang, alt }: { lang: Lang; alt?: string }) {
     <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper">
       {lang === "fr" ? "Aller au contenu" : "Skip to content"}
     </a>
-    <CommandPalette lang={lang} alt={alt} />
+    <PaletteShortcut lang={lang} alt={alt} />
     <header className={`no-print fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${scrolled || menu ? "border-b border-line glass bg-paper/80 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"}`}>
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 md:px-8">
         <a href={`${home}#top`} className="flex items-center gap-2.5" aria-label="Achille Balme">
