@@ -29,14 +29,14 @@ const copy = {
 };
 
 /** Hidden ⌘K / Ctrl+K command palette (an easter egg, mentioned only in the console): jump to a section, open a project, download the CV, copy the email… */
-export default function CommandPalette({ lang: L, alt }: { lang: Lang; alt?: string }) {
-  const [open, setOpen] = useState(false);
+export default function CommandPalette({ lang: L, alt, initialFocus }: { lang: Lang; alt?: string; initialFocus?: HTMLElement | null }) {
+  const [open, setOpen] = useState(initialFocus !== undefined);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const [toast, setToast] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const back = useRef<HTMLElement | null>(null);
+  const back = useRef<HTMLElement | null>(initialFocus ?? null);
   const router = useRouter();
 
   const close = useCallback(() => { setOpen(false); setQ(""); setSel(0); back.current?.focus?.(); }, []);
