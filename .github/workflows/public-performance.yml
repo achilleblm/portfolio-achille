@@ -1,0 +1,49 @@
+name: Public performance
+on:
+  workflow_dispatch:
+  push:
+    branches: ["audit/**"]
+    paths: [".github/workflows/public-performance.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        path: ["/", "/mac/"]
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --prefix "$RUNNER_TEMP/quality" --ignore-scripts --no-audit --no-fund lighthouse@13.4.0
+      - name: Measure the published page
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          PAGE: https://achillebalme.dev${{ matrix.path }}
+        run: |
+          "$RUNNER_TEMP/quality/node_modules/.bin/lighthouse" "$PAGE" \
+            --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output-path=report.json
+          node <<'NODE' | tee -a "$GITHUB_STEP_SUMMARY"
+          const report = require('./report.json')
+          if (report.runtimeError || new URL(report.finalDisplayedUrl).hostname !== 'achillebalme.dev') throw Error('Invalid measurement')
+          console.log('##', report.finalDisplayedUrl)
+          for (const c of Object.values(report.categories)) {
+            if (c.score == null) throw Error(c.title)
+            console.log('-', c.title, Math.round(c.score * 100))
+          }
+          for (const key of ['largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift', 'total-byte-weight']) {
+            console.log('-', key, report.audits[key].displayValue)
+          }
+          for (const a of Object.values(report.audits)) {
+            if (a.score !== null && a.score < 0.9) console.log('-', a.id, a.displayValue || '')
+          }
+          NODE
+        shell: bash
