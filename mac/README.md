@@ -12,7 +12,7 @@ Stack : Vite + React 19 + TypeScript + Tailwind v4 + Zustand + motion.
 
 ## Personnaliser
 - Tout le contenu (nom, bio, projets, CV, e-mail, LinkedIn, GitHub, ville pour la météo) : `src/content.ts`.
-- Ton CV en PDF : `public/CV_Achille_Balme.pdf` (chemin dans `cvUrl`).
+- Ton CV en PDF : `public/CV Achille Balme.pdf` (chemin dans `cvUrl`).
 - Icônes du Dock : `src/assets/icons/*.webp` (remplace le fichier du même nom).
 
 ## Déployer sur Vercel

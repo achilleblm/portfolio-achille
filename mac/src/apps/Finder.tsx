@@ -32,7 +32,7 @@ function itemsOf(loc: Loc): Item[] {
   if (loc === 'desktop')
     return [
       { key: 'readme', kind: 'file', label: 'Lisez-moi', app: 'readme', type: 'Document', ext: 'txt' },
-      { key: 'cv', kind: 'file', label: 'CV.pdf', app: 'cv', type: 'Document PDF', ext: 'pdf' },
+      { key: 'cv', kind: 'file', label: 'CV Achille Balme.pdf', app: 'cv', type: 'Document PDF', ext: 'pdf' },
       { key: 'f-best', kind: 'folder', label: 'Meilleurs projets', loc: 'best', sub: plural(bestProjects().length), type: 'Dossier' },
       { key: 'f-proj', kind: 'folder', label: 'Projets', loc: 'projects', sub: plural(allProjects().length), type: 'Dossier' },
       ...(persoProjects().length ? [{ key: 'f-perso', kind: 'folder', label: 'Perso', loc: 'perso', sub: plural(persoProjects().length), type: 'Dossier' } as Item] : []),

@@ -6,7 +6,7 @@ export const person = {
   email: "achille.balme@gmail.com",
   github: "https://github.com/achilleblm",
   linkedin: "https://www.linkedin.com/in/achille-balme/",
-  cv: "/Achille%20Balme%20CV.pdf",
+  cv: "/CV%20Achille%20Balme.pdf",
   city: "Vevey",
   tz: "Europe/Zurich",
   coords: "46.46° N · 6.84° E",
