@@ -28,7 +28,8 @@ export default function DevCard({ lang }: { lang: Lang }) {
   const card = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Keep the complete server-rendered profile on small screens and touch devices.
+    if (!matchMedia("(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
     let i = 0;
     const id = setInterval(() => { i += 2; setN(i); if (i >= total) clearInterval(id); }, 22);
     return () => clearInterval(id);
